@@ -52,8 +52,8 @@ module.exports = {
         'info-bg':   'var(--color-info-bg)',
       },
       fontFamily: {
-        sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-        heading: ['var(--font-cormorant)', 'Georgia', 'Times New Roman', 'serif'],
+        sans: ['var(--font-lato)', 'system-ui', 'sans-serif'],
+        heading: ['var(--font-lato)', 'system-ui', 'sans-serif'],
       },
       maxWidth: {
         container: '1280px',
