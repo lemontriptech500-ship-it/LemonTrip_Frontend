@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Cormorant_Garamond, Inter } from 'next/font/google'
+import { Lato } from 'next/font/google'
 import { AppShell } from '@/components/layout'
 import { SITE_NAME } from '@/constants'
 import './globals.css'
@@ -11,17 +11,10 @@ import ClarityInit from '@/components/ClarityInit'
 //  - --font-cormorant → display and section headings
 // ============================================================
 
-const inter = Inter({
+const lato = Lato({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-})
-
-const cormorant = Cormorant_Garamond({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-cormorant',
+  weight: ['400', '700', '900'],
+  variable: '--font-lato',
   display: 'swap',
 })
 
@@ -92,7 +85,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${cormorant.variable}`}
+      className={lato.variable}
       data-scroll-behavior="smooth"
     >
       <body suppressHydrationWarning>
