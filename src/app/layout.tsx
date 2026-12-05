@@ -59,14 +59,14 @@ export const metadata: Metadata = {
     title: 'LemonTrip – Flights, Hotels, Holidays, Buses, Trains & Visa',
     description:
       'Book flights, hotels, holiday packages, buses, train tickets and visa services with LemonTrip.',
-    images: [{ url: 'https://lemontrip.in/web_logo_news.png', alt: 'Official LemonTrip travel booking logo' }],
+    images: [{ url: 'https://lemontrip.in/og-image.jpg', width: 1200, height: 630, alt: 'LemonTrip - Travel Smarter, Travel Better' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'LemonTrip – Flights, Hotels, Holidays, Buses, Trains & Visa',
     description:
       'Book flights, hotels, holiday packages, buses, train tickets and visa services with LemonTrip.',
-    images: ['https://lemontrip.in/web_logo_news.png'],
+    images: ['https://lemontrip.in/og-image.jpg'],
   },
   robots: {
     index: true,
