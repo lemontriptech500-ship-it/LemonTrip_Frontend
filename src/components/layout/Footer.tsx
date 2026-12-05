@@ -50,7 +50,7 @@ export function Footer() {
               aria-label={`${SITE_NAME} — Go to homepage`}
             >
               <Image
-                src="/web_logo_news.png"
+                src="/lemontrip_logo_new.png"
                 alt="Official LemonTrip travel booking logo"
                 width={2172}
                 height={724}
