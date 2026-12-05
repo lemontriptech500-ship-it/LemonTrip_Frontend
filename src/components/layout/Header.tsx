@@ -40,8 +40,8 @@ export function Header() {
         scrolled || !overlay ? 'bg-[var(--green-dark)] shadow-lg' : 'bg-gradient-to-b from-[#031f18]/95 to-[#063b24]/85'
       )} />
       <Container className="site-header-utility relative flex items-center justify-between gap-3">
-        <Link href="/" className="inline-flex h-12 w-[130px] shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--yellow)] sm:w-[150px]" aria-label={`${SITE_NAME} — Go to homepage`}>
-          <Image src="/web_logo_news.png" alt="LemonTrip" width={2172} height={724} sizes="(max-width: 639px) 130px, 150px" className="h-full w-full object-contain" priority />
+        <Link href="/" className="inline-flex h-14 w-[170px] shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--yellow)] sm:h-16 sm:w-[220px]" aria-label={`${SITE_NAME} â€” Go to homepage`}>
+          <Image src="/lemontrip_logo_new.png" alt="LemonTrip" width={999} height={378} sizes="(max-width: 639px) 170px, 220px" className="h-full w-full object-contain" priority />
         </Link>
         <div className="flex shrink-0 items-center gap-1 sm:gap-3">
           <Link href="/bookings" className="hidden min-h-11 items-center gap-2 rounded-xl px-3 text-sm font-semibold text-white/90 transition hover:bg-white/10 lg:inline-flex">
