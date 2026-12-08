@@ -14,6 +14,7 @@ import { DesktopNavigation } from './DesktopNavigation'
 import { MobileNavigation } from './MobileNavigation'
 import { AccountEntry } from './AccountEntry'
 import { AuthModal } from '@/components/auth/AuthModal'
+import { AuthModalLauncher } from '@/components/auth/AuthModalLauncher'
 import { cn } from '@/lib/utils'
 
 export function Header() {
@@ -67,5 +68,6 @@ export function Header() {
       </Container>
     </header>
     <AuthModal />
+    <AuthModalLauncher />
   </>
 }

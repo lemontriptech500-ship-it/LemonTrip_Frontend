@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { useAuthStore } from '@/store/authStore'
+import { useAuthModalStore } from '@/store/authModalStore'
 import { updateProfile } from '@/services/authService'
 import { getUserBookings, type Booking } from '@/services/bookingService'
 import { Container, Card, Button } from '@/components/ui'
@@ -42,6 +43,8 @@ export default function ProfileContent() {
   const hasHydrated = useAuthStore((state) => state.hasHydrated)
   const logout = useAuthStore((state) => state.logout)
   const updateUser = useAuthStore((state) => state.updateUser)
+  const openAuthModal = useAuthModalStore((state) => state.open)
+  const loggingOut = useRef(false)
 
   const [isEditing, setIsEditing] = useState(false)
   const [name, setName] = useState('')
@@ -55,8 +58,10 @@ export default function ProfileContent() {
   const [priceAlerts, setPriceAlerts] = useState(false)
 
   useEffect(() => {
-    if (hasHydrated && !user) router.replace('/login?callbackUrl=%2Fprofile')
-  }, [hasHydrated, router, user])
+    if (!hasHydrated || user || loggingOut.current) return
+    router.replace('/')
+    openAuthModal('signin', '/profile')
+  }, [hasHydrated, router, user, openAuthModal])
 
   useEffect(() => {
     if (!hasHydrated || !user) return
@@ -79,8 +84,9 @@ export default function ProfileContent() {
   if (!user) return null
 
   const handleLogout = () => {
+    loggingOut.current = true
     logout()
-    router.replace('/login')
+    router.replace('/')
   }
 
   const startEditing = () => {
