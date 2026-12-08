@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import Link from 'next/link'
+import { useAuthModalStore } from '@/store/authModalStore'
 import { Eye, EyeOff, LockKeyhole, Mail, Phone, UserRound } from 'lucide-react'
 import { Alert, Button, Input } from '@/components/ui'
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton'
@@ -172,9 +172,9 @@ export function SignupForm({ onSuccess, compact = false }: SignupFormProps) {
       {error && <div className="space-y-2">
         <Alert variant="error" title="Registration error">{error}</Alert>
         {(/already|registered|proceed to login/i.test(error)) && (
-          <Link href="/login" className="inline-block text-sm font-semibold text-[var(--color-primary)] underline">
+          <button type="button" onClick={() => useAuthModalStore.getState().open('signin')} className="inline-block text-sm font-semibold text-[var(--color-primary)] underline">
             Go to Login →
-          </Link>
+          </button>
         )}
       </div>}
       <GoogleSignInButton mode="signup" onCredential={handleGoogleCredential} />

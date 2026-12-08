@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { ArrowDownLeft, ArrowUpRight, CheckCircle2, Loader2 } from 'lucide-react'
 import { Button, Card, Container } from '@/components/ui'
 import { useAuthStore } from '@/store/authStore'
+import { useAuthModalStore } from '@/store/authModalStore'
 import { createWalletTopupOrder, getWalletData, getWalletTransactions, verifyWalletTopup, type WalletData, type WalletTransaction } from '@/services/walletService'
 
 declare global {
@@ -33,6 +34,7 @@ export default function WalletContent() {
   const router = useRouter()
   const user = useAuthStore((state) => state.user)
   const hasHydrated = useAuthStore((state) => state.hasHydrated)
+  const openAuthModal = useAuthModalStore((state) => state.open)
   const [wallet, setWallet] = useState<WalletData | null>(null)
   const [transactions, setTransactions] = useState<WalletTransaction[]>([])
   const [amount, setAmount] = useState('1000')
@@ -49,12 +51,13 @@ export default function WalletContent() {
 
   useEffect(() => {
     if (hasHydrated && !user) {
-      router.replace('/login?callbackUrl=%2Fwallet')
+      router.replace('/')
+      openAuthModal('signin', '/wallet')
       return
     }
     if (!hasHydrated || !user) return
     refresh().catch((reason) => setError(reason instanceof Error ? reason.message : 'Unable to load your wallet.')).finally(() => setLoading(false))
-  }, [hasHydrated, user, router])
+  }, [hasHydrated, user, router, openAuthModal])
 
   async function handleTopup() {
     setError('')

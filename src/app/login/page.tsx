@@ -1,14 +1,17 @@
-'use client'
+import { redirect } from 'next/navigation'
 
-import React from 'react'
-import { AuthShell, AuthSwitch } from '@/components/auth/AuthShell'
-import { LoginForm } from '@/components/auth/LoginForm'
-
-export default function LoginPage() {
-  return (
-    <AuthShell mode="signin">
-      <LoginForm />
-      <AuthSwitch mode="signin" />
-    </AuthShell>
-  )
+/**
+ * The standalone login page is retired. Old links and bookmarks land on the
+ * home page with the sign-in / sign-up pop-up open (see AuthModalLauncher).
+ */
+export default async function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ callbackUrl?: string | string[] }>
+}) {
+  const { callbackUrl } = await searchParams
+  const target = Array.isArray(callbackUrl) ? callbackUrl[0] : callbackUrl
+  const params = new URLSearchParams({ auth: 'signin' })
+  if (target?.startsWith('/') && !target.startsWith('//')) params.set('callbackUrl', target)
+  redirect(`/?${params.toString()}`)
 }
