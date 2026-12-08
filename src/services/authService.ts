@@ -15,7 +15,7 @@ export interface AuthState {
 }
 
 function normalizeUser(user: User): User {
-  return { ...user, phone: user.phone || '' }
+  return { ...user, email: user.email || '', phone: user.phone || '' }
 }
 
 export async function login(credentials: {
@@ -41,6 +41,59 @@ export async function register(data: {
     return { success: true, ...result, user: normalizeUser(result.user) }
   } catch (error) {
     return { success: false, error: error instanceof Error ? error.message : 'Registration failed' }
+  }
+}
+
+export type OtpPurpose = 'signup' | 'login'
+
+/** Ask the server to text a 6-digit code. The reply is deliberately generic
+ *  (it never says whether the number has an account). */
+export async function sendPhoneOtp(data: {
+  phone: string
+  purpose: OtpPurpose
+  name?: string
+  email?: string
+}): Promise<{ success: boolean; message: string }> {
+  try {
+    const result = await apiRequest<{ message: string }>('/auth/otp/send', { method: 'POST', body: JSON.stringify(data) })
+    return { success: true, message: result.message }
+  } catch (error) {
+    return { success: false, message: error instanceof Error ? error.message : 'Unable to send the code.' }
+  }
+}
+
+/** Ask the server whether this number may be used for the purpose BEFORE Firebase sends an SMS. */
+export async function checkPhoneAccount(phone: string, purpose: OtpPurpose): Promise<{ success: boolean; message: string }> {
+  try {
+    await apiRequest('/auth/phone/check', { method: 'POST', body: JSON.stringify({ phone, purpose }), suppressErrorLog: true })
+    return { success: true, message: '' }
+  } catch (error) {
+    return { success: false, message: error instanceof Error ? error.message : 'Unable to check this number.' }
+  }
+}
+
+/** Exchange the Firebase ID token (obtained after the SMS code was confirmed) for a LemonTrip session. */
+export async function loginWithFirebasePhone(idToken: string, purpose: OtpPurpose): Promise<{ success: boolean; user?: User; token?: string; error?: string }> {
+  try {
+    const result = await apiRequest<{ user: User; token: string }>('/auth/firebase/phone', { method: 'POST', body: JSON.stringify({ idToken, purpose }) })
+    return { success: true, ...result, user: normalizeUser(result.user) }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Verification failed' }
+  }
+}
+
+/** Check the code. On success the server logs the user in (or creates the
+ *  account for purpose "signup") and returns the same { user, token } as /auth/login. */
+export async function verifyPhoneOtp(data: {
+  phone: string
+  code: string
+  purpose: OtpPurpose
+}): Promise<{ success: boolean; user?: User; token?: string; error?: string }> {
+  try {
+    const result = await apiRequest<{ user: User; token: string }>('/auth/otp/verify', { method: 'POST', body: JSON.stringify(data) })
+    return { success: true, ...result, user: normalizeUser(result.user) }
+  } catch (error) {
+    return { success: false, error: error instanceof Error ? error.message : 'Verification failed' }
   }
 }
 

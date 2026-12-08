@@ -1,4 +1,3 @@
-
 'use client'
 
 import React, { useState } from 'react'
@@ -7,6 +6,8 @@ import Link from 'next/link'
 import { Eye, EyeOff, LockKeyhole, Mail, Phone, UserRound } from 'lucide-react'
 import { Alert, Button, Input } from '@/components/ui'
 import { GoogleSignInButton } from '@/components/auth/GoogleSignInButton'
+import { AuthMethodToggle, type AuthMethod } from '@/components/auth/AuthMethodToggle'
+import { PhoneOtpForm } from '@/components/auth/PhoneOtpForm'
 import { useAuthStore } from '@/store/authStore'
 import * as authService from '@/services/authService'
 
@@ -25,6 +26,7 @@ export function SignupForm({ onSuccess, compact = false }: SignupFormProps) {
   const [showPassword, setShowPassword] = useState(false)
   const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [method, setMethod] = useState<AuthMethod>('otp')
 
   const update = (field: keyof typeof form, value: string) => {
     setForm((current) => ({ ...current, [field]: value }))
@@ -150,8 +152,23 @@ export function SignupForm({ onSuccess, compact = false }: SignupFormProps) {
     />
   )
 
+  if (method === 'otp') {
+    return (
+      <div className="space-y-3">
+        <AuthMethodToggle value={method} onChange={(next) => { setMethod(next); setError('') }} />
+        {error && <Alert variant="error" title="Registration error">{error}</Alert>}
+        <PhoneOtpForm purpose="signup" compact={compact} onSuccess={finish} />
+        <div className="relative py-1 text-center text-xs text-[var(--color-text-secondary)] before:absolute before:left-0 before:right-0 before:top-1/2 before:border-t before:border-[var(--color-border)]">
+          <span className="relative bg-[var(--color-surface)] px-3">or</span>
+        </div>
+        <GoogleSignInButton mode="signup" onCredential={handleGoogleCredential} />
+      </div>
+    )
+  }
+
   return (
     <form onSubmit={handleSubmit} noValidate className="space-y-3">
+      <AuthMethodToggle value={method} onChange={(next) => { setMethod(next); setError('') }} />
       {error && <div className="space-y-2">
         <Alert variant="error" title="Registration error">{error}</Alert>
         {(/already|registered|proceed to login/i.test(error)) && (

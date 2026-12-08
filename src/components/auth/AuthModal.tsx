@@ -3,12 +3,11 @@
 import React, { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useRouter } from 'next/navigation'
-import { Check, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import { useAuthModalStore } from '@/store/authModalStore'
 import { LoginForm } from '@/components/auth/LoginForm'
 import { SignupForm } from '@/components/auth/SignupForm'
-
-const PERKS = ['One place for every itinerary', 'Faster checkout on every booking', 'Save trips to your wishlist']
+import { AuthImageSlider } from '@/components/auth/AuthImageSlider'
 
 /**
  * AuthModal
@@ -22,8 +21,8 @@ const PERKS = ['One place for every itinerary', 'Faster checkout on every bookin
  * scroll is locked while it is open and focus returns to the button
  * that opened it.
  *
- * SIZE: to make it bigger or smaller change `max-w-[720px]` (dialog)
- * and `w-[260px]` (brand panel) below.
+ * The left panel is an image slider (AuthImageSlider.tsx) using
+ * /goa2.jpg, /goa3.jpg and /manali5.jpg from the public folder.
  */
 export function AuthModal() {
   const { isOpen, mode, redirectTo, close, setMode } = useAuthModalStore()
@@ -63,9 +62,9 @@ export function AuthModal() {
 
   return createPortal(
     <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
-      {/* Dimmed, blurred backdrop */}
+      {/* Neutral dark backdrop (no blur, no colour tint) like MakeMyTrip */}
       <div
-        className="absolute inset-0 bg-[#042d1b]/60 backdrop-blur-sm animate-in fade-in"
+        className="absolute inset-0 bg-black/60 animate-in fade-in"
         onClick={close}
         aria-hidden="true"
       />
@@ -79,30 +78,7 @@ export function AuthModal() {
         className="relative z-10 flex max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] w-full max-w-[920px] overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-2xl outline-none animate-in fade-in zoom-in-95"
       >
         {/* Brand panel (hidden on small screens) */}
-        <aside className="relative hidden w-[360px] shrink-0 overflow-hidden bg-neutral-900 lg:block">
-        <div
-  className="absolute inset-0 bg-cover bg-[position:70%_center]"
-  style={{ backgroundImage: "url('/hero.png?hero-v=20260908')" }}
-  aria-hidden="true"
-/>
-          <div className="absolute inset-0 bg-gradient-to-t from-[#042d1b]/95 via-[#042d1b]/70 to-[#042d1b]/40" aria-hidden="true" />
-          <div className="relative flex h-full flex-col justify-end p-6 text-white">
-            <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[var(--yellow)]">
-              {isSignin ? 'Welcome back' : 'Join LemonTrip'}
-            </p>
-            <h2 className="mt-2 text-2xl font-semibold leading-tight">Go further with every journey.</h2>
-            <ul className="mt-4 space-y-2.5 text-[13px] text-white/90">
-              {PERKS.map((perk) => (
-                <li key={perk} className="flex items-center gap-2">
-                  <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--yellow)] text-[var(--green-dark)]">
-                    <Check size={10} strokeWidth={3} aria-hidden="true" />
-                  </span>
-                  {perk}
-                </li>
-              ))}
-            </ul>
-          </div>
-        </aside>
+        <AuthImageSlider heading="Go further with every journey." />
 
         {/* Form panel */}
         <div className="min-w-0 flex-1 overflow-y-auto p-5 sm:p-6">
