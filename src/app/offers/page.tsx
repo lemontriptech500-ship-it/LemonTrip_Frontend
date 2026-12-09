@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { Container } from '@/components/ui'
 import { OffersGallery } from '@/components/offers/OffersGallery'
-import { FlightPageHero, PAGE_HERO_IMAGES } from '@/components/flights/FlightPageHero'
+import { PageIntro } from '@/components/common/PageIntro'
 import { featuredOffers } from '@/data/offers'
 
 export const metadata: Metadata = {
@@ -16,15 +16,9 @@ export default function OffersPage() {
   const activeOffers = featuredOffers.filter((offer) => !offer.validTill || offer.validTill >= today)
 
   return (
-    <div className="bg-[var(--color-background)] pb-16 sm:pb-20">
-      <FlightPageHero
-        compact
-        backgroundImage={PAGE_HERO_IMAGES.offer}
-        title="Offers for your next getaway"
-        subtitle="Find a little more room in your travel budget with deals across flights, stays, and experiences."
-      />
-
-      <Container className="pt-10 sm:pt-14">
+    <div className="bg-white pb-10 sm:pb-14">
+      <PageIntro title="Exclusive offers" description="Explore current deals on flights, stays, holidays and more." />
+      <Container>
         <OffersGallery offers={activeOffers} />
       </Container>
     </div>

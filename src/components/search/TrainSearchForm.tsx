@@ -216,7 +216,7 @@ function TrainBarForm({ defaults }: { defaults?: TrainSearchDefaults }) {
 
   const label = 'mb-0.5 block text-[12.5px] font-medium text-neutral-500'
   const cell =
-    'min-w-0 rounded-xl border border-neutral-200 px-4 py-2.5 transition-colors hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200'
+    'min-w-0 rounded-xl border border-neutral-200 px-3 py-1.5 transition-colors hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200'
   const input =
     'h-9 w-full bg-transparent text-[18px] font-bold text-neutral-900 placeholder:text-[15px] placeholder:font-medium placeholder:text-neutral-400 focus:outline-none'
   const dateSkin =
@@ -290,7 +290,7 @@ function TrainBarForm({ defaults }: { defaults?: TrainSearchDefaults }) {
 
         <button
           type="submit"
-          className="col-span-2 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-xl bg-[var(--yellow)] px-8 text-[15px] font-extrabold text-[var(--green-dark)] transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1.5 lg:rounded-lg"
+          className="col-span-2 flex min-h-[2.5rem] items-center justify-center gap-2 rounded-md px-4 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1 lg:self-center lg:rounded-lg"
         >
           <Search size={18} aria-hidden="true" />
           Update search

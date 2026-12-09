@@ -118,13 +118,9 @@ function FlightResultsContent() {
   return (
     <div className="bg-[var(--color-background)] pb-24 lg:pb-16">
       {/* Compact search band: the form is pre-filled, results start right below it */}
-      <section className="relative isolate overflow-hidden bg-[var(--green-dark)] pb-6 pt-[calc(var(--site-header-height)+20px)] sm:pt-[calc(var(--site-header-height)+28px)]">
-        <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-          <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url('${PAGE_HERO_IMAGES.flight}')` }} />
-          <div className="absolute inset-0 bg-gradient-to-r from-[#031f18] via-[#063b24]/90 to-[#063b24]/70" />
-        </div>
+      <section className="relative bg-[var(--color-background)]">
         <Container>
-          <div className="rounded-[var(--radius-xl)] border border-white/10 bg-white p-4 shadow-lg sm:p-5">
+          <div className="rounded-b-xl border border-t-0 border-[var(--color-border)] bg-white p-2.5 sm:px-4 sm:py-3">
             <FlightSearchForm
               key={searchKey}
               variant="bar"
@@ -139,7 +135,7 @@ function FlightResultsContent() {
         </Container>
       </section>
 
-      <Container className="pt-5">
+      <Container className="pt-4">
         {parsedParams.departureDate && (
           <div className="mb-5">
             <FlightDateStrip

@@ -64,7 +64,7 @@ export function MobileNavigation() {
           {[{ href: '/wishlist', label: 'Wishlist' }, { href: '/contact', label: 'Contact & Help' }].map((item) => <Link key={item.href} href={item.href} onClick={close} aria-current={active(item.href) ? 'page' : undefined} className={cn('flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold hover:bg-[var(--color-background-soft)]', active(item.href) && 'bg-[var(--color-background-soft)] text-[var(--green-2)]')}>{item.label}</Link>)}
         </nav>
         <div className="border-t border-[var(--color-border)] p-5 pb-[max(1.25rem,env(safe-area-inset-bottom))]">
-          {hasHydrated && isAuthenticated ? <Link href="/profile" onClick={close} className="flex min-h-11 items-center justify-center rounded-full bg-[var(--green-dark)] px-5 text-sm font-semibold text-white">My account</Link> : <button type="button" onClick={openAuth} className="min-h-11 w-full rounded-full bg-[var(--green-dark)] px-5 text-sm font-semibold text-white">Sign in / Create account</button>}
+          {hasHydrated && isAuthenticated ? <Link href="/profile" onClick={close} className="flex min-h-11 items-center justify-center rounded-full bg-[var(--green-dark)] px-5 text-sm font-semibold text-white">My account</Link> : <button type="button" onClick={openAuth} className="min-h-11 w-full rounded-full bg-[var(--green-dark)] px-5 text-sm font-semibold text-white">Login/Create Account</button>}
         </div>
       </div>
     </div>, document.body)}

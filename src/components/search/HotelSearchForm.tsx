@@ -139,7 +139,7 @@ export function HotelSearchForm({ defaults, onSuccess, variant = 'default' }: Ho
   if (bar) {
     const label = 'mb-0.5 block text-[12.5px] font-medium text-neutral-500'
     const cell =
-      'min-w-0 rounded-xl border border-neutral-200 px-4 py-2.5 transition-colors hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200'
+      'min-w-0 rounded-xl border border-neutral-200 px-3 py-1.5 transition-colors hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200'
     const dateSkin =
       '[&_button]:!h-auto [&_button]:!min-h-[3.25rem] [&_button]:!items-start [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!bg-transparent [&_button]:!px-0 [&_button]:!py-0 [&_button]:!shadow-none [&_button]:!ring-0 [&_button>svg]:!hidden [&_button>span]:!whitespace-normal'
     const selectClass =
@@ -213,7 +213,7 @@ export function HotelSearchForm({ defaults, onSuccess, variant = 'default' }: Ho
 
           <button
             type="submit"
-            className="col-span-2 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-xl bg-[var(--yellow)] px-8 text-[15px] font-extrabold text-[var(--green-dark)] transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1.5 lg:rounded-lg"
+            className="col-span-2 flex min-h-[2.5rem] items-center justify-center gap-2 rounded-md px-4 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1 lg:self-center lg:rounded-lg"
           >
             <Search size={18} aria-hidden="true" />
             Update search

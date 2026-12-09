@@ -18,7 +18,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
   return (
     <div className="min-h-[100dvh] overflow-y-auto bg-[var(--color-background-soft)] p-3 sm:p-6">
       <Container className="flex min-h-[calc(100dvh-1.5rem)] items-center justify-center sm:min-h-[calc(100dvh-3rem)]">
-        <div className="mx-auto grid h-[min(720px,calc(100dvh-1.5rem))] w-full max-w-5xl min-h-0 overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-xl sm:h-[min(720px,calc(100dvh-3rem))] lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="mx-auto grid h-[min(720px,calc(100dvh-1.5rem))] w-full max-w-5xl min-h-0 overflow-hidden offer-surface sm:h-[min(720px,calc(100dvh-3rem))] lg:grid-cols-[0.9fr_1.1fr]">
           <aside className="relative hidden min-h-0 overflow-hidden bg-[var(--color-text-primary)] lg:block">
             <Image
               src="https://images.unsplash.com/photo-1476514525535-07fb3b4ae5f1?w=1200&q=85"
@@ -35,14 +35,14 @@ export function AuthShell({ mode, children }: AuthShellProps) {
                 <Image src="/lemonTripLogo.jpeg" alt={`${SITE_NAME} Logo`} fill sizes="144px" className="object-cover object-center" />
               </Link>
               <div>
-                <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[var(--color-secondary)]">Travel starts with a plan</p>
+                <p className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-[#bce8cc]">Travel starts with a plan</p>
                 <h2 className="max-w-sm text-4xl font-extrabold leading-tight">Go further with every journey.</h2>
                 <p className="mt-5 max-w-sm text-sm leading-relaxed text-white/80">
                   Keep your trips, stays, and travel plans close at hand with one simple LemonTrip account.
                 </p>
                 <div className="mt-8 space-y-3 text-sm text-white/90">
-                  <p className="flex items-center gap-3"><CheckCircle2 size={18} className="text-[var(--color-secondary)]" /> One place for every itinerary</p>
-                  <p className="flex items-center gap-3"><ShieldCheck size={18} className="text-[var(--color-secondary)]" /> Secure account access</p>
+                  <p className="flex items-center gap-3"><CheckCircle2 size={18} className="text-[#bce8cc]" /> One place for every itinerary</p>
+                  <p className="flex items-center gap-3"><ShieldCheck size={18} className="text-[#bce8cc]" /> Secure account access</p>
                 </div>
               </div>
             </div>

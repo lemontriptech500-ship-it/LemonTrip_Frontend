@@ -29,9 +29,9 @@ export function AppResetForm() {
   }
 
   return (
-    <section aria-labelledby="app-reset-title" className="mx-auto my-12 w-full max-w-md rounded-xl border border-[var(--color-border)] bg-[var(--color-surface)] p-6 shadow-sm">
+    <section aria-labelledby="app-reset-title" className="mx-auto offer-surface my-6 w-full max-w-md p-4 sm:p-6">
       <form onSubmit={submit} className="space-y-4">
-        <p className="text-sm font-semibold text-[var(--color-primary)]">LemonTrip app</p>
+        <p className="text-sm font-semibold text-[var(--green-dark)]">LemonTrip app</p>
         <h1 id="app-reset-title" className="text-2xl font-semibold">Reset your app password</h1>
         {!validToken && <Alert variant="error">This reset link is incomplete. Open Forgot password in the LemonTrip app to request a new link.</Alert>}
         {status && <Alert variant={status.success ? 'info' : 'error'}>{status.message}</Alert>}

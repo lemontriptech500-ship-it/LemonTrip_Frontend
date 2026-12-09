@@ -46,7 +46,7 @@ export default function DesignSystemPage() {
           />
         </div>
 
-        <div className="flex flex-col gap-16">
+        <div className="flex flex-col gap-10">
           {/* Colors */}
           <section>
             <h3 className="text-h3 mb-6 text-[var(--color-text-primary)]">Colors</h3>

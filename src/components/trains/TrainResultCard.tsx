@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { Heart, TrainFront } from 'lucide-react'
+import { ArrowRight, Heart, TrainFront } from 'lucide-react'
 import { useWishlistStore } from '@/store/wishlistStore'
 import { cn, formatCurrency } from '@/lib/utils'
 import { TrainView, arrivalDayOffset, classLabel, isACClass } from './trainDisplay'
@@ -35,8 +35,7 @@ export function TrainResultCard({ train, tags = [], journeyDate }: TrainResultCa
   return (
     <article
       className={cn(
-        'relative rounded-[var(--radius-lg)] border bg-[var(--color-surface)] transition-shadow duration-200 hover:shadow-[var(--shadow-md)]',
-        tags.length ? 'border-[var(--green-2)]/40' : 'border-[var(--color-border)]'
+        'relative rounded-[20px] border border-black/5 bg-white shadow-[0_12px_32px_-18px_rgba(4,45,27,0.45)] transition-shadow duration-300 hover:shadow-[0_24px_60px_-24px_rgba(4,45,27,0.6)]'
       )}
     >
       {tags.length > 0 && (
@@ -102,9 +101,9 @@ export function TrainResultCard({ train, tags = [], journeyDate }: TrainResultCa
           </div>
           <Link
             href={href}
-            className="inline-flex h-10 items-center justify-center rounded-[var(--radius-md)] bg-[var(--yellow)] px-5 text-sm font-bold text-[var(--green-dark)] transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2"
+            className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2"
           >
-            View route
+            View route <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>
       </div>

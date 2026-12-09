@@ -13,9 +13,9 @@ function PaymentSuccessContent() {
   const itemLabel = itemType === 'package' ? 'package' : `${itemType} booking`
 
   return (
-    <div className="section-gap min-h-[70vh] bg-[var(--color-background)]">
+    <div className="section-gap min-h-[60vh] bg-[var(--color-background)]">
       <Container className="max-w-2xl">
-        <Card className="p-8 text-center sm:p-12">
+        <Card className="p-5 text-center sm:p-8">
           <CheckCircle2 size={56} className="mx-auto text-[var(--color-success)]" aria-hidden="true" />
           <h1 className="mt-6 text-h1 text-[var(--color-text-primary)]">Payment confirmed</h1>
           <p className="mx-auto mt-3 max-w-lg text-[var(--color-text-secondary)]">
@@ -39,9 +39,9 @@ function PaymentSuccessContent() {
 
 function PaymentSuccessFallback() {
   return (
-    <div className="section-gap min-h-[70vh] bg-[var(--color-background)]">
+    <div className="section-gap min-h-[60vh] bg-[var(--color-background)]">
       <Container className="max-w-2xl">
-        <Card className="p-8 text-center sm:p-12">
+        <Card className="p-5 text-center sm:p-8">
           <p className="text-[var(--color-text-secondary)]">Loading payment confirmation...</p>
         </Card>
       </Container>

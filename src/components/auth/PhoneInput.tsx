@@ -45,7 +45,7 @@ export function PhoneInput({
   onCountryChange,
   disabled = false,
   autoFocus = false,
-  placeholder = '98765 43210',
+  placeholder = 'Enter your mobile number',
 }: PhoneInputProps) {
   const id = useId()
   const [open, setOpen] = useState(false)

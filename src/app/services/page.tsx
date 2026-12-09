@@ -13,7 +13,7 @@ import {
   TrainFront,
 } from 'lucide-react'
 import { Button, Card, Container } from '@/components/ui'
-import { FlightPageHero, PAGE_HERO_IMAGES } from '@/components/flights/FlightPageHero'
+import { PageIntro } from '@/components/common/PageIntro'
 
 export const metadata: Metadata = {
   title: 'Travel Services',
@@ -74,33 +74,29 @@ const services = [
 
 export default function ServicesPage() {
   return (
-    <div className="bg-[var(--color-background)]">
-      <FlightPageHero
-        backgroundImage={PAGE_HERO_IMAGES.travel}
-        title="Travel planning, made simple."
-        subtitle="Everything in one place, from the first search to the final itinerary. LemonTrip brings the essential travel services together in one clear experience."
-      />
-
-      <section className="section-gap">
+    <div className="bg-white">
+      <PageIntro title="Travel services" description="Book transport and stays, explore holidays, or get help with your visa.">
+        <Link href="/contact" className="offer-action">Talk to our travel team <ArrowRight size={15} aria-hidden="true" /></Link>
+      </PageIntro>
+      <section className="pb-8">
         <Container>
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {services.map((service) => {
               const Icon = service.icon
               return (
-                <Card key={service.href} padding="none" hover className="group flex h-full flex-col overflow-hidden">
-                  <div className="relative h-44 overflow-hidden bg-[var(--green)]">
+                <Card key={service.href} padding="none" hover className="group flex h-full flex-col p-3">
+                  <div className="relative h-32 overflow-hidden rounded-xl bg-[var(--color-background-soft)] sm:h-36">
                     <Image src={service.image} alt="" fill sizes="(max-width: 768px) 100vw, 33vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,59,36,0.82)] to-transparent" />
-                    <div className="absolute bottom-4 left-4 flex items-center gap-2 text-[var(--yellow)]">
-                      <Icon size={18} aria-hidden="true" />
-                      <h2 className="text-lg font-bold">{service.title}</h2>
                     </div>
-                  </div>
-                  <div className="flex flex-1 flex-col p-5">
-                    <p className="text-body-sm flex-1 text-[var(--color-text-secondary)]">{service.description}</p>
-                    <Button variant="outline" className="mt-5 w-full" icon={<ArrowRight size={15} />} iconPosition="right" asChild>
-                      <Link href={service.href}>Explore {service.title}</Link>
-                    </Button>
+                  <div className="flex flex-1 flex-col px-1 pt-3">
+                    <h2 className="mb-1.5 flex items-center gap-2 text-lg font-bold text-black">
+                      <Icon size={17} aria-hidden="true" className="text-[var(--green-2)]" />
+                      {service.title}
+                    </h2>
+                    <p className="text-body-sm flex-1 text-neutral-600">{service.description}</p>
+                    <div className="mt-2">
+                      <Link href={service.href} className="offer-action">Explore {service.title} <ArrowRight size={15} aria-hidden="true" /></Link>
+                    </div>
                   </div>
                 </Card>
               )
@@ -109,14 +105,14 @@ export default function ServicesPage() {
         </Container>
       </section>
 
-      <section className="border-t border-[var(--color-border)] bg-white py-12">
+      <section className="border-t border-[var(--color-border)] bg-white py-7">
         <Container>
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-start gap-3">
               <ShieldCheck className="mt-1 shrink-0 text-[var(--green)]" size={24} />
               <div>
-                <h2 className="text-h3">A smoother way to plan</h2>
-                <p className="mt-1 text-body-sm text-[var(--color-text-secondary)]">Secure booking flows, clear information, and support when you need it.</p>
+                <h2 className="text-h3 text-black">A smoother way to plan</h2>
+                <p className="mt-1 text-body-sm text-neutral-600">Secure booking flows, clear information, and support when you need it.</p>
               </div>
             </div>
             <Button asChild icon={<ArrowRight size={15} />} iconPosition="right">

@@ -95,7 +95,7 @@ export default async function PackageDetailsPage({ params }: { params: Promise<{
   const pkg = await getPackageById(packageId)
 
   if (!pkg) {
-    return <div className="px-4 pb-16 pt-28 sm:px-6"><Container><Card className="py-12 text-center">
+    return <div className="px-4 pb-10 pt-28 sm:px-6"><Container><Card className="py-12 text-center">
       <h1 className="mb-2 text-h2">Package not found</h1>
       <p className="mb-6 text-[var(--color-text-secondary)]">This travel package is no longer available.</p>
       <Button asChild><Link href="/packages">Back to packages</Link></Button>
@@ -123,7 +123,7 @@ export default async function PackageDetailsPage({ params }: { params: Promise<{
   ]
 
   return (
-    <main className="pb-20">
+    <main className="pb-10">
       <div className="bg-gradient-to-b from-[#eaf2ec] via-[var(--color-background)] to-[var(--color-background)] px-4 pb-8 pt-6 sm:px-6 sm:pb-12 sm:pt-7">
         <Container className="max-w-6xl">
           <Link href="/packages" className="mb-5 inline-flex items-center gap-2 rounded-full border border-white/80 bg-white/80 px-4 py-2 text-xs font-semibold text-[var(--green-dark)] shadow-sm transition hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--green-2)]"><ArrowLeft size={15} />All holiday packages</Link>

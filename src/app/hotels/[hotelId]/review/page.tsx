@@ -93,7 +93,7 @@ function HotelReviewContent({ hotelId }: { hotelId: string }) {
   }
 
   return (
-    <div className="section-gap pb-20 bg-[var(--color-background)] min-h-screen">
+    <div className="section-gap pb-10 bg-[var(--color-background)] min-h-[65vh]">
       <Container>
         <Button
           variant="ghost"

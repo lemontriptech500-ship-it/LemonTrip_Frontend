@@ -45,14 +45,14 @@ export function BookingProgress({
   const currentIndex = Math.max(0, steps.findIndex(step => step.id === currentStep));
 
   return (
-    <div className={cn("w-full py-6", className)}>
+    <div className={cn("w-full py-4", className)}>
       <div className="flex items-center justify-between relative">
         {/* Background Track */}
         <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-[var(--color-surface-secondary)] z-0 rounded-full" />
         
         {/* Active Track */}
         <div 
-          className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-[var(--color-primary)] z-0 transition-all duration-300 rounded-full"
+          className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-[var(--green-2)] z-0 transition-all duration-300 rounded-full"
           style={{ width: `${steps.length > 1 ? (currentIndex / (steps.length - 1)) * 100 : 0}%` }}
         />
 
@@ -65,8 +65,8 @@ export function BookingProgress({
               <div 
                 className={cn(
                   "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors duration-300 border-2",
-                  isCompleted ? "bg-[var(--color-primary)] border-[var(--color-primary)] text-[var(--green-dark)]" :
-                  isActive ? "bg-[var(--color-surface)] border-[var(--color-primary)] text-[var(--green-dark)] shadow-[0_0_0_4px_rgba(250,211,17,0.18)]" :
+                  isCompleted ? "bg-[var(--green-dark)] border-[var(--green-dark)] text-white" :
+                  isActive ? "bg-[var(--color-surface)] border-[var(--green-2)] text-[var(--green-dark)] shadow-[0_0_0_4px_rgba(17,128,71,0.16)]" :
                   "bg-[var(--color-surface)] border-[var(--color-border)] text-[var(--color-text-muted)]"
                 )}
               >

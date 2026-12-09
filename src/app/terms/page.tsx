@@ -17,7 +17,7 @@ export default function TermsPage() {
       />
       <main className="section-gap bg-[var(--color-background)]">
         <Container className="max-w-3xl">
-          <section className="space-y-6 text-body text-[var(--color-text-secondary)]">
+          <section className="offer-surface space-y-5 p-4 text-body sm:p-6 text-[var(--color-text-secondary)]">
             <div>
               <h2 className="text-h2 text-[var(--color-text-primary)]">Bookings and payments</h2>
               <p className="mt-2">Availability, prices, supplier terms, cancellations, and refunds may vary by travel product and are shown during the booking process. A booking is confirmed only after the required payment and verification steps complete successfully.</p>

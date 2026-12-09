@@ -2,12 +2,48 @@
 @tailwind components;
 @tailwind utilities;
 
+.lemontrip-page,
+.lemontrip-overlay {
+  --field-radius: 10px;
+  --card-shadow: var(--offer-card-shadow);
+  --card-radius: var(--offer-card-radius);
+  --card-border: var(--offer-card-border);
+  --action-bg: var(--green-dark);
+  --action-fg: var(--white);
+  --action-hover: var(--color-secondary-hover);
+  --action-active: var(--green);
+  --action-focus: var(--green-2);
+  --section-gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+@layer components {
+  .offer-surface {
+    border: 1px solid var(--offer-card-border);
+    border-radius: var(--offer-card-radius);
+    background-color: var(--color-surface);
+    box-shadow: var(--offer-card-shadow);
+  }
+
+  .offer-action {
+    @apply inline-flex min-h-11 w-fit items-center gap-1.5 rounded-md text-sm font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2;
+    color: var(--green-dark);
+  }
+
+  .offer-action:hover {
+    color: var(--green-2);
+  }
+}
+
 /* ============================================================
    LEMONTRIP DESIGN TOKENS — Premium Travel
    Brand palette based on the approved Lemon Trip colors.
    ============================================================ */
 
 :root {
+  --offer-card-shadow: 0 12px 32px -18px rgb(4 45 27 / 45%);
+  --offer-card-radius: 20px;
+  --offer-card-border: rgb(6 59 36 / 11%);
+
   /* ─── Brand Palette from Lemon Trip landing page ─── */
   --green: #173e14;
   --green-dark: #063b24;

@@ -50,7 +50,7 @@ export default async function BlogDetailsPage({ params }: { params: Promise<{ po
   const relatedPosts = await getRelatedPosts(postId, 4)
   const gallery = getGallery(post, relatedPosts)
 
-  return <div className="min-h-screen bg-[var(--color-background)] pb-16 sm:pb-20">
+  return <div className="min-h-[65vh] bg-[var(--color-background)] pb-10 sm:pb-20">
     <section className="relative isolate min-h-[300px] overflow-hidden bg-[var(--green-dark)] pb-6 pt-[104px] sm:min-h-[330px] sm:pb-8 sm:pt-[116px] lg:min-h-[370px] lg:pb-8 lg:pt-[130px]">
       <div className="pointer-events-none absolute inset-0 -z-10 bg-cover bg-center" style={{ backgroundImage: `url('${post.imageUrl || '/Traveler Overlooking a Mosque Waterfront.png'}')` }} aria-hidden="true" />
       <div className="pointer-events-none absolute inset-0 -z-10 bg-gradient-to-r from-[#031f18]/90 via-[#063b24]/65 to-[#063b24]/25" aria-hidden="true" />

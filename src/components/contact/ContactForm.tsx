@@ -45,16 +45,16 @@ export function ContactForm({ initialSubject = '', initialMessage = '' }: { init
   }
 
   return (
-    <form onSubmit={submit} className="space-y-5" noValidate>
+    <form onSubmit={submit} className="space-y-4" noValidate>
       {status && <Alert variant={status.type === 'success' ? 'success' : 'error'}>{status.message}</Alert>}
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Input label="Name" value={form.name} onChange={(event) => update('name', event.target.value)} placeholder="Your name" leadingIcon={<User size={17} />} autoComplete="name" required disabled={loading} />
         <Input label="Email" type="email" value={form.email} onChange={(event) => update('email', event.target.value)} placeholder="you@example.com" leadingIcon={<Mail size={17} />} autoComplete="email" required disabled={loading} />
-        <Input label="Phone" type="tel" value={form.phone} onChange={(event) => update('phone', event.target.value)} placeholder="+91 98765 43210" leadingIcon={<Phone size={17} />} autoComplete="tel" required disabled={loading} />
+        <Input label="Phone" type="tel" value={form.phone} onChange={(event) => update('phone', event.target.value)} placeholder="Enter your phone number" leadingIcon={<Phone size={17} />} autoComplete="tel" required disabled={loading} />
         <Input label="Subject" value={form.subject} onChange={(event) => update('subject', event.target.value)} placeholder="How can we help?" required disabled={loading} />
       </div>
       <Textarea label="Message" value={form.message} onChange={(event) => update('message', event.target.value)} placeholder="Tell us a little more about your question..." rows={7} maxLength={5000} required disabled={loading} />
-      <div className="flex items-center justify-between gap-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-xs text-[var(--color-text-muted)]">We usually reply within one business day.</p>
         <Button type="submit" loading={loading} icon={<Send size={16} />}>
           Send Message

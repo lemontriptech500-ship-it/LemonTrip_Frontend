@@ -180,7 +180,7 @@ export function TravelRazorpayCheckout({
               onClick={() => setPaymentMethod('razorpay')}
               className={`flex-1 rounded-[var(--radius-md)] border-2 p-3 text-center font-medium transition ${
                 paymentMethod === 'razorpay'
-                  ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                  ? 'border-[var(--green-2)] bg-[var(--color-accent-soft)] text-[var(--green-dark)]'
                   : 'border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)]'
               }`}
             >
@@ -190,7 +190,7 @@ export function TravelRazorpayCheckout({
               onClick={() => setPaymentMethod('wallet')}
               className={`flex-1 rounded-[var(--radius-md)] border-2 p-3 text-center font-medium transition ${
                 paymentMethod === 'wallet'
-                  ? 'border-[var(--color-primary)] bg-[var(--color-primary-soft)] text-[var(--color-primary)]'
+                  ? 'border-[var(--green-2)] bg-[var(--color-accent-soft)] text-[var(--green-dark)]'
                   : 'border-[var(--color-border)] text-[var(--color-text-secondary)] hover:border-[var(--color-border-hover)]'
               }`}
             >
@@ -219,7 +219,7 @@ export function TravelRazorpayCheckout({
         )}
         <label className="text-sm font-medium text-[var(--color-text-secondary)] sm:col-span-2">
           Phone (optional)
-          <input value={phone} onChange={(event) => setPhone(event.target.value)} type="tel" placeholder="+91 98765 43210" className="mt-1 h-10 w-full rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-[var(--color-text-primary)]" />
+          <input value={phone} onChange={(event) => setPhone(event.target.value)} type="tel" placeholder="Enter your phone number" className="mt-1 h-10 w-full rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-[var(--color-text-primary)]" />
         </label>
       </div>
       <div className="mt-4 flex flex-col gap-2 sm:flex-row">

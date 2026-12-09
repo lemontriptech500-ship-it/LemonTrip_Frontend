@@ -30,7 +30,7 @@ export function HotelBookingSummary({ hotel, booking, query, continueAction }: H
   )
 
   return (
-    <aside className="rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 lg:sticky lg:top-24">
+    <aside className="offer-surface p-4 sm:p-5 lg:sticky lg:top-24">
       <h2 className="font-bold text-[var(--color-text-primary)]">Price summary</h2>
       <p className="mt-2 font-medium text-[var(--color-text-primary)]">{hotel.name}</p>
       <p className="text-sm text-[var(--color-text-secondary)]">
@@ -85,7 +85,7 @@ export function HotelBookingSummary({ hotel, booking, query, continueAction }: H
       ) : (
         <Link
           href={`/hotels/${hotel.id}?${query}`}
-          className="mt-5 inline-block text-sm font-medium text-[var(--color-primary)] hover:underline"
+          className="mt-5 inline-block text-sm font-medium text-[var(--green-dark)] hover:underline"
         >
           Edit rooms
         </Link>

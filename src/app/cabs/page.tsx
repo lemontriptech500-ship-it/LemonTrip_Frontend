@@ -1,9 +1,10 @@
 import type { Metadata } from 'next'
 import { CarFront } from 'lucide-react'
-import { CabCard } from '@/components/cabs/CabCard'
+import { CabResults } from '@/components/cabs/CabResults'
+import { ListingSearchHeader } from '@/components/common/ListingSearchHeader'
 import { CabSearchForm } from '@/components/cabs/CabSearchForm'
-import { FlightPageHero, PAGE_HERO_IMAGES } from '@/components/flights/FlightPageHero'
-import { Container, Card } from '@/components/ui'
+import { PAGE_HERO_IMAGES } from '@/components/flights/FlightPageHero'
+import { Container } from '@/components/ui'
 import { searchCabs } from '@/services/cabService'
 import type { CabOption } from '@/services/cabService'
 
@@ -30,17 +31,11 @@ export default async function CabsPage({ searchParams }: CabsPageProps) {
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] pb-16">
-      <FlightPageHero
-        backgroundImage={PAGE_HERO_IMAGES.travel}
-        title="A cab for every journey"
-        subtitle="Find a comfortable ride for airport pickups, city travel, and trips beyond the city."
-      >
-        <Card className="p-4 shadow-[var(--shadow-lg)] sm:p-6">
-          <CabSearchForm city={params.city} category={params.category} />
-        </Card>
-      </FlightPageHero>
+      <ListingSearchHeader image={PAGE_HERO_IMAGES.travel}>
+        <CabSearchForm key={JSON.stringify(params)} city={params.city} category={params.category} />
+      </ListingSearchHeader>
 
-      <Container className="pt-8">
+      <Container className="pt-6">
         <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--green-2)]">LemonTrip rides</p>
@@ -62,9 +57,7 @@ export default async function CabsPage({ searchParams }: CabsPageProps) {
             <p className="mt-2 text-sm text-[var(--color-text-secondary)]">Try another city or cab type.</p>
           </div>
         ) : (
-          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-            {cabs.map((cab) => <CabCard key={cab.id} cab={cab} />)}
-          </div>
+          <CabResults key={JSON.stringify(params)} cabs={cabs} />
         )}
         <p className="mt-6 text-xs text-[var(--color-text-muted)]">Prices are indicative and may vary by route, distance, and trip duration. Confirm the final fare when requesting a quote.</p>
       </Container>

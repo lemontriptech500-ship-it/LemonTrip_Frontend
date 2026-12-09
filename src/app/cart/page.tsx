@@ -13,8 +13,8 @@ export default function CartPage() {
 
   if (items.length === 0) {
     return (
-      <Container className="pt-10">
-        <div className="flex flex-col items-center gap-5 py-20 text-center">
+      <Container className="pt-6">
+        <div className="flex flex-col items-center gap-5 py-10 sm:py-12 text-center">
           <ShoppingBag size={56} className="text-[var(--color-border)]" />
           <h2 className="text-h1 text-[var(--color-text-primary)]">Your Cart is Empty</h2>
           <p className="text-body text-[var(--color-text-secondary)] max-w-md">
@@ -34,7 +34,7 @@ export default function CartPage() {
   }
 
   return (
-    <Container className="pt-10">
+    <Container className="pt-6">
       <p className="text-body text-[var(--color-text-secondary)]">
         {totalItems()} item{totalItems() > 1 ? 's' : ''} in your cart
       </p>
@@ -44,7 +44,7 @@ export default function CartPage() {
           {items.map((item) => (
             <div
               key={item.id}
-              className="p-5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] flex flex-col sm:flex-row gap-4"
+              className="offer-surface p-4 sm:p-5 flex flex-col sm:flex-row gap-4"
             >
               {item.imageUrl && (
                 <div className="relative w-full sm:w-28 h-28 rounded-[var(--radius-md)] overflow-hidden shrink-0 bg-[var(--color-surface-secondary)]">
@@ -55,7 +55,7 @@ export default function CartPage() {
               <div className="flex-1 min-w-0">
                 <div className="flex justify-between items-start">
                   <div>
-                    <span className="text-label text-[var(--color-primary)]">{item.type}</span>
+                    <span className="text-label text-[var(--green-dark)]">{item.type}</span>
                     <h3 className="text-h4 mt-0.5">{item.name}</h3>
                   </div>
                   <button
@@ -118,7 +118,7 @@ export default function CartPage() {
         </div>
 
         <div className="lg:col-span-1">
-          <div className="p-6 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] sticky top-24">
+          <div className="offer-surface p-4 sm:p-5 sticky top-24">
             <h3 className="text-h3 mb-5">Order Summary</h3>
 
             <div className="space-y-3 mb-5">

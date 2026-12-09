@@ -19,13 +19,13 @@ export function CabSearchForm({ city = '', category = '' }: { city?: string; cat
   }
 
   return (
-    <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_auto] md:items-end">
+    <form onSubmit={handleSubmit} className="grid gap-2 rounded-xl border border-[var(--color-border)] p-2 md:grid-cols-[minmax(0,1fr)_minmax(0,0.8fr)_220px] md:items-end">
       <Input name="city" label="Pickup city" placeholder="e.g. Delhi" defaultValue={city} leadingIcon={<MapPin size={16} />} />
       <label className="flex flex-col gap-2 text-sm font-semibold text-[var(--green-dark)]">
         Cab type
         <span className="relative">
           <CarFront size={16} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
-          <select name="category" defaultValue={category} className="min-h-12 w-full rounded-xl border border-[var(--color-border)] bg-white pl-10 pr-4 text-sm outline-none focus:border-[var(--green)] focus:ring-2 focus:ring-[var(--green)]/15">
+          <select name="category" defaultValue={category} className="min-h-10 w-full rounded-xl border border-[var(--color-border)] bg-white pl-10 pr-4 text-sm outline-none focus:border-[var(--green)] focus:ring-2 focus:ring-[var(--green)]/15">
             <option value="">All cab types</option>
             <option value="Sedan">Sedan</option>
             <option value="SUV">SUV</option>
@@ -34,7 +34,7 @@ export function CabSearchForm({ city = '', category = '' }: { city?: string; cat
           </select>
         </span>
       </label>
-      <Button type="submit" size="lg" icon={<Search size={16} />} className="w-full md:w-auto">Find cabs</Button>
+      <Button type="submit" variant="ghost" size="md" icon={<Search size={16} />} className="w-full md:w-auto inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2">Update search</Button>
     </form>
   )
 }

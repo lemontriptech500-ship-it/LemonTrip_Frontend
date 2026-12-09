@@ -9,7 +9,7 @@ import { FlightPageHero, PAGE_HERO_IMAGES } from '@/components/flights/FlightPag
 export default function VisaServiceLayout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="print:hidden">
+      <div className="print:hidden [&_h2]:text-black [&_p]:text-neutral-600">
         <FlightPageHero
           compact
           backgroundImage={PAGE_HERO_IMAGES.visa}

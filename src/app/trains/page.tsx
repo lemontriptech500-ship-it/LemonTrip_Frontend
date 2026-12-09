@@ -7,7 +7,6 @@ import { Container } from '@/components/ui'
 import { TrainSearchForm } from '@/components/search/TrainSearchForm'
 import { searchTrains } from '@/services/trainService'
 import { useTrainFilters } from '@/hooks/useTrainFilters'
-import { PAGE_HERO_IMAGES } from '@/constants/pageHeroImages'
 import { FlightDateStrip } from '@/components/flights/FlightDateStrip'
 import { parseISODate, toISODate } from '@/components/flights/flightFormat'
 import { TrainFilters, TrainMobileFilters } from '@/components/trains/TrainFilters'
@@ -22,11 +21,7 @@ const DAY = 86_400_000
 /** Compact green band with the search form. Results start right below it. */
 function SearchBand({ children }: { children?: React.ReactNode }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[var(--green-dark)] pb-6 pt-[calc(var(--site-header-height)+20px)] sm:pt-[calc(var(--site-header-height)+28px)]">
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url('${PAGE_HERO_IMAGES.train}')` }} />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#031f18] via-[#063b24]/90 to-[#063b24]/70" />
-      </div>
+    <section className="relative bg-[var(--color-background)]">
       <Container>{children}</Container>
     </section>
   )
@@ -120,7 +115,7 @@ function TrainResultsContent() {
   return (
     <div className="bg-[var(--color-background)] pb-24 lg:pb-16">
       <SearchBand>
-        <div className="rounded-[var(--radius-xl)] border border-white/10 bg-white p-4 shadow-lg sm:p-5">
+        <div className="rounded-b-xl border border-t-0 border-[var(--color-border)] bg-white p-2.5 sm:px-4 sm:py-3">
           <TrainSearchForm key={searchKey} variant="bar" defaults={{ from, to, journeyDate, travelClass: travelClass || 'all' }} />
         </div>
       </SearchBand>
@@ -231,7 +226,7 @@ export default function TrainsPage() {
         <div className="bg-[var(--color-background)] pb-20" aria-busy="true">
           {/* Keep the band while loading so the transparent header stays readable */}
           <SearchBand />
-          <Container className="pt-6">
+          <Container className="pt-4">
             <div className="flex flex-col gap-5">
               <TrainResultSkeleton />
               <TrainResultSkeleton />

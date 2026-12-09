@@ -30,7 +30,7 @@ export function PaymentMethodSelector({ selected, onSelect }: PaymentMethodSelec
             className={cn(
               "flex items-center gap-4 p-4 w-full text-left rounded-[var(--radius-lg)] border transition-all duration-200",
               isSelected 
-                ? "border-[var(--color-primary)] bg-[var(--color-primary-soft)] shadow-[var(--shadow-sm)]"
+                ? "border-[var(--green-2)] bg-[var(--color-accent-soft)] shadow-[var(--shadow-sm)]"
                 : "border-[var(--color-border)] bg-[var(--color-surface)] hover:border-[var(--color-secondary-hover)]"
             )}
           >

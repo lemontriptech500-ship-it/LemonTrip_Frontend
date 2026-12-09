@@ -8,7 +8,6 @@ import type { Hotel } from '@/types/hotels'
 import { getHotelCatalog, searchHotels } from '@/services/hotelService'
 import { useHotelFilters } from '@/hooks/useHotelFilters'
 import { formatStayDate, getHotelSearchFromUrl, getNightCount, isHotelSearchComplete } from '@/lib/hotelUtils'
-import { PAGE_HERO_IMAGES } from '@/constants/pageHeroImages'
 import { HotelSearchForm } from '@/components/search/HotelSearchForm'
 import { HotelFilters, HotelMobileFilters } from '@/components/hotels/HotelFilters'
 import { HotelResultsHeader } from '@/components/hotels/HotelResultsHeader'
@@ -19,11 +18,7 @@ import { HotelEmptyState } from '@/components/hotels/HotelEmptyState'
 /** Compact green band with the search form. Results start right below it. */
 function SearchBand({ children }: { children?: React.ReactNode }) {
   return (
-    <section className="relative isolate overflow-hidden bg-[var(--green-dark)] pb-6 pt-[calc(var(--site-header-height)+20px)] sm:pt-[calc(var(--site-header-height)+28px)]">
-      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
-        <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url('${PAGE_HERO_IMAGES.hotel}')` }} />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#031f18] via-[#063b24]/90 to-[#063b24]/70" />
-      </div>
+    <section className="relative bg-[var(--color-background)]">
       <Container>{children}</Container>
     </section>
   )
@@ -109,12 +104,12 @@ function HotelResultsContent() {
   return (
     <div className="bg-[var(--color-background)] pb-24 lg:pb-16">
       <SearchBand>
-        <div id="hotel-search-form" className="rounded-[var(--radius-xl)] border border-white/10 bg-white p-4 shadow-lg sm:p-5">
+        <div id="hotel-search-form" className="rounded-b-xl border border-t-0 border-[var(--color-border)] bg-white p-2.5 sm:px-4 sm:py-3">
           <HotelSearchForm key={searchQuery} variant="bar" defaults={search} />
         </div>
       </SearchBand>
 
-      <Container className="pt-6">
+      <Container className="pt-4">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-7">
           {showResults && (
             <aside className="hidden w-[300px] shrink-0 lg:sticky lg:top-[calc(var(--site-header-height)+12px)] lg:block lg:max-h-[calc(100vh-var(--site-header-height)-24px)] lg:overflow-y-auto">
@@ -206,7 +201,7 @@ export default function HotelsPage() {
         <div className="bg-[var(--color-background)] pb-20">
           {/* Keep the band in the fallback so the transparent header is never over a white page */}
           <SearchBand />
-          <Container className="pt-6">
+          <Container className="pt-4">
             <div className="flex flex-col gap-5" aria-busy="true" aria-label="Loading hotel search results">
               <HotelResultSkeleton />
               <HotelResultSkeleton />

@@ -148,13 +148,13 @@ export function FlightSearchForm({
   // ---- shared styling -------------------------------------------------
   const fieldLabelClass = 'mb-0.5 flex items-center justify-between text-[12.5px] font-medium text-neutral-500'
   const fieldBoxClass = `min-w-0 rounded-xl border border-neutral-200 px-4 transition-colors hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200 lg:last:border-r-0 ${
-    hero ? 'py-3.5' : 'py-2.5'
+    hero ? 'py-3.5' : bar ? 'py-1.5' : 'py-2.5'
   }`
   const cityInputClass = `w-full bg-transparent font-bold text-neutral-900 placeholder:font-medium placeholder:text-neutral-400 focus:outline-none ${
-    hero ? 'h-9 text-[22px] placeholder:text-[18px]' : 'h-9 text-[17px] placeholder:text-[15px]'
+    hero ? 'h-9 text-[22px] placeholder:text-[18px]' : bar ? 'h-7 text-[15px] placeholder:text-[14px]' : 'h-9 text-[17px] placeholder:text-[15px]'
   }`
   const dateSkin =
-    '[&_button]:!h-auto [&_button]:!min-h-[3.5rem] [&_button]:!items-start [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!bg-transparent [&_button]:!px-0 [&_button]:!py-0 [&_button]:!shadow-none [&_button]:!ring-0 [&_button>svg]:!mt-1 [&_button>span]:!whitespace-normal [&_button:disabled]:!opacity-100'
+    (bar ? '[&_button]:!min-h-[1.75rem] ' : '[&_button]:!min-h-[2.5rem] ') + '[&_button]:!h-auto [&_button]:!items-start [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!bg-transparent [&_button]:!px-0 [&_button]:!py-0 [&_button]:!shadow-none [&_button]:!ring-0 [&_button>svg]:!mt-1 [&_button>span]:!whitespace-normal [&_button:disabled]:!opacity-100'
 
   const renderDate = (emptyTitle: string, emptySub: string) =>
     function DateValue(d: Date | null) {
@@ -182,7 +182,7 @@ export function FlightSearchForm({
   return (
     <form onSubmit={handleSearch} className="w-full">
       {/* Trip type + right-hand info */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+      <div className={`${bar ? 'mb-1.5' : 'mb-3'} flex flex-wrap items-center justify-between gap-x-6 gap-y-2`}>
         <div role="radiogroup" aria-label="Trip type" className="flex items-center gap-5">
           {([
             { id: 'oneway', label: 'One Way', disabled: false },
@@ -324,7 +324,7 @@ export function FlightSearchForm({
           <div className="flex items-start gap-2.5">
             <User size={18} className="mt-1 shrink-0 text-neutral-500" aria-hidden="true" />
             <div>
-              <div className="text-[22px] font-extrabold leading-tight text-neutral-900">{travelOpt.travellers}</div>
+              <div className={`${bar ? 'text-[16px]' : 'text-[22px]'} font-extrabold leading-tight text-neutral-900`}>{travelOpt.travellers}</div>
               <div className="text-[13px] text-neutral-600">{travelOpt.cls}</div>
             </div>
           </div>
@@ -346,7 +346,7 @@ export function FlightSearchForm({
         {bar && (
           <button
             type="submit"
-            className="col-span-2 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-xl bg-[var(--yellow)] px-8 text-[15px] font-extrabold text-[var(--green-dark)] transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1.5 lg:rounded-lg"
+            className="col-span-2 flex min-h-[2.5rem] items-center justify-center gap-2 rounded-md px-4 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1 lg:self-center lg:rounded-lg"
           >
             <Search size={18} aria-hidden="true" />
             Update search

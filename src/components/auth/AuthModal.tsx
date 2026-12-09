@@ -66,7 +66,7 @@ export function AuthModal() {
   const isSignin = mode === 'signin'
 
   return createPortal(
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
+    <div className="lemontrip-overlay fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6">
       {/* Neutral dark backdrop (no blur, no colour tint) like MakeMyTrip */}
       <div
         className="absolute inset-0 bg-black/60 animate-in fade-in"
@@ -80,7 +80,7 @@ export function AuthModal() {
         aria-modal="true"
         aria-labelledby="auth-modal-title"
         tabIndex={-1}
-        className="relative z-10 flex h-[min(500px,calc(100dvh-1.5rem))] sm:h-[min(500px,calc(100dvh-3rem))] w-full max-w-[800px] overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-2xl outline-none animate-in fade-in zoom-in-95"
+        className="relative z-10 flex h-[min(500px,calc(100dvh-1.5rem))] sm:h-[min(500px,calc(100dvh-3rem))] w-full max-w-[800px] overflow-hidden offer-surface outline-none animate-in fade-in zoom-in-95"
       >
         {/* Brand panel (hidden on small screens) */}
         <AuthImageSlider heading="Go further with every journey." />

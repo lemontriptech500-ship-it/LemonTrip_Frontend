@@ -21,7 +21,7 @@ const paddingStyles = {
 
 const shadowStyles = {
   none: '',
-  sm: 'shadow-[var(--shadow-sm)]',
+  sm: 'shadow-[var(--card-shadow,var(--shadow-sm))]',
   md: 'shadow-[var(--shadow-md)]',
   lg: 'shadow-[var(--shadow-lg)]',
 }
@@ -41,7 +41,7 @@ export function Card({
       id={id}
       role={role}
       className={cn(
-        'rounded-[var(--radius-xl)] border border-[var(--color-border-light)] bg-[var(--color-surface)]',
+        'rounded-[var(--card-radius,var(--radius-xl))] border border-[var(--card-border,var(--color-border-light))] bg-[var(--color-surface)]',
         paddingStyles[padding],
         shadowStyles[shadow],
         hover && 'transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-[var(--shadow-lg)] hover:border-[var(--color-border-strong)]',

@@ -92,7 +92,7 @@ function HotelPaymentContent({ hotelId }: { hotelId: string }) {
   ).accommodationTotal
 
   return (
-    <div className="section-gap pb-20 bg-[var(--color-background)] min-h-screen">
+    <div className="section-gap pb-10 bg-[var(--color-background)] min-h-[65vh]">
       <Container>
         <div className="mb-8 max-w-3xl mx-auto">
           <BookingProgress currentStep="payment" steps={HOTEL_BOOKING_STEPS} />

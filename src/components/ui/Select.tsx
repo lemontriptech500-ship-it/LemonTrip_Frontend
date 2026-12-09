@@ -74,7 +74,7 @@ export function Select({
           aria-invalid={hasError}
           aria-describedby={helperText || error ? helperId : undefined}
           className={cn(
-            'w-full appearance-none rounded-[var(--radius-md)] border bg-[var(--color-surface)]',
+            'w-full appearance-none rounded-[var(--field-radius,var(--radius-md))] border bg-[var(--color-surface)]',
             isDarkGreen ? 'text-[var(--color-primary-dark)]' : 'text-[var(--color-text-primary)]',
             'transition-colors duration-150',
             'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-0',

@@ -15,23 +15,23 @@ export default async function TrainDetailsPage({ params, searchParams }: { param
 
   const price = Number(train.price.replace(/[^\d.]/g, '')) || 0
   return (
-    <div className="min-h-screen bg-[var(--color-background)] pb-20 pt-6 sm:pt-8">
+    <div className="min-h-[65vh] bg-[var(--color-background)] pb-10 pt-2 sm:pt-3">
       <Container className="max-w-6xl">
         <Button variant="ghost" size="sm" asChild icon={<ArrowLeft size={16} />}><Link href="/trains">Back to trains</Link></Button>
-        <BookingProgress currentStep="trip" steps={CATALOG_BOOKING_STEPS} className="mx-auto max-w-2xl py-5" />
-        <div className="mt-2 rounded-2xl bg-gradient-to-br from-[#063b24] via-[#0b512e] to-[#173e14] p-6 text-white shadow-[var(--shadow-lg)] sm:p-8">
+        <BookingProgress currentStep="trip" steps={CATALOG_BOOKING_STEPS} className="mx-auto max-w-xl py-2" />
+        <div className="mt-1 rounded-2xl bg-gradient-to-br from-[#063b24] via-[#0b512e] to-[#173e14] p-4 text-white shadow-[var(--shadow-lg)] sm:p-5">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-center gap-4"><span className="rounded-xl bg-[var(--yellow)] p-3 text-[var(--green-dark)]"><TrainFront size={28} /></span><div><p className="text-sm font-semibold uppercase tracking-wide text-[var(--yellow)]">Train ticket · {train.number}</p><h1 className="mt-1 font-heading text-3xl font-semibold sm:text-4xl">{train.name}</h1><p className="mt-1 text-white/80">{train.from} to {train.to}</p></div></div>
             <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-semibold text-white/90">Sample schedule</span>
           </div>
-          <div className="mt-7 grid gap-4 rounded-xl border border-white/15 bg-white/10 p-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:p-5">
+          <div className="mt-4 grid gap-3 rounded-xl border border-white/15 bg-white/10 p-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center sm:p-5">
             <div><p className="text-sm opacity-75">Departure</p><p className="mt-1 text-2xl font-bold">{train.departure}</p><p className="font-medium">{train.from}</p></div>
-            <div className="flex items-center gap-2 text-sm sm:flex-col"><span className="h-px w-12 bg-current sm:h-8 sm:w-px"/><Clock3 size={16}/><span>{train.duration}</span><span className="h-px w-12 bg-current sm:h-8 sm:w-px"/></div>
+            <div className="flex items-center gap-2 text-sm sm:flex-col"><span className="h-px w-12 bg-current sm:h-4 sm:w-px"/><Clock3 size={16}/><span>{train.duration}</span><span className="h-px w-12 bg-current sm:h-4 sm:w-px"/></div>
             <div className="sm:text-right"><p className="text-sm opacity-75">Arrival</p><p className="mt-1 text-2xl font-bold">{train.arrival}</p><p className="font-medium">{train.to}</p></div>
           </div>
         </div>
 
-        <div className="mt-7 grid items-start gap-6 lg:grid-cols-[1fr_380px]">
+        <div className="mt-4 grid items-start gap-4 lg:grid-cols-[1fr_380px]">
           <div className="space-y-5">
               <Card className="rounded-2xl border-[var(--color-border-light)] p-6 shadow-[var(--shadow-sm)] sm:p-7">
               <h2 className="text-xl font-bold">Journey details</h2>
