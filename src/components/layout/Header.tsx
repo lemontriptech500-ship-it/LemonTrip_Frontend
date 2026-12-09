@@ -38,7 +38,7 @@ export function Header() {
     <header data-compact={scrolled} className="site-header fixed inset-x-0 top-0 z-50 w-full text-white print:hidden" role="banner">
       <div aria-hidden="true" className={cn(
         'pointer-events-none absolute inset-0 transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none',
-        scrolled || !overlay ? 'bg-[var(--green-dark)] shadow-lg' : 'bg-gradient-to-b from-[#031f18]/95 to-[#063b24]/85'
+        scrolled || !overlay ? 'bg-[var(--green-dark)] shadow-lg' : 'bg-gradient-to-b from-[#031f18]/85 to-[#063b24]/35'
       )} />
       <Container className="site-header-utility relative flex items-center justify-between gap-3">
         <Link href="/" className="inline-flex h-12 w-[150px] shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--yellow)] sm:h-14 sm:w-[190px]" aria-label={`${SITE_NAME} â€” Go to homepage`}>
@@ -63,9 +63,12 @@ export function Header() {
           <MobileNavigation />
         </div>
       </Container>
-      <Container className="relative max-md:!px-0">
-        <DesktopNavigation />
-      </Container>
+      {/* On the home page the service navigation is part of the hero search card */}
+      {pathname !== '/' && (
+        <Container className="relative max-md:!px-0">
+          <DesktopNavigation />
+        </Container>
+      )}
     </header>
     <AuthModal />
     <AuthModalLauncher />

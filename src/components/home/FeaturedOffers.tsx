@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Container, Card } from '@/components/ui'
 import { featuredOffers } from '@/data/offers'
-import { ArrowRight, Tag } from 'lucide-react'
+import { ArrowRight, Check, Tag } from 'lucide-react'
 
 function getOfferHref(category: string) {
   const normalizedCategory = category.toLowerCase()
@@ -23,15 +23,12 @@ function getOfferTitle(title: string) {
 /**
  * FeaturedOffers
  * ------------------------------------------------------------
- * Visual language brought in line with the reference index.html
- * ".packages" cards, while keeping your existing offer/code data
- * model (this section shows discount codes, not bookable
- * packages, so the content stays as-is):
- *  - category label becomes a solid badge pill over the image
- *    (top-left), instead of a centered icon-only placeholder
- *  - card corners/shadow deepened to --shadow-lg (now matches
- *    the reference's softer, larger-spread shadow token)
- *  - Section headings follow the shared Inter typography system.
+ * Restyled to match the hero search card:
+ *  - horizontal cards (photo left, details right), 2 per row on desktop
+ *  - same white card / soft ring / deep-green shadow language as the hero
+ *  - category shown as the hero's mint "check" pill (no more yellow badge)
+ *  - "Book now" uses the hero SEARCH button style: solid dark green pill,
+ *    uppercase, wide tracking, turns brand green on hover
  */
 
 export function FeaturedOffers() {
@@ -55,63 +52,65 @@ export function FeaturedOffers() {
           </Link>
         </div>
 
-        <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:mt-3 lg:grid-cols-4">
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:mt-4 lg:grid-cols-2 lg:gap-5">
           {activeOffers.map((offer) => (
-            <Card
+            <article
               key={offer.id}
-              hover
-              padding="none"
-              className="group relative flex h-full min-w-0 flex-col overflow-hidden rounded-[20px] !shadow-[var(--shadow-sm)] transition hover:!shadow-[var(--shadow-lg)]"
+              className="group flex min-w-0 flex-col gap-4 rounded-[20px] bg-white p-3 shadow-[0_12px_32px_-18px_rgba(4,45,27,0.45)] ring-1 ring-black/5 transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_24px_60px_-24px_rgba(4,45,27,0.6)] sm:flex-row sm:p-3.5"
             >
-              <div className={`relative h-44 w-full shrink-0 overflow-hidden sm:h-36 lg:h-32 2xl:h-36 ${offer.imageColor}`}>
+              {/* Photo */}
+              <div className={`relative h-44 w-full shrink-0 overflow-hidden rounded-2xl sm:h-auto sm:min-h-[190px] sm:w-[190px] ${offer.imageColor}`}>
                 {offer.imageUrl ? (
                   <Image
                     src={offer.imageUrl}
                     alt=""
                     fill
-                    sizes="(max-width: 639px) 100vw, (max-width: 1023px) 50vw, 25vw"
+                    sizes="(max-width: 639px) 100vw, 190px"
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 ) : (
-                  <Tag
-                    className="absolute inset-0 m-auto text-[var(--color-text-muted)]"
-                    size={40}
-                    aria-hidden="true"
-                  />
+                  <Tag className="absolute inset-0 m-auto text-[var(--color-text-muted)]" size={40} aria-hidden="true" />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,59,36,0.55)] to-transparent" />
-
-                {/* Category as a solid badge pill, like the reference's "BEST SELLER" tag */}
-                <span className="absolute left-3 top-3 rounded-full bg-[var(--yellow)] px-3 py-1 text-[10px] font-extrabold uppercase tracking-wide text-[var(--green-dark)]">
-                  {offer.category}
-                </span>
+                <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,59,36,0.35)] to-transparent" />
               </div>
 
-              <div className="flex flex-grow flex-col p-4">
-                <div className="mb-2 flex flex-wrap items-start justify-between gap-2">
-                  <h3 className="min-w-0 flex-1 text-base font-bold leading-snug text-[var(--green-dark)]">{getOfferTitle(offer.title)}</h3>
-                  {offer.discount && <span className="shrink-0 rounded-full bg-[var(--color-primary-soft)] px-2 py-1 text-xs font-extrabold text-[var(--green-2)]">{offer.discount}</span>}
-                </div>
-                <p className="mb-4 text-sm leading-relaxed text-[var(--color-text-secondary)]">
-                  {offer.description}
-                </p>
-
-                {offer.code && (
-                  <div className="mt-auto flex items-center justify-between rounded-[var(--radius-sm)] border border-dashed border-[var(--color-border)] bg-[var(--color-surface-secondary)] p-3">
-                    <span className="text-xs text-[var(--color-text-muted)]">Code</span>
-                    <span className="break-all font-mono text-xs font-bold text-[var(--color-text-primary)]">
-                      {offer.code}
+              {/* Details */}
+              <div className="flex min-w-0 flex-1 flex-col py-1 sm:pr-2">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-[#e6f6ec] px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-neutral-900">
+                    <span className="flex h-4 w-4 items-center justify-center rounded-full bg-[var(--green-2)] text-white">
+                      <Check size={10} strokeWidth={3} aria-hidden="true" />
                     </span>
-                  </div>
-                )}
-                <Link
-                  href={getOfferHref(offer.category)}
-                  className="mt-3 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--yellow)] px-4 text-xs font-bold text-[var(--green-dark)] transition duration-200 hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)]"
-                >
-                  Book now <ArrowRight size={16} aria-hidden="true" />
-                </Link>
+                    {offer.category}
+                  </span>
+                  {offer.discount && (
+                    <span className="shrink-0 rounded-full bg-[var(--green-dark)] px-2.5 py-1 text-xs font-extrabold text-white">
+                      {offer.discount}
+                    </span>
+                  )}
+                </div>
+
+                <h3 className="text-lg font-bold leading-snug text-[var(--green-dark)]">{getOfferTitle(offer.title)}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[var(--color-text-secondary)]">{offer.description}</p>
+
+                <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
+                  {offer.code ? (
+                    <div className="flex items-center gap-2 rounded-xl border border-dashed border-[var(--green-2)]/40 bg-[#f3fbf6] px-3 py-2">
+                      <span className="text-xs text-[var(--color-text-muted)]">Code</span>
+                      <span className="break-all font-mono text-xs font-bold text-[var(--green-dark)]">{offer.code}</span>
+                    </div>
+                  ) : (
+                    <span />
+                  )}
+                  <Link
+                    href={getOfferHref(offer.category)}
+                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--green-dark)] px-6 text-[13px] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-12px_rgba(6,59,36,0.8)] transition-colors hover:bg-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow)] focus-visible:ring-offset-2"
+                  >
+                    Book now <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
+                </div>
               </div>
-            </Card>
+            </article>
           ))}
         </div>
       </Container>

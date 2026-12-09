@@ -2,7 +2,22 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { Plane, MapPin, ArrowRightLeft, ArrowRight } from 'lucide-react'
+import Link from 'next/link'
+import {
+  Plane,
+  PlaneTakeoff,
+  PlaneLanding,
+  ArrowRightLeft,
+  Search,
+  User,
+  GraduationCap,
+  ShieldCheck,
+  Users,
+  BriefcaseMedical,
+  FileText,
+  MapPin,
+  Info,
+} from 'lucide-react'
 import { DatePicker } from '@/components/ui/DatePicker'
 import { buildSearchUrl } from '@/lib/searchParams'
 
@@ -30,13 +45,42 @@ import { buildSearchUrl } from '@/lib/searchParams'
  * into a single one that's just a normal item in the flex flow.
  */
 
-export function FlightSearchForm() {
+// Special-fare chips shown in the hero card (visual selection only —
+// edit the copy here, or wire `fare` into the search URL when the API supports it).
+const SPECIAL_FARES = [
+  { id: 'regular', title: 'Regular', sub: 'Regular fares', icon: Plane },
+  { id: 'student', title: 'Student', sub: 'Extra discounts', icon: GraduationCap },
+  { id: 'armed', title: 'Armed Forces', sub: 'Up to ₹600 off', icon: ShieldCheck },
+  { id: 'senior', title: 'Senior Citizen', sub: 'Up to ₹600 off', icon: Users },
+  { id: 'doctor', title: 'Doctor and Nurses', sub: 'Up to ₹600 off', icon: BriefcaseMedical },
+  { id: 'gst', title: 'Have a GST number?', sub: 'Assured GST invoice', icon: FileText, badge: 'NEW' },
+] as const
+
+const TRAVELLER_OPTIONS = [
+  { value: '1-economy', travellers: '1 Traveller', cls: 'Economy' },
+  { value: '2-economy', travellers: '2 Travellers', cls: 'Economy' },
+  { value: '1-business', travellers: '1 Traveller', cls: 'Business' },
+  { value: '2-business', travellers: '2 Travellers', cls: 'Business' },
+]
+
+const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
+const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+/**
+ * variant="hero" → full MakeMyTrip-style home card (3 trip types, special
+ * fares, quick tools, search button straddling the card's bottom edge).
+ * default        → compact form used on /flights and in Modify Search.
+ */
+export function FlightSearchForm({ variant = 'default' }: { variant?: 'hero' | 'default' }) {
+  const hero = variant === 'hero'
   const router = useRouter()
   const [tripType, setTripType] = useState<'oneway' | 'roundtrip'>('roundtrip')
   const [fromCity, setFromCity] = useState('')
   const [toCity, setToCity] = useState('')
   const [departureDate, setDepartureDate] = useState('')
   const [returnDate, setReturnDate] = useState('')
+  const [travel, setTravel] = useState('1-economy')
+  const [fare, setFare] = useState<string>('regular')
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault()
@@ -79,130 +123,289 @@ export function FlightSearchForm() {
     setToCity(fromCity)
   }
 
-  const fieldLabelClass = 'mb-1 block text-[11px] font-medium text-neutral-500'
+  const travelOpt = TRAVELLER_OPTIONS.find((o) => o.value === travel) ?? TRAVELLER_OPTIONS[0]
+
+  // ---- shared styling -------------------------------------------------
+  const fieldLabelClass = 'mb-0.5 flex items-center justify-between text-[12.5px] font-medium text-neutral-500'
+  const fieldBoxClass = `min-w-0 rounded-xl border border-neutral-200 px-4 transition-colors hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200 lg:last:border-r-0 ${
+    hero ? 'py-3.5' : 'py-2.5'
+  }`
+  const cityInputClass = `w-full bg-transparent font-bold text-neutral-900 placeholder:font-medium placeholder:text-neutral-400 focus:outline-none ${
+    hero ? 'h-9 text-[22px] placeholder:text-[18px]' : 'h-9 text-[17px] placeholder:text-[15px]'
+  }`
+  const dateSkin =
+    '[&_button]:!h-auto [&_button]:!min-h-[3.5rem] [&_button]:!items-start [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!bg-transparent [&_button]:!px-0 [&_button]:!py-0 [&_button]:!shadow-none [&_button]:!ring-0 [&_button>svg]:!mt-1 [&_button>span]:!whitespace-normal [&_button:disabled]:!opacity-100'
+
+  const renderDate = (emptyTitle: string, emptySub: string) =>
+    function DateValue(d: Date | null) {
+      if (!d) {
+        return (
+          <span className="block">
+            <span className="block text-[17px] font-medium text-neutral-400">{emptyTitle}</span>
+            <span className="block text-[12px] font-normal text-neutral-400">{emptySub}</span>
+          </span>
+        )
+      }
+      return (
+        <span className="block text-neutral-900">
+          <span className="flex items-baseline gap-1.5">
+            <span className="text-[28px] font-extrabold leading-none">{d.getDate()}</span>
+            <span className="text-[16px] font-bold">
+              {MONTHS[d.getMonth()]}&apos;{String(d.getFullYear()).slice(2)}
+            </span>
+          </span>
+          <span className="mt-1 block text-[13px] font-normal text-neutral-600">{WEEKDAYS[d.getDay()]}</span>
+        </span>
+      )
+    }
+
   return (
     <form onSubmit={handleSearch} className="w-full">
-      {/* Trip Type */}
-      <div className="mb-2 flex items-center justify-end">
-        <div className="inline-flex items-center rounded-full border border-neutral-200 bg-white p-1 shadow-sm">
-          <button
-            type="button"
-            onClick={() => setTripType('oneway')}
-            className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-all ${
-              tripType === 'oneway'
-                ? 'bg-[var(--green-dark)] text-white'
-                : 'text-neutral-600 hover:bg-neutral-100'
-            }`}
-          >
-            One Way
-          </button>
-          <button
-            type="button"
-            onClick={() => setTripType('roundtrip')}
-            className={`rounded-full px-3.5 py-1.5 text-[11px] font-semibold transition-all ${
-              tripType === 'roundtrip'
-                ? 'bg-[var(--green-dark)] text-white'
-                : 'text-neutral-600 hover:bg-neutral-100'
-            }`}
-          >
-            Round Trip
-          </button>
+      {/* Trip type + right-hand info */}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-6 gap-y-2">
+        <div role="radiogroup" aria-label="Trip type" className="flex items-center gap-5">
+          {([
+            { id: 'oneway', label: 'One Way', disabled: false },
+            { id: 'roundtrip', label: 'Round Trip', disabled: false },
+            ...(hero ? [{ id: 'multicity', label: 'Multi City', disabled: true }] : []),
+          ] as { id: string; label: string; disabled: boolean }[]).map((opt) => {
+            const checked = tripType === opt.id
+            return (
+              <label
+                key={opt.id}
+                title={opt.disabled ? 'Coming soon' : undefined}
+                className={`flex items-center gap-2 text-[14px] font-semibold transition-colors ${
+                  opt.disabled
+                    ? 'cursor-not-allowed text-neutral-400'
+                    : checked
+                      ? 'cursor-pointer text-neutral-900'
+                      : 'cursor-pointer text-neutral-500 hover:text-neutral-800'
+                }`}
+              >
+                <input
+                  type="radio"
+                  name="tripType"
+                  value={opt.id}
+                  checked={checked}
+                  disabled={opt.disabled}
+                  onChange={() => setTripType(opt.id as 'oneway' | 'roundtrip')}
+                  className="peer sr-only"
+                />
+                <span
+                  aria-hidden="true"
+                  className={`flex h-[20px] w-[20px] items-center justify-center rounded-full border-2 transition-colors peer-focus-visible:ring-2 peer-focus-visible:ring-[var(--yellow)] ${
+                    checked ? 'border-[var(--green-2)]' : 'border-neutral-300'
+                  }`}
+                >
+                  <span
+                    className={`h-2.5 w-2.5 rounded-full bg-[var(--green-2)] transition-transform ${
+                      checked ? 'scale-100' : 'scale-0'
+                    }`}
+                  />
+                </span>
+                {opt.label}
+              </label>
+            )
+          })}
+        </div>
+        <div className="hidden items-center gap-4 md:flex">
+          <span className="text-[14px] font-medium text-neutral-700">Book Domestic &amp; International Flights</span>
+          {hero && (
+            <Link
+              href="/cabs"
+              className="inline-flex items-center gap-1.5 rounded-xl bg-[#fdf0d5] px-3 py-1.5 text-[13px] font-bold text-neutral-900 transition-colors hover:bg-[#fbe6b8]"
+            >
+              Flight + Cab connection :
+              <span className="text-[12px] font-normal text-neutral-700">Reach anywhere in India</span>
+              <Info size={13} className="text-neutral-500" aria-hidden="true" />
+            </Link>
+          )}
         </div>
       </div>
 
-      {/* Fields wrap based on the container's actual width, not the
-          viewport — one row when there's room (hero widget), two
-          rows when there isn't (inside the Modify Search modal) */}
-      <div className="grid grid-cols-2 items-stretch gap-2 sm:grid-cols-2 lg:grid-cols-[1.15fr_1.15fr_1fr_1fr_1.1fr_auto] lg:gap-0 lg:rounded-2xl lg:border lg:border-neutral-200 lg:bg-white lg:shadow-sm">
+      {/* Fields: one bordered group on desktop, separate boxes on mobile */}
+      <div className="grid grid-cols-2 items-stretch gap-2.5 lg:grid-cols-[1.25fr_1.25fr_1fr_1fr_1fr] lg:gap-0 lg:rounded-xl lg:border lg:border-neutral-200 lg:bg-white">
         {/* FROM */}
-        <div className="min-w-0 rounded-xl border border-neutral-200 px-3 py-2 max-sm:col-span-1 lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200">
+        <div className={`${fieldBoxClass} max-sm:col-span-1`}>
           <label className={fieldLabelClass}>From</label>
-          <div className="relative">
-            <Plane size={15} className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-neutral-500" />
+          <div className="relative flex items-center gap-3">
+            <PlaneTakeoff size={20} className="shrink-0 text-neutral-500" aria-hidden="true" />
             <input
               type="text"
               value={fromCity}
               onChange={(e) => setFromCity(e.target.value)}
               placeholder="Departure City"
               required
-              className="h-8 w-full bg-transparent pl-6 pr-1 text-sm text-neutral-900 placeholder:text-neutral-500 focus:outline-none"
+              className={cityInputClass}
             />
           </div>
         </div>
 
         {/* TO */}
-        <div className="relative min-w-0 rounded-xl border border-neutral-200 px-3 py-2 lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200">
+        <div className={`relative ${fieldBoxClass}`}>
           <button
             type="button"
             onClick={swapCities}
-            className="absolute right-2 top-2 z-10 flex h-7 w-7 items-center justify-center rounded-full border border-neutral-200 bg-white text-neutral-600 shadow-sm transition-colors hover:bg-neutral-50 lg:-left-4 lg:right-auto lg:top-1/2 lg:-translate-y-1/2"
+            className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white text-[var(--green-2)] shadow-sm transition-colors hover:bg-neutral-50 lg:-left-[18px] lg:right-auto lg:top-1/2 lg:-translate-y-1/2"
             aria-label="Swap cities"
           >
-            <ArrowRightLeft size={13} />
+            <ArrowRightLeft size={15} />
           </button>
-          <label className={fieldLabelClass}>To</label>
-          <div className="relative">
-            <MapPin size={15} className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-neutral-500" />
+          <label className={`${fieldLabelClass} lg:pl-5`}>To</label>
+          <div className="relative flex items-center gap-3 lg:pl-5">
+            <PlaneLanding size={20} className="shrink-0 text-neutral-500" aria-hidden="true" />
             <input
               type="text"
               value={toCity}
               onChange={(e) => setToCity(e.target.value)}
               placeholder="Arrival City"
               required
-              className="h-8 w-full bg-transparent pl-6 pr-1 text-sm text-neutral-900 placeholder:text-neutral-500 focus:outline-none"
+              className={cityInputClass}
             />
           </div>
         </div>
 
         {/* DEPARTURE */}
-        <div className="min-w-0 rounded-xl border border-neutral-200 px-3 py-2 lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200 [&_button]:!h-8 [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!px-0">
-          <label className={fieldLabelClass}>Departure</label>
+        <div className={`${fieldBoxClass} ${dateSkin}`}>
+          <label className={fieldLabelClass}>
+            Departure <ChevronDown size={14} className="text-neutral-500" />
+          </label>
           <DatePicker
             value={departureDate}
             onChange={setDepartureDate}
             placeholder="Select date"
             minDate={today}
             required
+            renderValue={hero ? renderDate('Select date', 'Pick your travel day') : undefined}
           />
         </div>
 
         {/* RETURN */}
-        <div className="min-w-0 rounded-xl border border-neutral-200 px-3 py-2 lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200 [&_button]:!h-8 [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!px-0">
-          <label className={fieldLabelClass}>Return</label>
+        <div className={`${fieldBoxClass} ${dateSkin} ${tripType === 'oneway' ? 'bg-neutral-50/70' : ''}`}>
+          <label className={fieldLabelClass}>
+            Return <ChevronDown size={14} className="text-neutral-500" />
+          </label>
           <DatePicker
             value={returnDate}
             onChange={setReturnDate}
-            placeholder="Select date"
+            placeholder="Add return date"
             minDate={departureDate || today}
             disabled={tripType === 'oneway'}
             required={tripType === 'roundtrip'}
+            renderValue={hero ? renderDate('Add return date', 'Save more on round trips') : undefined}
           />
         </div>
 
         {/* TRAVELLERS & CLASS */}
-        <div className="min-w-0 rounded-xl border border-neutral-200 px-3 py-2 max-sm:col-span-1 lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200">
-          <label className={fieldLabelClass}>Travellers &amp; Class</label>
-          <div className="relative">
-            <select
-              defaultValue="1-economy"
-              className="h-8 w-full cursor-pointer appearance-none bg-transparent pl-0 pr-5 text-sm text-neutral-900 focus:outline-none"
-            >
-              <option value="1-economy">1 Adult, Economy</option>
-              <option value="2-economy">2 Adults, Economy</option>
-              <option value="1-business">1 Adult, Business</option>
-              <option value="2-business">2 Adults, Business</option>
-            </select>
-            <ChevronDown size={12} className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
+        <div className={`${fieldBoxClass} relative max-sm:col-span-2`}>
+          <label className={fieldLabelClass}>
+            Travellers &amp; Class <ChevronDown size={14} className="text-neutral-500" />
+          </label>
+          <div className="flex items-start gap-2.5">
+            <User size={18} className="mt-1 shrink-0 text-neutral-500" aria-hidden="true" />
+            <div>
+              <div className="text-[22px] font-extrabold leading-tight text-neutral-900">{travelOpt.travellers}</div>
+              <div className="text-[13px] text-neutral-600">{travelOpt.cls}</div>
+            </div>
           </div>
+          {/* native select layered on top keeps keyboard/mobile behaviour */}
+          <select
+            value={travel}
+            onChange={(e) => setTravel(e.target.value)}
+            aria-label="Travellers and class"
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          >
+            {TRAVELLER_OPTIONS.map((o) => (
+              <option key={o.value} value={o.value}>
+                {o.travellers}, {o.cls}
+              </option>
+            ))}
+          </select>
         </div>
+      </div>
 
-        {/* Search */}
+      {hero && (
+        <>
+          {/* Special fares */}
+          <div className="mt-5 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:gap-4">
+            <div className="shrink-0 text-[14px] font-bold leading-tight text-neutral-900 lg:w-[104px]">
+              Select a<br className="max-lg:hidden" /> special fare
+            </div>
+            <div
+              role="radiogroup"
+              aria-label="Special fare"
+              className="hide-scrollbar flex min-w-0 flex-1 gap-2.5 overflow-x-auto pt-2 lg:grid lg:grid-cols-6 lg:overflow-visible"
+            >
+              {SPECIAL_FARES.map((f) => {
+                const Icon = f.icon
+                const selected = fare === f.id
+                return (
+                  <button
+                    key={f.id}
+                    type="button"
+                    role="radio"
+                    aria-checked={selected}
+                    onClick={() => setFare(f.id)}
+                    className={`relative flex min-w-[150px] shrink-0 items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left transition-colors lg:min-w-0 ${
+                      selected
+                        ? 'border-[var(--green-2)] bg-[#e6f6ec]'
+                        : 'border-neutral-200 bg-white hover:border-neutral-300 hover:bg-neutral-50'
+                    }`}
+                  >
+                    {'badge' in f && (
+                      <span className="absolute -top-2 right-2 rounded-full bg-red-500 px-1.5 py-px text-[9px] font-extrabold tracking-wide text-white">
+                        {f.badge}
+                      </span>
+                    )}
+                    <Icon size={22} strokeWidth={1.7} className="shrink-0 text-neutral-700" aria-hidden="true" />
+                    <span className="min-w-0">
+                      <span className="block truncate text-[13px] font-bold leading-tight text-neutral-900">{f.title}</span>
+                      <span className="block truncate text-[11.5px] leading-tight text-neutral-500">{f.sub}</span>
+                    </span>
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* Quick tools */}
+          <div className="mt-3 flex flex-col gap-2.5 lg:flex-row lg:items-center lg:gap-4">
+            <div className="shrink-0 text-[14px] font-bold leading-tight text-neutral-900 lg:w-[104px]">
+              Quick<br className="max-lg:hidden" /> Tools
+            </div>
+            <div className="flex flex-wrap gap-2.5 pt-2">
+              <button
+                type="button"
+                className="flex items-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-[13px] font-semibold text-neutral-900 transition-colors hover:bg-neutral-50"
+              >
+                <Plane size={20} strokeWidth={1.7} aria-hidden="true" /> Flight Status
+              </button>
+              <button
+                type="button"
+                className="relative flex items-center gap-2.5 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-[13px] font-semibold text-neutral-900 transition-colors hover:bg-neutral-50"
+              >
+                <span className="absolute -top-2 right-2 rounded-full bg-[#e9defa] px-1.5 py-px text-[9px] font-extrabold tracking-wide text-[#6b3fc4]">
+                  BETA
+                </span>
+                <MapPin size={20} strokeWidth={1.7} aria-hidden="true" /> Fast Track Immigration
+              </button>
+            </div>
+          </div>
+        </>
+      )}
+
+      {/* Search — centered pill. In the hero card it straddles the bottom edge. */}
+      <div className={hero ? 'relative mt-4 h-6' : 'mt-5 flex justify-center'}>
         <button
           type="submit"
-          className="col-span-2 flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[var(--green-dark)] px-5 text-sm font-bold text-white transition-colors hover:bg-[var(--green-2)] lg:col-span-1 lg:ml-3"
+          className={`flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--green-dark)] px-12 text-[16px] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-10px_rgba(6,59,36,0.8)] ring-4 ring-white transition-all hover:bg-[var(--green-2)] focus-visible:outline-none focus-visible:ring-[var(--yellow)] ${
+            hero
+              ? 'absolute left-1/2 top-0 w-[calc(100%-2rem)] -translate-x-1/2 sm:w-auto sm:min-w-[260px]'
+              : 'w-full sm:w-auto sm:min-w-[240px]'
+          }`}
         >
-          Search Flights
-          <ArrowRight size={15} />
+          <Search size={19} aria-hidden="true" />
+          Search
         </button>
       </div>
     </form>
@@ -216,4 +419,3 @@ function ChevronDown({ size, className }: { size: number; className?: string }) 
     </svg>
   )
 }
-  
