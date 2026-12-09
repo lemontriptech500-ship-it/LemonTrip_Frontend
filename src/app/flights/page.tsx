@@ -149,6 +149,19 @@ function FlightResultsContent() {
 
           <div className="min-w-0 flex-1">
             {!isLoading && totalResults > 0 && (
+              <div className="mb-3 lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => setIsMobileFiltersOpen(true)}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 px-4 rounded-[var(--radius-md)] bg-[var(--green-dark)] text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow)] focus-visible:ring-offset-2"
+                >
+                  <SlidersHorizontal size={16} aria-hidden="true" />
+                  Filters
+                  {activeFilterCount > 0 && <span className="rounded-full bg-[var(--yellow)] px-2 py-0.5 text-[11px] text-[var(--green-dark)]">{activeFilterCount}</span>}
+                </button>
+              </div>
+            )}
+            {!isLoading && totalResults > 0 && (
               <FlightResultsHeader
                 title={title}
                 subtitle={subtitle}
@@ -195,35 +208,21 @@ function FlightResultsContent() {
         </div>
       </Container>
 
-      {/* Mobile: sticky filter bar + drawer */}
-      {!isLoading && totalResults > 0 && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-border)] bg-white/95 p-3 backdrop-blur lg:hidden">
-          <button
-            type="button"
-            onClick={() => setIsMobileFiltersOpen(true)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--green-dark)] text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow)] focus-visible:ring-offset-2"
-          >
-            <SlidersHorizontal size={16} aria-hidden="true" />
-            Filters
-            {activeFilterCount > 0 && <span className="rounded-full bg-[var(--yellow)] px-2 py-0.5 text-[11px] text-[var(--green-dark)]">{activeFilterCount}</span>}
-          </button>
-        </div>
-      )}
 
       {isMobileFiltersOpen && (
         <div className="fixed inset-0 z-[100] lg:hidden" role="dialog" aria-modal="true" aria-label="Filters">
           <button type="button" aria-label="Close filters" className="absolute inset-0 bg-[rgba(16,35,26,0.5)] backdrop-blur-sm" onClick={() => setIsMobileFiltersOpen(false)} />
-          <div className="absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-[var(--radius-2xl)] bg-[var(--color-background)] shadow-2xl">
+          <div className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-[var(--radius-2xl)] bg-[var(--color-background)] shadow-2xl">
             <div className="flex items-center justify-between px-5 pb-2 pt-4">
               <span className="text-base font-extrabold text-[var(--color-text-primary)]">Filters</span>
               <button type="button" onClick={() => setIsMobileFiltersOpen(false)} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-white">
                 <X size={18} />
               </button>
             </div>
-            <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+            <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3">
               <FlightFilters {...filtersProps} />
             </div>
-            <div className="flex gap-3 border-t border-[var(--color-border)] bg-white p-3">
+            <div className="flex gap-3 border-t border-[var(--color-border)] bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
               <button
                 type="button"
                 onClick={resetFilters}

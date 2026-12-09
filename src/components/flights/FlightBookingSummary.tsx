@@ -20,7 +20,7 @@ export function FlightBookingSummary({ flight, selectedFare, travellersCount, on
   const total = totalBase + taxes;
 
   return (
-    <div className="offer-surface p-4 sm:p-5 sticky top-24">
+    <div className="offer-surface p-4 sm:p-5 lg:sticky lg:top-[calc(var(--site-header-height)+1rem)]">
       <h3 className="text-lg font-bold text-[var(--color-text-primary)] mb-4">Price Summary</h3>
       
       <div className="flex flex-col gap-3 text-sm mb-6">

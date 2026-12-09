@@ -119,7 +119,7 @@ export function GlobalChatbot() {
   }
 
   return (
-    <div className="fixed bottom-3 right-3 z-50 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-[max(0.75rem,env(safe-area-inset-bottom))] right-[max(0.75rem,env(safe-area-inset-right))] z-50 sm:bottom-6 sm:right-6">
       {open && (
         <section
           id="lemontrip-assistant"
@@ -127,7 +127,7 @@ export function GlobalChatbot() {
           onKeyDown={(event) => {
             if (event.key === 'Escape') closeChat()
           }}
-          className="offer-surface mb-3 flex h-[min(480px,calc(100dvh-8.5rem))] w-[min(360px,calc(100vw-1.5rem))] flex-col overflow-hidden sm:h-[min(480px,calc(100dvh-10.5rem))]"
+          className="offer-surface mb-3 flex h-[min(480px,calc(100dvh-5rem-env(safe-area-inset-bottom)))] w-[min(360px,calc(100vw-1.5rem))] flex-col overflow-hidden sm:h-[min(480px,calc(100dvh-10.5rem))]"
         >
           <header className="flex shrink-0 items-center gap-3 border-b border-neutral-200 bg-white px-4 py-3">
             <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--color-accent-soft)] text-[var(--green-dark)]">
@@ -178,10 +178,13 @@ export function GlobalChatbot() {
               <Send size={17} aria-hidden="true" />
             </button>
           </form>
+          <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noreferrer" className="flex min-h-11 shrink-0 items-center justify-center gap-2 border-t border-neutral-200 bg-white px-3 text-xs font-semibold text-[var(--green-dark)] hover:bg-neutral-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-[var(--green-2)] sm:hidden">
+            <WhatsAppIcon /> Continue on WhatsApp
+          </a>
         </section>
       )}
       {!open && showTeaser && (
-        <div className="offer-surface relative mb-3 w-[min(235px,calc(100vw-1.5rem))] px-4 py-3 pr-10 shadow-lg">
+        <div className="offer-surface relative mb-3 hidden w-[min(235px,calc(100vw-1.5rem))] sm:block px-4 py-3 pr-10 shadow-lg">
           <button type="button" onClick={() => setShowTeaser(false)} aria-label="Dismiss message" className="absolute right-2 top-2 grid size-7 place-items-center rounded-full text-neutral-600 hover:bg-neutral-100"><X size={14} aria-hidden="true" /></button>
           <button type="button" onClick={() => { setShowTeaser(false); setOpen(true) }} className="text-left">
             <span className="block text-sm font-bold text-black">Need help with a trip?</span>
@@ -189,7 +192,7 @@ export function GlobalChatbot() {
           </button>
         </div>
       )}
-      <div className="flex flex-col items-end gap-2 sm:gap-3">
+      <div className="flex flex-col items-end gap-3">
         <button
           ref={launcherRef}
           type="button"
@@ -201,7 +204,7 @@ export function GlobalChatbot() {
         >
           {open ? <X size={22} aria-hidden="true" /> : <Headphones size={24} aria-hidden="true" />}
         </button>
-        <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with LemonTrip on WhatsApp" title="Chat with LemonTrip on WhatsApp" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] sm:h-12 sm:w-12">
+        <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with LemonTrip on WhatsApp" title="Chat with LemonTrip on WhatsApp" className="hidden h-11 w-11 items-center justify-center rounded-full bg-[#25D366] sm:flex text-white shadow-lg transition hover:scale-105 hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] sm:h-12 sm:w-12">
           <WhatsAppIcon />
         </a>
       </div>

@@ -108,6 +108,19 @@ function HotelResultsContent() {
           )}
 
           <div className="min-w-0 flex-1">
+            {showResults && (
+              <div className="mb-3 lg:hidden">
+                <button
+                  type="button"
+                  onClick={() => setIsMobileFiltersOpen(true)}
+                  className="inline-flex min-h-11 items-center justify-center gap-2 px-4 rounded-[var(--radius-md)] bg-[var(--green-dark)] text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow)] focus-visible:ring-offset-2"
+                >
+                  <SlidersHorizontal size={16} aria-hidden="true" />
+                  Filters
+                  {activeFilterCount > 0 && <span className="rounded-full bg-[var(--yellow)] px-2 py-0.5 text-[11px] text-[var(--green-dark)]">{activeFilterCount}</span>}
+                </button>
+              </div>
+            )}
             {showResults ? (
               <>
                 {!hasLiveSearch && (
@@ -165,19 +178,6 @@ function HotelResultsContent() {
         </div>
       </Container>
 
-      {showResults && (
-        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-border)] bg-white/95 p-3 backdrop-blur lg:hidden">
-          <button
-            type="button"
-            onClick={() => setIsMobileFiltersOpen(true)}
-            className="flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--green-dark)] text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow)] focus-visible:ring-offset-2"
-          >
-            <SlidersHorizontal size={16} aria-hidden="true" />
-            Filters
-            {activeFilterCount > 0 && <span className="rounded-full bg-[var(--yellow)] px-2 py-0.5 text-[11px] text-[var(--green-dark)]">{activeFilterCount}</span>}
-          </button>
-        </div>
-      )}
 
       <HotelMobileFilters isOpen={isMobileFiltersOpen} onClose={() => setIsMobileFiltersOpen(false)} resultCount={filteredCount} {...filterProps} />
     </div>

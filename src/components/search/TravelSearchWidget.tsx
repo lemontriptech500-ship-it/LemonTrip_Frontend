@@ -68,7 +68,7 @@ const panelBackgrounds: Record<string, string> = {
 }
 
 const tabClass =
-  'group relative flex min-w-[78px] flex-1 shrink-0 flex-col items-center gap-1.5 whitespace-nowrap px-2.5 pb-3 pt-4 text-[12.5px] font-medium transition-colors sm:text-[13.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow)] focus-visible:ring-offset-1'
+  'group relative flex min-w-[78px] flex-1 shrink-0 flex-col items-center gap-1.5 whitespace-nowrap px-2.5 pb-2.5 pt-2.5 sm:pb-3 sm:pt-4 text-[12.5px] font-medium transition-colors sm:text-[13.5px] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow)] focus-visible:ring-offset-1'
 
 export function TravelSearchWidget() {
   const [activeTab, setActiveTab] = useState('flights')
@@ -92,7 +92,7 @@ export function TravelSearchWidget() {
               <Icon
                 strokeWidth={isActive ? 2.2 : 1.7}
                 className={cn(
-                  'h-6 w-6 transition-transform group-hover:-translate-y-0.5 sm:h-[27px] sm:w-[27px]',
+                  'h-5 w-5 transition-transform group-hover:-translate-y-0.5 sm:h-[27px] sm:w-[27px]',
                   isActive ? 'text-[var(--green-dark)]' : 'text-neutral-600 group-hover:text-[var(--green-dark)]'
                 )}
                 aria-hidden="true"
@@ -143,7 +143,7 @@ export function TravelSearchWidget() {
       >
         {hasBanner && (
           // whole photo shown small, pinned right; its left edge fades into the white card
-          <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 aspect-[3/1] h-[112px] sm:h-[128px]">
+          <div aria-hidden="true" className="pointer-events-none absolute right-0 top-0 aspect-[3/1] hidden h-[112px] sm:block sm:h-[128px]">
             <div
               className="absolute inset-0 bg-cover bg-center bg-no-repeat"
               style={{ backgroundImage: `url(${panelBackgrounds[activeTab]})` }}
@@ -157,9 +157,9 @@ export function TravelSearchWidget() {
             // push the fields down below the photo and hide the right-hand label that would cover it
             // (Visa has no top row, so its whole form is pushed down instead)
             // (Hotels keeps its tagline chips in the top row, so it hides nothing and uses less gap on desktop)
-            hasBanner && activeTab !== 'visa' && activeTab !== 'hotels' && '[&_form>div:first-of-type]:!mb-[4.25rem] sm:[&_form>div:first-of-type]:!mb-[4.75rem] [&_form>div:first-of-type>div:last-child]:!hidden',
-            activeTab === 'hotels' && '[&_form>div:first-of-type]:!mb-[4.25rem] md:[&_form>div:first-of-type]:!mb-[2rem]',
-            activeTab === 'visa' && '[&_form]:pt-[4.25rem] sm:[&_form]:pt-[4.75rem]'
+            hasBanner && activeTab !== 'visa' && activeTab !== 'hotels' && 'sm:[&_form>div:first-of-type]:!mb-[4.75rem] sm:[&_form>div:first-of-type>div:last-child]:!hidden',
+            activeTab === 'hotels' && 'sm:[&_form>div:first-of-type]:!mb-[4.25rem] md:[&_form>div:first-of-type]:!mb-[2rem]',
+            activeTab === 'visa' && 'sm:[&_form]:pt-[4.75rem]'
           )}
         >
           {content}

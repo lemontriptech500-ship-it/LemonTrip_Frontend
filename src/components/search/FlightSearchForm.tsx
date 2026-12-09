@@ -147,11 +147,11 @@ export function FlightSearchForm({
 
   // ---- shared styling -------------------------------------------------
   const fieldLabelClass = 'mb-0.5 flex items-center justify-between text-[12.5px] font-medium text-neutral-500'
-  const fieldBoxClass = `min-w-0 rounded-xl border border-neutral-200 px-4 transition-colors hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200 lg:last:border-r-0 ${
+  const fieldBoxClass = `min-w-0 rounded-xl border border-neutral-200 px-3 transition-colors sm:px-4 hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200 lg:last:border-r-0 ${
     hero ? 'py-3.5' : bar ? 'py-1.5' : 'py-2.5'
   }`
   const cityInputClass = `w-full bg-transparent font-bold text-neutral-900 placeholder:font-medium placeholder:text-neutral-400 focus:outline-none ${
-    hero ? 'h-9 text-[22px] placeholder:text-[18px]' : bar ? 'h-7 text-[15px] placeholder:text-[14px]' : 'h-9 text-[17px] placeholder:text-[15px]'
+    hero ? 'h-9 text-base placeholder:text-base sm:text-[22px] sm:placeholder:text-[18px]' : bar ? 'h-7 text-[15px] placeholder:text-[14px]' : 'h-9 text-[17px] placeholder:text-[15px]'
   }`
   const dateSkin =
     (bar ? '[&_button]:!min-h-[1.75rem] ' : '[&_button]:!min-h-[2.5rem] ') + '[&_button]:!h-auto [&_button]:!items-start [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!bg-transparent [&_button]:!px-0 [&_button]:!py-0 [&_button]:!shadow-none [&_button]:!ring-0 [&_button>svg]:!mt-1 [&_button>span]:!whitespace-normal [&_button:disabled]:!opacity-100'
@@ -162,7 +162,7 @@ export function FlightSearchForm({
         return (
           <span className="block">
             <span className="block text-[17px] font-medium text-neutral-400">{emptyTitle}</span>
-            <span className="block text-[12px] font-normal text-neutral-400">{emptySub}</span>
+            <span className="hidden text-[12px] font-normal text-neutral-400 sm:block">{emptySub}</span>
           </span>
         )
       }
@@ -244,11 +244,11 @@ export function FlightSearchForm({
       </div>
 
       {/* Fields: one bordered group on desktop, separate boxes on mobile */}
-      <div className={`grid grid-cols-2 items-stretch gap-2.5 ${bar ? 'lg:grid-cols-[1.25fr_1.25fr_1fr_1fr_1fr_auto]' : 'lg:grid-cols-[1.25fr_1.25fr_1fr_1fr_1fr]'} lg:gap-0 lg:rounded-xl lg:border lg:border-neutral-200 lg:bg-white`}>
+      <div className={`grid grid-cols-2 items-stretch gap-2.5 max-[374px]:grid-cols-1 ${bar ? 'lg:grid-cols-[1.25fr_1.25fr_1fr_1fr_1fr_auto]' : 'lg:grid-cols-[1.25fr_1.25fr_1fr_1fr_1fr]'} lg:gap-0 lg:rounded-xl lg:border lg:border-neutral-200 lg:bg-white`}>
         {/* FROM */}
         <div className={`${fieldBoxClass} max-sm:col-span-1`}>
           <label className={fieldLabelClass}>From</label>
-          <div className="relative flex items-center gap-3">
+          <div className="relative flex items-center gap-2 sm:gap-3">
             <PlaneTakeoff size={20} className="shrink-0 text-neutral-500" aria-hidden="true" />
             <input
               type="text"
@@ -272,7 +272,7 @@ export function FlightSearchForm({
             <ArrowRightLeft size={15} />
           </button>
           <label className={`${fieldLabelClass} lg:pl-5`}>To</label>
-          <div className="relative flex items-center gap-3 lg:pl-5">
+          <div className="relative flex items-center gap-2 sm:gap-3 lg:pl-5">
             <PlaneLanding size={20} className="shrink-0 text-neutral-500" aria-hidden="true" />
             <input
               type="text"
@@ -317,7 +317,7 @@ export function FlightSearchForm({
         </div>
 
         {/* TRAVELLERS & CLASS */}
-        <div className={`${fieldBoxClass} relative max-sm:col-span-2`}>
+        <div className={`${fieldBoxClass} relative max-sm:col-span-2 max-[374px]:col-span-1`}>
           <label className={fieldLabelClass}>
             Travellers &amp; Class <ChevronDown size={14} className="text-neutral-500" />
           </label>
@@ -346,7 +346,7 @@ export function FlightSearchForm({
         {bar && (
           <button
             type="submit"
-            className="col-span-2 flex min-h-[2.5rem] items-center justify-center gap-2 rounded-md px-4 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1 lg:self-center lg:rounded-lg"
+            className="col-span-2 flex min-h-11 max-[374px]:col-span-1 items-center justify-center gap-2 rounded-md px-4 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1 lg:self-center lg:rounded-lg"
           >
             <Search size={18} aria-hidden="true" />
             Update search
@@ -430,7 +430,7 @@ export function FlightSearchForm({
           type="submit"
           className={`flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--green-dark)] px-12 text-[16px] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-10px_rgba(6,59,36,0.8)] ring-4 ring-white transition-all hover:bg-[var(--green-2)] focus-visible:outline-none focus-visible:ring-[var(--yellow)] ${
             hero
-              ? 'absolute left-1/2 top-0 w-[calc(100%-2rem)] -translate-x-1/2 sm:w-auto sm:min-w-[260px]'
+              ? 'absolute left-1/2 top-0 w-[min(12rem,calc(100%-2rem))] -translate-x-1/2 sm:w-auto sm:min-w-[260px]'
               : 'w-full sm:w-auto sm:min-w-[240px]'
           }`}
         >
