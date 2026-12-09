@@ -33,9 +33,9 @@ export function FooterAuthLink({ href, mode, requireAuth = false, children }: Pr
     <Link
       href={href}
       onClick={handleClick}
-      className="group inline-flex items-center gap-1 text-sm text-[rgba(253,254,255,0.85)] hover:text-[var(--color-primary)] transition-colors"
+      className="group inline-flex items-center gap-1 text-sm text-[rgba(253,254,255,0.85)] hover:text-white transition-colors"
     >
-      <span className="border-b border-transparent group-hover:border-[var(--color-primary)] transition-all">
+      <span className="border-b border-transparent group-hover:border-white transition-all">
         {children}
       </span>
       <ArrowUpRight size={12} className="opacity-0 group-hover:opacity-100 transition-opacity" />

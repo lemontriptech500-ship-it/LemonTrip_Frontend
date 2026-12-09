@@ -84,14 +84,14 @@ export function FeaturedOffers() {
                     {offer.category}
                   </span>
                   {offer.discount && (
-                    <span className="shrink-0 rounded-full bg-[var(--green-dark)] px-2.5 py-1 text-xs font-extrabold text-white">
+                    <span className="shrink-0 rounded-full bg-[#fdebd0] px-3 py-1 text-xs font-extrabold text-neutral-900">
                       {offer.discount}
                     </span>
                   )}
                 </div>
 
-                <h3 className="text-lg font-bold leading-snug text-[var(--green-dark)]">{getOfferTitle(offer.title)}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[var(--color-text-secondary)]">{offer.description}</p>
+                <h3 className="text-lg font-bold leading-snug text-neutral-900">{getOfferTitle(offer.title)}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-neutral-500">{offer.description}</p>
 
                 <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-4">
                   {offer.code ? (
@@ -104,7 +104,7 @@ export function FeaturedOffers() {
                   )}
                   <Link
                     href={getOfferHref(offer.category)}
-                    className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-[var(--green-dark)] px-6 text-[13px] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-12px_rgba(6,59,36,0.8)] transition-colors hover:bg-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow)] focus-visible:ring-offset-2"
+                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md px-1 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2"
                   >
                     Book now <ArrowRight size={16} aria-hidden="true" />
                   </Link>

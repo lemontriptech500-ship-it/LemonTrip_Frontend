@@ -49,12 +49,12 @@ export function AuthShell({ mode, children }: AuthShellProps) {
           </aside>
 
           <main className="min-h-0 overflow-y-auto p-4 sm:p-7 lg:p-9">
-            <Link href="/" className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]" >
+            <Link href="/" className="mb-4 inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-accent)] hover:text-[var(--color-accent-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)]" >
               <ArrowLeft size={16} aria-hidden="true" />
               Back to home
             </Link>
             <div className="mb-5">
-              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--color-primary)]">{isSignIn ? 'Welcome back' : 'Start exploring'}</p>
+              <p className="text-sm font-bold uppercase tracking-[0.16em] text-[var(--green-2)]">{isSignIn ? 'Welcome back' : 'Start exploring'}</p>
               <h1 className="mt-2 text-h1 text-[var(--color-text-primary)]">{isSignIn ? 'Sign in to LemonTrip' : 'Create your account'}</h1>
               <p className="mt-2 text-body-sm text-[var(--color-text-secondary)]">
                 {isSignIn ? 'Pick up where your next journey left off.' : 'Save your travel plans and make booking simpler.'}
