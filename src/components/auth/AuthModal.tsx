@@ -21,8 +21,7 @@ import { AuthImageSlider } from '@/components/auth/AuthImageSlider'
  * scroll is locked while it is open and focus returns to the button
  * that opened it.
  *
- * The left panel is an image slider (AuthImageSlider.tsx) using
- * /goa2.jpg, /goa3.jpg and /manali5.jpg from the public folder.
+ * The left panel shows the destination photo carousel.
  */
 export function AuthModal() {
   const { isOpen, mode, redirectTo, close, setMode } = useAuthModalStore()
