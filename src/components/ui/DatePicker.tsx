@@ -15,6 +15,8 @@ interface DatePickerProps {
   minDate?: string
   className?: string
   theme?: 'default' | 'dark-green'
+  /** Custom content for the trigger. Receives the selected date, or null when empty. */
+  renderValue?: (date: Date | null) => React.ReactNode
 }
 
 export function DatePicker({
@@ -27,6 +29,7 @@ export function DatePicker({
   minDate,
   className,
   theme = 'default',
+  renderValue,
 }: DatePickerProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [currentMonth, setCurrentMonth] = useState(new Date())
@@ -184,7 +187,7 @@ export function DatePicker({
         >
           <Calendar size={16} className={cn(isDarkGreen ? 'text-[#FFD21A]' : 'text-[var(--color-text-muted)]', 'shrink-0')} />
           <span className={cn('min-w-0 truncate', displayValue ? (isDarkGreen ? 'text-[var(--color-primary-dark)]' : 'text-[var(--color-text-primary)]') : (isDarkGreen ? 'text-[var(--color-primary-dark)]/60' : 'text-[var(--color-text-muted)]'))}>
-            {displayValue || placeholder}
+            {renderValue ? renderValue(value ? parseDate(value) : null) : displayValue || placeholder}
           </span>
         </button>
 
