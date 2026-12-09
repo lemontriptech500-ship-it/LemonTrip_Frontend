@@ -99,7 +99,7 @@ export function PhoneInput({
             aria-haspopup="listbox"
             aria-expanded={open}
             aria-label={`Country code ${country.name} ${country.dial}`}
-            className="flex h-full shrink-0 items-center gap-1.5 rounded-l-[var(--radius-md)] border-r border-[var(--color-border)] px-3 text-sm font-medium text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-primary)]"
+            className="flex h-full shrink-0 items-center gap-1.5 rounded-l-[var(--radius-md)] border-r border-[var(--color-border)] px-3 text-sm font-medium text-[var(--color-text-primary)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)]"
           >
             <Flag iso={country.iso} />
             <span>{country.dial}</span>

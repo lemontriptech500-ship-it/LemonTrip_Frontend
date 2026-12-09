@@ -56,6 +56,8 @@ export function PhoneOtpForm({ purpose, onSuccess, compact = false }: PhoneOtpFo
   // Country code + number typed by the user, e.g. "+919876543210"
   const nationalDigits = phone.replace(/\D/g, '').replace(/^0+/, '')
   const fullPhone = `${country.dial}${nationalDigits}`
+  // Send code stays grey until a complete number is entered (10 digits for India)
+  const phoneReady = country.dial === '+91' ? nationalDigits.length === 10 : nationalDigits.length >= 6
 
   const sendCode = async () => {
     setError('')
@@ -132,9 +134,17 @@ export function PhoneOtpForm({ purpose, onSuccess, compact = false }: PhoneOtpFo
       {step === 'details' ? (
         <>
           {phoneInput}
-          <Button type="submit" fullWidth size={compact ? undefined : 'lg'} loading={loading}>
-            Send code
-          </Button>
+          <button
+            type="submit"
+            disabled={!phoneReady || loading}
+            className={`mx-auto flex h-10 min-w-[170px] items-center justify-center gap-2 rounded-full px-8 text-[13px] font-extrabold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 ${
+              phoneReady
+                ? 'bg-[var(--green-dark)] text-white shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:bg-[var(--green-2)]'
+                : 'cursor-not-allowed bg-neutral-200 text-white'
+            } disabled:opacity-100`}
+          >
+            {loading ? 'Sending…' : 'Send code'}
+          </button>
         </>
       ) : (
         <>
@@ -151,7 +161,7 @@ export function PhoneOtpForm({ purpose, onSuccess, compact = false }: PhoneOtpFo
             autoFocus
             required
           />
-          <Button type="submit" fullWidth size={compact ? undefined : 'lg'} loading={loading}>
+          <Button type="submit" fullWidth size={compact ? undefined : 'lg'} loading={loading} className="mx-auto !flex !h-10 !w-auto min-w-[170px] !rounded-full !bg-[var(--green-dark)] !px-8 text-[13px] font-extrabold uppercase tracking-wide !text-white !shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:!bg-[var(--green-2)] focus-visible:!ring-[var(--green-2)]">
             {isSignup ? 'Verify & create account' : 'Verify & sign in'}
           </Button>
           <div className="flex items-center justify-between text-xs">
@@ -166,7 +176,7 @@ export function PhoneOtpForm({ purpose, onSuccess, compact = false }: PhoneOtpFo
               type="button"
               onClick={() => void sendCode()}
               disabled={cooldown > 0 || loading}
-              className="font-semibold text-[var(--color-primary)] hover:underline disabled:cursor-not-allowed disabled:text-[var(--color-text-muted)] disabled:no-underline"
+              className="font-semibold text-[var(--green-2)] hover:underline disabled:cursor-not-allowed disabled:text-[var(--color-text-muted)] disabled:no-underline"
             >
               {cooldown > 0 ? `Resend code in ${cooldown}s` : 'Resend code'}
             </button>
@@ -176,4 +186,3 @@ export function PhoneOtpForm({ purpose, onSuccess, compact = false }: PhoneOtpFo
     </form>
   )
 }
-

@@ -75,19 +75,19 @@ export function AuthModal() {
         aria-modal="true"
         aria-labelledby="auth-modal-title"
         tabIndex={-1}
-        className="relative z-10 flex max-h-[calc(100dvh-1.5rem)] sm:max-h-[calc(100dvh-3rem)] w-full max-w-[920px] overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-2xl outline-none animate-in fade-in zoom-in-95"
+        className="relative z-10 flex h-[min(620px,calc(100dvh-1.5rem))] sm:h-[min(620px,calc(100dvh-3rem))] w-full max-w-[920px] overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-2xl outline-none animate-in fade-in zoom-in-95"
       >
         {/* Brand panel (hidden on small screens) */}
         <AuthImageSlider heading="Go further with every journey." />
 
         {/* Form panel */}
-        <div className="min-w-0 flex-1 overflow-y-auto p-5 sm:p-6">
+        <div className="min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable] sm:p-6">
           {/* Tabs + close button share one row so they never overlap */}
-          <div className="mb-4 flex items-center gap-2 sm:gap-3">
+          <div className="mb-4 flex items-center justify-between gap-2 sm:gap-3">
             <div
               role="tablist"
               aria-label="Sign in or create account"
-              className="grid flex-1 grid-cols-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-secondary)] p-1"
+              className="grid flex-1 grid-cols-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-secondary)] p-0.5 sm:w-[250px] sm:flex-none"
             >
               {(['signin', 'signup'] as const).map((tab) => {
                 const active = mode === tab
@@ -98,9 +98,9 @@ export function AuthModal() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setMode(tab)}
-                    className={`min-h-10 rounded-full px-1.5 py-1.5 text-xs font-semibold transition sm:px-3 sm:text-[13px] ${
+                    className={`min-h-8 rounded-full px-1.5 py-1 text-xs font-semibold transition sm:px-3 ${
                       active
-                        ? 'bg-[var(--color-primary)] text-[var(--green-dark)] shadow-sm'
+                        ? 'bg-[var(--green-dark)] text-white shadow-sm'
                         : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
                     }`}
                   >
@@ -136,9 +136,9 @@ export function AuthModal() {
 
           <p className="mt-4 text-center text-[11px] text-[var(--color-text-muted)]">
             By continuing, you agree to our{' '}
-            <a href="/terms" onClick={close} className="font-medium text-[var(--color-primary)] hover:underline">Terms</a>{' '}
+            <a href="/terms" onClick={close} className="font-medium text-[var(--green-2)] hover:underline">Terms</a>{' '}
             and{' '}
-            <a href="/privacy" onClick={close} className="font-medium text-[var(--color-primary)] hover:underline">Privacy Policy</a>.
+            <a href="/privacy" onClick={close} className="font-medium text-[var(--green-2)] hover:underline">Privacy Policy</a>.
           </p>
         </div>
       </div>

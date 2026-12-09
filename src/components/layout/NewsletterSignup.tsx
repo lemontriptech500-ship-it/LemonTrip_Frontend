@@ -3,7 +3,6 @@
 import { FormEvent, useState } from 'react'
 import { CheckCircle2, Mail, Send } from 'lucide-react'
 import { apiRequest } from '@/lib/apiClient'
-import { Button } from '@/components/ui'
 
 export function NewsletterSignup() {
   const [email, setEmail] = useState('')
@@ -38,8 +37,8 @@ export function NewsletterSignup() {
     <div className="grid gap-4 border-b border-[rgba(253,254,255,0.12)] py-6 md:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)] md:items-center">
       <div>
         <div className="mb-1.5 flex items-center gap-2">
-          <Mail size={16} className="text-[var(--color-primary)]" aria-hidden />
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-[var(--color-primary)]">Travel Notes</h2>
+          <Mail size={16} className="text-[#fdebd0]" aria-hidden />
+          <h2 className="text-xs font-semibold uppercase tracking-widest text-[#fdebd0]">Travel Notes</h2>
         </div>
         <p className="max-w-lg text-sm leading-relaxed text-[rgba(253,254,255,0.78)]">
           Get destination ideas, travel deals, and practical planning tips in your inbox.
@@ -57,11 +56,15 @@ export function NewsletterSignup() {
           autoComplete="email"
           required
           disabled={loading}
-          className="h-10 min-w-0 flex-1 rounded-[var(--radius-md)] border border-[rgba(253,254,255,0.25)] bg-[rgba(253,254,255,0.08)] px-3 text-sm text-[#FDFEFE] placeholder:text-[rgba(253,254,255,0.55)] focus:border-[var(--color-primary)] focus:outline-none focus:ring-2 focus:ring-[rgba(255,210,26,0.25)] disabled:opacity-60"
+          className="h-10 min-w-0 flex-1 rounded-[var(--radius-md)] border border-[rgba(253,254,255,0.25)] bg-[rgba(253,254,255,0.08)] px-3 text-sm text-[#FDFEFE] placeholder:text-[rgba(253,254,255,0.55)] focus:border-white focus:outline-none focus:ring-2 focus:ring-[rgba(255,255,255,0.25)] disabled:opacity-60"
         />
-        <Button type="submit" size="md" loading={loading} icon={mode === 'subscribe' ? <Send size={15} /> : undefined} className="shrink-0">
-          {mode === 'subscribe' ? 'Subscribe' : 'Unsubscribe'}
-        </Button>
+        <button
+          type="submit"
+          disabled={loading}
+          className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-white/70 px-4 text-sm font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-[#01251d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#01251d] disabled:opacity-60"
+        >
+          {loading ? 'Please wait…' : mode === 'subscribe' ? <>Subscribe <Send size={15} aria-hidden /></> : 'Unsubscribe'}
+        </button>
       </form>
       {status && (
         <p

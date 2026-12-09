@@ -33,11 +33,11 @@ export function ForgotPasswordForm() {
           leadingIcon={<Mail size={18} />}
           required
         />
-        <Button type="submit" fullWidth size="lg" loading={loading}>
+        <Button type="submit" fullWidth size="lg" loading={loading} className="mx-auto !flex !h-10 !w-auto min-w-[170px] !rounded-full !bg-[var(--green-dark)] !px-8 text-[13px] font-extrabold uppercase tracking-wide !text-white !shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:!bg-[var(--green-2)] focus-visible:!ring-[var(--green-2)]">
           Send Reset Link
         </Button>
         <div className="text-center">
-          <Link href="/login" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--color-primary)] hover:underline">
+          <Link href="/login" className="inline-flex items-center gap-2 text-sm font-semibold text-[var(--green-2)] hover:underline">
             <ArrowLeft size={16} />
             Back to Sign In
           </Link>

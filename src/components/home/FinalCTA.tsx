@@ -1,6 +1,6 @@
 import React from 'react'
 import Link from 'next/link'
-import { Container, Button } from '@/components/ui'
+import { Container } from '@/components/ui'
 import { ArrowRight } from 'lucide-react'
 
 /**
@@ -22,28 +22,29 @@ import { ArrowRight } from 'lucide-react'
  */
 
 export function FinalCTA() {
-  return (
-    <section className="section-gap relative overflow-hidden bg-[var(--color-secondary-soft)]">
-      <div className="absolute inset-0 opacity-40">
-        <div className="absolute right-0 top-0 h-[400px] w-[400px] -translate-y-1/2 translate-x-1/3 rounded-full bg-[rgba(17,128,71,0.18)] blur-3xl" />
-        <div className="absolute bottom-0 left-0 h-[300px] w-[300px] -translate-x-1/3 translate-y-1/2 rounded-full bg-[rgba(255,210,26,0.16)] blur-3xl" />
-      </div>
+  const linkClass =
+    'inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md px-1 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2'
 
-      <Container className="relative z-10 text-center">
-        <h2 className="text-h2 mb-5 text-[var(--color-text-primary)]">
-          Ready for your next adventure?
-        </h2>
-        <p className="text-body-lg mx-auto mb-8 max-w-2xl text-[var(--color-text-secondary)]">
-          Join thousands of travelers who trust LemonTrip for their bookings. Start planning your
-          journey today.
-        </p>
-        <div className="flex flex-col justify-center gap-3 sm:flex-row">
-          <Button size="lg" icon={<ArrowRight size={16} />} iconPosition="right" asChild>
-            <Link href="/flights">Explore Flights</Link>
-          </Button>
-          <Button size="lg" variant="outline" asChild>
-            <Link href="/packages">Explore Destinations</Link>
-          </Button>
+  return (
+    <section id="final-cta" aria-labelledby="cta-title" className="bg-[#f2f2f2] pb-8 sm:pb-10">
+      <Container>
+        {/* White card on grey page background (MakeMyTrip-style) */}
+        <div className="rounded-[20px] bg-white px-4 py-8 text-center shadow-[0_12px_32px_-18px_rgba(4,45,27,0.25)] ring-1 ring-black/5 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+          <h2 id="cta-title" className="font-heading text-[clamp(1.65rem,7vw,2.25rem)] font-semibold leading-tight tracking-tight text-[var(--color-text-primary)]">
+            Ready for your next adventure?
+          </h2>
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-neutral-500 sm:text-base">
+            Join thousands of travelers who trust LemonTrip for their bookings. Start planning your
+            journey today.
+          </p>
+          <div className="mt-5 flex flex-col items-center justify-center gap-2 sm:flex-row sm:gap-8">
+            <Link href="/flights" className={linkClass}>
+              Explore Flights <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+            <Link href="/packages" className={linkClass}>
+              Explore Destinations <ArrowRight size={16} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
       </Container>
     </section>

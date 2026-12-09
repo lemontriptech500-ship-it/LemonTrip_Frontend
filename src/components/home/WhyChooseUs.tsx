@@ -1,5 +1,5 @@
 import React from 'react'
-import { Container, SectionHeading } from '@/components/ui'
+import { Container } from '@/components/ui'
 
 type FeatureIcon = 'travel' | 'booking' | 'visa' | 'payments' | 'support' | 'information'
 
@@ -98,35 +98,35 @@ const features = [
 
 export function WhyChooseUs() {
   return (
-    <section className="section-gap bg-[var(--color-surface)]">
+    <section id="why-choose-us" aria-labelledby="why-title" className="bg-[#f2f2f2] pb-6 sm:pb-8">
       <Container>
-        <SectionHeading
-          title="Why Choose LemonTrip"
-          description="We are committed to providing you with the best travel booking experience."
-          align="center"
-        />
+        {/* White card on grey page background (MakeMyTrip-style) */}
+        <div className="rounded-[20px] bg-white p-4 shadow-[0_12px_32px_-18px_rgba(4,45,27,0.25)] ring-1 ring-black/5 sm:p-6 lg:p-8">
+          <div className="min-w-0">
+            <h2 id="why-title" className="font-heading text-[clamp(1.65rem,7vw,2.25rem)] font-semibold leading-tight tracking-tight text-[var(--color-text-primary)]">
+              Why Choose LemonTrip
+            </h2>
+            <p className="mt-2 text-sm leading-snug text-[var(--color-text-muted)]">
+              We are committed to providing you with the best travel booking experience.
+            </p>
+          </div>
 
-        <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {features.map((feature) => {
-            return (
+          <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {features.map((feature) => (
               <div
                 key={feature.id}
-                className="flex min-h-28 gap-4 rounded-2xl border border-[var(--color-border-light)] bg-[var(--color-surface)] p-5 shadow-[var(--shadow-sm)] transition duration-200 hover:-translate-y-0.5 hover:border-[var(--color-border)] hover:shadow-[var(--shadow-md)]"
+                className="flex min-h-28 gap-4 rounded-2xl border border-[var(--color-border)] bg-white p-5 shadow-[0_8px_24px_-18px_rgba(4,45,27,0.45)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-24px_rgba(4,45,27,0.55)]"
               >
-                <div className="shrink-0">
-                  <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[var(--color-primary)] text-[var(--green-dark)]">
-                    <FeatureIllustration type={feature.icon} />
-                  </div>
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#e6f6ec]">
+                  <FeatureIllustration type={feature.icon} />
                 </div>
-                <div>
-                  <h3 className="text-h3 mb-1.5">{feature.title}</h3>
-                  <p className="text-body-sm text-[var(--color-text-secondary)]">
-                    {feature.description}
-                  </p>
+                <div className="min-w-0">
+                  <h3 className="mb-1.5 text-base font-bold leading-snug text-neutral-900">{feature.title}</h3>
+                  <p className="text-sm leading-relaxed text-neutral-500">{feature.description}</p>
                 </div>
               </div>
-            )
-          })}
+            ))}
+          </div>
         </div>
       </Container>
     </section>

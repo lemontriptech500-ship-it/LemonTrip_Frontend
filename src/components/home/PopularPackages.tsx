@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from 'next/link'
-import { Container, SectionHeading, Card, Button } from '@/components/ui'
+import { Container } from '@/components/ui'
 import { searchPackages } from '@/services/packageService'
 import { popularPackages as fallbackPackages } from '@/data/packages'
 import { Clock, CheckCircle2, ArrowRight } from 'lucide-react'
@@ -36,23 +36,31 @@ export async function PopularPackages() {
     // Keep the homepage renderable while the catalog API recovers.
   }
   return (
-    <section className="section-gap bg-[var(--color-background-soft)]">
+    <section id="popular-packages" aria-labelledby="packages-title" className="bg-[#f2f2f2] pb-6 sm:pb-8">
       <Container>
-        <SectionHeading
-          title="Popular Holiday Packages"
-          description="Handpicked travel packages for your perfect getaway."
-          action={{ label: 'Explore Packages', href: '/packages' }}
-        />
+        {/* White card on grey page background (MakeMyTrip-style) */}
+        <div className="rounded-[20px] bg-white p-4 shadow-[0_12px_32px_-18px_rgba(4,45,27,0.25)] ring-1 ring-black/5 sm:p-6 lg:p-8">
+        <div className="flex flex-col items-start justify-between gap-3 sm:flex-row sm:items-end">
+          <div className="min-w-0">
+            <h2 id="packages-title" className="font-heading text-[clamp(1.65rem,7vw,2.25rem)] font-semibold leading-tight tracking-tight text-[var(--color-text-primary)]">
+              Popular Holiday Packages
+            </h2>
+            <p className="mt-2 text-sm leading-snug text-[var(--color-text-muted)]">
+              Handpicked travel packages for your perfect getaway.
+            </p>
+          </div>
+          <Link href="/packages" className="mb-0.5 inline-flex shrink-0 items-center gap-1 text-xs font-bold text-[var(--green-dark)] sm:text-sm">
+            Explore Packages <ArrowRight size={15} aria-hidden="true" />
+          </Link>
+        </div>
 
-        <div className="mt-6 grid grid-cols-1 items-start gap-5 lg:grid-cols-3">
+        <div className="mt-5 grid grid-cols-1 items-stretch gap-4 lg:grid-cols-3 lg:gap-5">
           {packages.slice(0, 3).map((pkg) => (
-            <Card
+            <article
               key={pkg.id}
-              hover
-              padding="none"
-              className="group flex h-full flex-col overflow-hidden rounded-[var(--radius-2xl)] !shadow-[var(--shadow-md)] hover:!shadow-[var(--shadow-lg)]"
+              className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-[var(--color-border)] bg-white shadow-[0_8px_24px_-18px_rgba(4,45,27,0.45)] transition duration-300 hover:-translate-y-0.5 hover:shadow-[0_20px_44px_-24px_rgba(4,45,27,0.55)]"
             >
-              <div className={`relative h-36 w-full ${pkg.imageFallbackColor}`}>
+              <div className={`relative h-44 w-full ${pkg.imageFallbackColor}`}>
                 {pkg.imageUrl && (
                   <Image
                     src={pkg.imageUrl}
@@ -62,16 +70,16 @@ export async function PopularPackages() {
                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,59,36,0.40)] to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[rgba(6,59,36,0.40)] via-transparent to-[rgba(0,0,0,0.30)]" />
 
                 {pkg.badge && (
-                  <span className="absolute left-3 top-3 rounded-full bg-[var(--color-primary)] px-3 py-1 text-[11px] font-extrabold uppercase tracking-wide text-[var(--color-secondary)]">
+                  <span className="absolute left-3 top-3 text-xs font-extrabold uppercase tracking-wider text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.55)]">
                     {pkg.badge}
                   </span>
                 )}
               </div>
 
-              <div className="flex flex-col p-4">
+              <div className="flex flex-1 flex-col p-4">
                 <div className="mb-1.5 flex items-center gap-2 text-[var(--color-text-secondary)]">
                   <Clock size={14} />
                   <span className="text-xs font-medium">{pkg.duration}</span>
@@ -85,7 +93,7 @@ export async function PopularPackages() {
                   Read more <ArrowRight size={14} aria-hidden="true" />
                 </Link>
 
-                <div className="mb-4 space-y-1">
+                <div className="mb-4 space-y-1.5">
                   {pkg.highlights.slice(0, 2).map((highlight, i) => (
                     <div key={i} className="flex items-center gap-2 text-xs text-[var(--color-text-primary)]">
                       <CheckCircle2 size={14} className="text-[var(--color-success)] shrink-0" />
@@ -96,18 +104,18 @@ export async function PopularPackages() {
 
                 {/* Price + CTA footer row, matching the reference's
                     package card layout */}
-                <div className="flex items-center justify-between border-t border-[var(--color-border)] pt-3">
-                  <div>
-                    <p className="text-caption text-[var(--color-text-muted)]">Starting from</p>
-                    <p className="text-base font-bold text-[var(--color-success)]">{pkg.startingPrice}</p>
-                  </div>
-                  <Button variant="primary" asChild>
-                    <Link href={`/packages/${pkg.id}`}>View Details</Link>
-                  </Button>
+                <div className="mt-auto flex items-center justify-end gap-3 border-t border-[var(--color-border)] pt-3">
+                  <Link
+                    href={`/packages/${pkg.id}`}
+                    className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-md px-1 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2"
+                  >
+                    View Details <ArrowRight size={16} aria-hidden="true" />
+                  </Link>
                 </div>
               </div>
-            </Card>
+            </article>
           ))}
+        </div>
         </div>
       </Container>
     </section>

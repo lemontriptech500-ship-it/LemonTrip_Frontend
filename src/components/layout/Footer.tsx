@@ -28,17 +28,16 @@ const socials = [
   { href: 'mailto:lemontripindia@gmail.com', label: 'Email', icon: <Mail size={18} /> },
 ]
 
-const linkClass = 'inline-flex text-sm leading-snug text-white/70 transition duration-200 hover:translate-x-1 hover:text-[var(--color-primary)] focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]'
-const headingClass = 'text-xs font-bold uppercase tracking-[0.16em] text-[var(--color-primary)]'
+const linkClass = 'inline-flex text-sm leading-snug text-white/70 transition duration-200 hover:translate-x-1 hover:text-white focus-visible:rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white'
+const headingClass = 'text-xs font-bold uppercase tracking-[0.16em] text-[#fdebd0]'
 
 export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative overflow-hidden bg-[#052f22] text-white" role="contentinfo">
-      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-[var(--color-primary)] to-transparent" aria-hidden="true" />
-      <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,rgba(255,210,26,0.09),transparent_34%),linear-gradient(135deg,rgba(4,45,27,0.5),transparent_55%,rgba(0,0,0,0.22))]"
+    <footer className="relative overflow-hidden bg-[#01251d] text-white" role="contentinfo">
+            <div
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,rgba(255,255,255,0.07),transparent_40%),linear-gradient(135deg,rgba(0,0,0,0.12),transparent_55%,rgba(0,0,0,0.2))]"
         aria-hidden="true"
       />
       <Container className="relative py-12 sm:py-14">
@@ -46,7 +45,7 @@ export function Footer() {
           <section className="flex flex-col gap-4 lg:col-span-4" aria-label="About LemonTrip">
             <Link
               href="/"
-              className="relative inline-flex h-[62px] w-[248px] max-w-full items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--color-primary)]"
+              className="relative inline-flex h-[62px] w-[248px] max-w-full items-center rounded-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
               aria-label={`${SITE_NAME} — Go to homepage`}
             >
               <Image
@@ -71,7 +70,7 @@ export function Footer() {
                       aria-label={social.label}
                       target={social.href.startsWith('http') ? '_blank' : undefined}
                       rel={social.href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition duration-200 hover:-translate-y-0.5 hover:border-[var(--color-primary)] hover:bg-[var(--color-primary)] hover:text-[var(--color-secondary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-primary)]"
+                      className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-white/80 transition duration-200 hover:-translate-y-0.5 hover:border-white hover:bg-white hover:text-[#01251d] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                     >
                       {social.icon}
                     </a>
@@ -124,8 +123,8 @@ export function Footer() {
         <div className="flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-5 text-center sm:flex-row sm:text-left">
           <p className="text-xs text-white/60">&copy; {currentYear} {SITE_NAME}. All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-x-5 gap-y-2 text-xs text-white/60 sm:justify-end">
-            <Link href="/privacy" className="transition-colors hover:text-[var(--color-primary)]">Privacy policy</Link>
-            <Link href="/terms" className="transition-colors hover:text-[var(--color-primary)]">Terms of service</Link>
+            <Link href="/privacy" className="transition-colors hover:text-white">Privacy policy</Link>
+            <Link href="/terms" className="transition-colors hover:text-white">Terms of service</Link>
           </div>
         </div>
       </Container>
