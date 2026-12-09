@@ -1,13 +1,15 @@
 'use client'
 
 import React, { useCallback, useEffect, useState } from 'react'
+import Image from 'next/image'
 import { Check, ChevronLeft, ChevronRight } from 'lucide-react'
 
-/** These three files live in the frontend's /public folder. */
 const SLIDES = [
-  { src: '/goa2.jpg', alt: 'Old fort and lighthouse in Goa', place: 'Goa' },
-  { src: '/goa3.jpg', alt: 'Sunset over a Goa beach', place: 'Goa beaches' },
-  { src: '/manali5.jpg', alt: 'Snowy mountain road near Manali', place: 'Manali' },
+  { src: '/manali5.jpg', alt: 'Snowy mountain road near Manali', place: 'Manali', position: 'center' },
+  { src: '/auth-destinations/maldives-lagoon.jpg', alt: 'Overwater villas curving across a turquoise lagoon in the Maldives', place: 'Maldives', position: 'center' },
+  { src: '/auth-destinations/paris.jpg', alt: 'A flower-lined Paris street with the Eiffel Tower in the distance', place: 'Paris', position: 'center' },
+  { src: '/auth-destinations/cappadocia.jpg', alt: 'Hot air balloons rising over Cappadocia at sunrise', place: 'Cappadocia', position: 'center' },
+  { src: '/auth-destinations/kyoto.jpg', alt: 'Yasaka Pagoda rising above a historic Kyoto street', place: 'Kyoto', position: 'center' },
 ]
 
 const PERKS = ['One place for every itinerary', 'Faster checkout on every booking', 'Save trips to your wishlist']
@@ -51,8 +53,7 @@ export function AuthImageSlider({ heading }: { heading: string }) {
             aria-hidden={slideIndex !== index}
             className="relative h-full w-full shrink-0"
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={slide.src} alt={slide.alt} className="h-full w-full object-cover" draggable={false} />
+            <Image src={slide.src} alt={slide.alt} fill sizes="320px" loading={slideIndex === index ? 'eager' : 'lazy'} className="object-cover" style={{ objectPosition: slide.position }} draggable={false} />
           </div>
         ))}
       </div>
@@ -92,7 +93,7 @@ export function AuthImageSlider({ heading }: { heading: string }) {
               key={slide.src}
               type="button"
               onClick={() => go(dotIndex)}
-              aria-label={`Show image ${dotIndex + 1}`}
+              aria-label={`Show ${slide.place}, image ${dotIndex + 1}`}
               aria-current={dotIndex === index}
               className={`h-2 rounded-full transition-all ${dotIndex === index ? 'w-5 bg-white' : 'w-2 bg-white/60 hover:bg-white'}`}
             />
