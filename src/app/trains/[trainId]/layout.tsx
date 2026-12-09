@@ -1,5 +1,5 @@
 import React from 'react'
-import { FlightPageHero, PAGE_HERO_IMAGES } from '@/components/flights/FlightPageHero'
+import { FlightPageHero } from '@/components/flights/FlightPageHero'
 
 /**
  * Save as: src/app/trains/[trainId]/layout.tsx
@@ -12,12 +12,11 @@ export default function TrainRouteLayout({ children }: { children: React.ReactNo
       <div className="print:hidden">
         <FlightPageHero
           compact
-          backgroundImage={PAGE_HERO_IMAGES.train}
+          breadcrumbOnly
           title="Book your train journey"
-          subtitle="Review the route and continue to booking."
         />
       </div>
-      <div className="bg-[var(--color-background)] pt-10 print:pt-0">{children}</div>
+      {children}
     </>
   )
 }

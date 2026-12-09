@@ -40,7 +40,7 @@ export default async function CabDetailsPage({ params }: { params: Promise<{ cab
 
   const heroImage = cab.imageUrl || PAGE_HERO_IMAGES.travel
   return (
-    <div className="min-h-screen bg-[var(--color-background)] pb-16">
+    <div className="min-h-[65vh] bg-[var(--color-background)] pb-10">
       <FlightPageHero
         backgroundImage={heroImage}
         title={cab.name}

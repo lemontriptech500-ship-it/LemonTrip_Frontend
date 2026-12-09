@@ -1,5 +1,6 @@
 import React from 'react'
 import { Phone, ShieldCheck, HelpCircle } from 'lucide-react'
+import { SUPPORT_PHONE_HREF } from '@/constants'
 import { Container } from '@/components/ui'
 
 // ============================================================
@@ -19,7 +20,7 @@ export function UtilityBar() {
         </div>
         
         <div className="flex items-center gap-4">
-          <a href="tel:+1234567890" className="flex items-center gap-1.5 hover:text-[var(--color-primary)] transition-colors">
+          <a href={SUPPORT_PHONE_HREF} className="flex items-center gap-1.5 hover:text-[var(--color-primary)] transition-colors">
             <Phone size={14} />
             24/7 Travel Assistance
           </a>

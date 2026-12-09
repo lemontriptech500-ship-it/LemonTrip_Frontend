@@ -53,7 +53,7 @@ export function PhoneOtpForm({ purpose, onSuccess, compact = false }: PhoneOtpFo
     return () => window.clearTimeout(timer)
   }, [cooldown])
 
-  // Country code + number typed by the user, e.g. "+919876543210"
+  // Country code followed by the number typed by the user.
   const nationalDigits = phone.replace(/\D/g, '').replace(/^0+/, '')
   const fullPhone = `${country.dial}${nationalDigits}`
   // Send code stays grey until a complete number is entered (10 digits for India)

@@ -43,7 +43,7 @@ export function AccountEntry() {
           onClick={() => openAuthModal('signin')}
           className="inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/30 px-4 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--yellow)]"
         >
-          Sign in / Create account
+          Login/Create Account
         </button>
       </div>
     )

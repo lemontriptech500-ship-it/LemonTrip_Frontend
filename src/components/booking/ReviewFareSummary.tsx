@@ -9,7 +9,7 @@ interface ReviewFareSummaryProps {
 
 export function ReviewFareSummary({ fare, onChangeFare }: ReviewFareSummaryProps) {
   return (
-    <div className="bg-[var(--color-surface)] rounded-[var(--radius-xl)] shadow-sm border border-[var(--color-border)] p-6 mb-6">
+    <div className="offer-surface p-4 sm:p-5 mb-6">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-4">
         <div>
           <h3 className="text-lg font-bold text-[var(--color-text-primary)] flex items-center gap-2">

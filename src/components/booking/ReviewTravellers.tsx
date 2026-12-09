@@ -12,10 +12,10 @@ export function ReviewTravellers({ travellers, onEdit }: ReviewTravellersProps) 
   // Group travellers for display, but keep original order/indices if needed, or just list them.
   // The simplest is just listing them.
   return (
-    <div className="bg-[var(--color-surface)] rounded-[var(--radius-xl)] shadow-sm border border-[var(--color-border)] p-6 mb-6">
+    <div className="offer-surface p-4 sm:p-5 mb-6">
       <div className="flex items-center justify-between mb-4 border-b border-[var(--color-border)] pb-4">
         <h3 className="text-lg font-bold text-[var(--color-text-primary)]">Travellers</h3>
-        <Button variant="ghost" size="sm" onClick={onEdit} className="text-[var(--color-primary)]">
+        <Button variant="ghost" size="sm" onClick={onEdit} className="text-[var(--green-dark)]">
           Edit
         </Button>
       </div>

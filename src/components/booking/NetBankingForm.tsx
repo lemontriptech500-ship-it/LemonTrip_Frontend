@@ -9,7 +9,7 @@ interface NetBankingFormProps {
 
 export function NetBankingForm({ bank, onChange, error }: NetBankingFormProps) {
   return (
-    <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-lg)] p-6">
+    <div className="offer-surface p-4 sm:p-5">
       <h3 className="text-lg font-bold text-[var(--color-text-primary)] mb-2">Pay via Net Banking</h3>
       <p className="text-sm text-[var(--color-text-secondary)] mb-6">
         Select your bank to proceed with the secure checkout process.

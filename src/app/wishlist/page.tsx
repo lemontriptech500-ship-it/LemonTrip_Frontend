@@ -23,10 +23,10 @@ export default function WishlistPage() {
       : `${items.length} item${items.length === 1 ? '' : 's'} saved`
 
   return (
-    <div className="bg-[var(--color-background)] pb-20">
+    <div className="bg-[var(--color-background)] pb-10">
       <FlightPageHero compact backgroundImage={PAGE_HERO_IMAGES.travel} title="Your Wishlist" subtitle={subtitle} />
 
-      <Container className="pt-10">
+      <Container className="pt-6">
         {hasHydrated && items.length === 0 ? (
           <div className="flex flex-col items-center gap-5 py-16 text-center">
             <Heart size={56} className="text-[var(--color-border)]" />
@@ -43,7 +43,7 @@ export default function WishlistPage() {
             {items.map((item) => (
               <div
                 key={item.id}
-                className="p-5 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)] flex flex-col sm:flex-row gap-4"
+                className="offer-surface p-4 sm:p-5 flex flex-col sm:flex-row gap-4"
               >
                 {item.imageUrl && (
                   <div className="relative w-full sm:w-28 h-28 rounded-[var(--radius-md)] overflow-hidden shrink-0 bg-[var(--color-surface-secondary)]">
@@ -54,7 +54,7 @@ export default function WishlistPage() {
                 <div className="flex-1 min-w-0">
                   <div className="flex justify-between items-start">
                     <div>
-                      <span className="text-label text-[var(--color-primary)]">{item.type}</span>
+                      <span className="text-label text-[var(--green-dark)]">{item.type}</span>
                       <h3 className="text-h4 mt-0.5">{item.name}</h3>
                     </div>
                     <button

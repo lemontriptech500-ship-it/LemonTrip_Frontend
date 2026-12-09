@@ -111,7 +111,7 @@ export function SignupForm({ onSuccess, compact = false }: SignupFormProps) {
       label="Phone number"
       type="tel"
       autoComplete="tel"
-      placeholder="+91 98765 43210"
+      placeholder="Enter your phone number"
       value={form.phone}
       onChange={(event) => update('phone', event.target.value)}
       leadingIcon={<Phone size={18} />}

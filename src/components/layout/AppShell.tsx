@@ -9,6 +9,8 @@ import { Footer } from './Footer'
 import { CartDrawer } from './CartDrawer'
 import { GlobalChatbot } from '@/components/chat/GlobalChatbot'
 
+const approvedRoutes = new Set(['/', '/flights', '/hotels', '/trains', '/buses', '/cabs', '/packages', '/visa'])
+
 interface AppShellProps {
   children: React.ReactNode
 }
@@ -28,14 +30,14 @@ export function AppShell({ children }: AppShellProps) {
   const isAuthRoute = pathname === '/login' || pathname === '/signup'
 
   if (isAuthRoute) {
-    return <><main id="main-content" className="min-h-screen" tabIndex={-1}>{children}</main><Suspense fallback={null}><GlobalChatbot /></Suspense></>
+    return <><main id="main-content" className="lemontrip-page min-h-screen" tabIndex={-1}>{children}</main><Suspense fallback={null}><GlobalChatbot /></Suspense></>
   }
 
   return (
     <div className="flex min-h-screen flex-col">
       <Header />
       <CartDrawer />
-      <main className="flex-1" id="main-content" tabIndex={-1}>
+      <main className={approvedRoutes.has(pathname) ? 'flex-1' : 'lemontrip-page flex-1'} id="main-content" tabIndex={-1}>
         {children}
       </main>
       <Footer />

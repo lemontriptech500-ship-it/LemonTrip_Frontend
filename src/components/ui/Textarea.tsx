@@ -60,7 +60,7 @@ export function Textarea({
         aria-invalid={hasError}
         aria-describedby={helperText || error ? helperId : undefined}
         className={cn(
-          'w-full rounded-[var(--radius-md)] border bg-[var(--color-surface)]',
+          'w-full rounded-[var(--field-radius,var(--radius-md))] border bg-[var(--color-surface)]',
           'px-3 py-2.5 text-sm',
           'text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)]',
           'transition-colors duration-150 resize-y',

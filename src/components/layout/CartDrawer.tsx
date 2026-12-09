@@ -2,7 +2,7 @@
 
 import React from 'react'
 import Link from 'next/link'
-import { ShoppingBag, X, Plus, Minus, Trash2 } from 'lucide-react'
+import { ArrowRight, ShoppingBag, X, Plus, Minus, Trash2 } from 'lucide-react'
 import { Button } from '@/components/ui'
 import { useCartStore } from '@/store/cartStore'
 import { formatCurrency } from '@/lib/utils'
@@ -15,10 +15,10 @@ export function CartDrawer() {
   return (
     <>
       <div className="fixed inset-0 z-[60] bg-[rgba(44,62,80,0.40)] backdrop-blur-sm" onClick={closeCart} />
-      <div className="fixed right-0 top-0 z-[70] h-dvh w-full max-w-md bg-[var(--color-surface)] shadow-2xl flex flex-col">
+      <div className="lemontrip-overlay fixed right-0 top-0 z-[70] h-dvh w-full max-w-md bg-[var(--color-surface)] shadow-2xl flex flex-col">
         <div className="flex items-center justify-between p-5 border-b border-[var(--color-border)]">
           <div className="flex items-center gap-2">
-            <ShoppingBag size={20} className="text-[var(--color-primary)]" />
+            <ShoppingBag size={20} className="text-[var(--green-dark)]" />
             <h2 className="text-h3">Your Cart</h2>
             <span className="text-sm text-[var(--color-text-muted)]">({totalItems()})</span>
           </div>
@@ -36,17 +36,17 @@ export function CartDrawer() {
             <div className="flex flex-col items-center justify-center h-full text-center gap-4">
               <ShoppingBag size={48} className="text-[var(--color-border)]" />
               <p className="text-body text-[var(--color-text-secondary)]">Your cart is empty</p>
-              <Button variant="outline" size="sm" onClick={closeCart} asChild>
+              <Button variant="ghost" size="sm" className="min-h-11 text-[var(--green-dark)] hover:text-[var(--green-2)]" icon={<ArrowRight size={15} />} iconPosition="right" onClick={closeCart} asChild>
   <Link href="/packages">Browse Packages</Link>
 </Button>
             </div>
           ) : (
             <div className="space-y-4">
               {items.map((item) => (
-                <div key={item.id} className="p-4 rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]">
+                <div key={item.id} className="offer-surface p-3.5">
                   <div className="flex justify-between items-start mb-2">
                     <div>
-                      <span className="text-label text-[var(--color-primary)]">{item.type}</span>
+                      <span className="text-label text-[var(--green-dark)]">{item.type}</span>
                       <h3 className="text-sm font-semibold text-[var(--color-text-primary)]">{item.name}</h3>
                     </div>
                     <button

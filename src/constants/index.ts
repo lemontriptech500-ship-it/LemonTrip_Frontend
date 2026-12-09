@@ -3,6 +3,11 @@
 // ============================================================
 
 export const SITE_NAME = 'LemonTrip'
+export const SUPPORT_PHONE = '+91 98120 42030'
+const supportPhoneDigits = SUPPORT_PHONE.replace(/\D/g, '')
+export const SUPPORT_PHONE_HREF = `tel:+${supportPhoneDigits}`
+export const SUPPORT_WHATSAPP_URL = `https://wa.me/${supportPhoneDigits}`
+
 export const SITE_TAGLINE = 'Travel smarter. Travel better.'
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'
 

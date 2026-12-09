@@ -8,7 +8,7 @@ interface ConfirmationTravellersProps {
 
 export function ConfirmationTravellers({ travellers }: ConfirmationTravellersProps) {
   return (
-    <div className="bg-[var(--color-surface)] rounded-[var(--radius-xl)] shadow-sm border border-[var(--color-border)] p-6 mb-6">
+    <div className="offer-surface p-4 sm:p-5 mb-6">
       <h3 className="text-lg font-bold text-[var(--color-text-primary)] mb-4 border-b border-[var(--color-border)] pb-4">
         Travellers
       </h3>

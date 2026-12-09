@@ -51,7 +51,7 @@ export default function BookingsPage() {
   }, [])
 
   return (
-    <div className="min-h-[60vh] bg-[var(--color-background)] pb-16">
+    <div className="min-h-[60vh] bg-[var(--color-background)] pb-10">
       <Container>
         {/* Title and subtitle now live in the banner (bookings/layout.tsx) */}
         {!loading && !error && bookings.length > 0 && (

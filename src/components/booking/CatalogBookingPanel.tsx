@@ -33,8 +33,8 @@ export function CatalogBookingPanel({
 
   if (complete) {
     return (
-      <Card className="border-[var(--color-primary)] bg-[var(--color-primary-soft)] p-6" aria-live="polite">
-        <CheckCircle2 className="text-[var(--color-primary)]" size={30} />
+      <Card className="border-[var(--green-2)] bg-[var(--color-accent-soft)] p-6" aria-live="polite">
+        <CheckCircle2 className="text-[var(--green-dark)]" size={30} />
         <h2 className="mt-3 text-xl font-bold text-[var(--color-text-primary)]">Booking preview complete</h2>
         <p className="mt-2 text-sm text-[var(--color-text-secondary)]">This is sample catalog inventory. No ticket was issued and no payment was taken.</p>
         <Button className="mt-5" variant="outline" onClick={() => { setComplete(false); setReviewing(false) }}>Edit details</Button>
@@ -45,7 +45,7 @@ export function CatalogBookingPanel({
   if (reviewing) {
     return (
       <Card className="border-[var(--color-border)] p-6">
-        <p className="text-sm font-semibold uppercase tracking-wide text-[var(--color-primary)]">Review your trip</p>
+        <p className="text-sm font-semibold uppercase tracking-wide text-[var(--green-dark)]">Review your trip</p>
         <h2 className="mt-2 text-xl font-bold text-[var(--color-text-primary)]">{title}</h2>
         <dl className="mt-5 space-y-3 text-sm">
           {date && <div className="flex justify-between gap-4"><dt className="text-[var(--color-text-secondary)]">Travel date</dt><dd className="font-medium">{date}</dd></div>}
@@ -64,7 +64,7 @@ export function CatalogBookingPanel({
     <Card className="border-[var(--color-border)] p-6 shadow-md">
       <div className="flex items-start justify-between gap-4">
         <div><p className="text-sm text-[var(--color-text-secondary)]">Sample fare from</p><p className="mt-1 text-3xl font-bold text-[var(--color-text-primary)]">{new Intl.NumberFormat('en-IN', { style: 'currency', currency, maximumFractionDigits: 0 }).format(price)}<span className="ml-1 text-sm font-normal text-[var(--color-text-secondary)]">/ person</span></p></div>
-        <ShieldCheck className="text-[var(--color-primary)]" size={22} aria-hidden />
+        <ShieldCheck className="text-[var(--green-dark)]" size={22} aria-hidden />
       </div>
       <form className="mt-6 space-y-4" onSubmit={(event) => { event.preventDefault(); setReviewing(true) }}>
         {date && <div className="rounded-lg bg-[var(--color-surface-secondary)] p-3"><p className="text-xs text-[var(--color-text-secondary)]">Travel date</p><p className="font-semibold text-[var(--color-text-primary)]">{date}</p></div>}

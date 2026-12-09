@@ -11,7 +11,7 @@ interface ContactInformationFormProps {
 
 export function ContactInformationForm({ contact, onChange, errors = {} }: ContactInformationFormProps) {
   return (
-    <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-lg)] p-6 shadow-sm mb-6">
+    <div className="offer-surface p-4 sm:p-5 mb-6">
       <div className="mb-6 pb-4 border-b border-[var(--color-border)]">
         <h3 className="text-lg font-bold text-[var(--color-text-primary)] mb-1">Contact Information</h3>
         <p className="text-sm text-[var(--color-text-secondary)]">

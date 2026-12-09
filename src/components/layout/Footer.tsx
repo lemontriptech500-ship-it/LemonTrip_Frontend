@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Facebook, Instagram, Mail, MessageCircle } from 'lucide-react'
 import { Container } from '@/components/ui'
-import { SITE_NAME, SITE_TAGLINE, FOOTER_NAV } from '@/constants'
+import { SUPPORT_WHATSAPP_URL, SITE_NAME, SITE_TAGLINE, FOOTER_NAV } from '@/constants'
 import { NewsletterSignup } from './NewsletterSignup'
 import { FooterAuthLink } from './FooterAuthLink'
 
@@ -108,7 +108,7 @@ export function Footer() {
               <ul className="mt-4 flex flex-col gap-3">
                 <li><Link href="/contact" className={linkClass}>Contact us</Link></li>
                 <li><a href="mailto:lemontripindia@gmail.com" className={`${linkClass} break-all`}>lemontripindia@gmail.com</a></li>
-                <li><a href="https://wa.me/919812042030" target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp us</a></li>
+                <li><a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp us</a></li>
               </ul>
             </div>
           </div>

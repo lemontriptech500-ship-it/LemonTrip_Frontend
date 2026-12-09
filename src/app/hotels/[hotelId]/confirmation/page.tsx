@@ -94,7 +94,7 @@ function HotelConfirmationContent({ hotelId }: { hotelId: string }) {
   }
 
   return (
-    <div className="section-gap pb-20 bg-[var(--color-background)] min-h-screen">
+    <div className="section-gap pb-10 bg-[var(--color-background)] min-h-[65vh]">
       <Container>
         <div className="mb-8 max-w-3xl mx-auto print:hidden">
           <BookingProgress currentStep="confirmation" steps={HOTEL_BOOKING_STEPS} />

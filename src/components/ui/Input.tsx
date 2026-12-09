@@ -94,7 +94,7 @@ export function Input({
           aria-invalid={hasError}
           aria-describedby={helperText || error ? helperId : undefined}
           className={cn(
-            'w-full rounded-[var(--radius-md)] border bg-[var(--color-surface)]',
+            'w-full rounded-[var(--field-radius,var(--radius-md))] border bg-[var(--color-surface)]',
             isDarkGreen
               ? 'text-[var(--color-primary-dark)] placeholder:text-[var(--color-primary-dark)]/60'
               : 'text-[var(--color-text-primary)] placeholder:text-[var(--color-text-muted)]',

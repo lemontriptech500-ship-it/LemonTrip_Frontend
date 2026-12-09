@@ -9,7 +9,7 @@ interface UpiPaymentFormProps {
 
 export function UpiPaymentForm({ upiId, onChange, error }: UpiPaymentFormProps) {
   return (
-    <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-lg)] p-6">
+    <div className="offer-surface p-4 sm:p-5">
       <h3 className="text-lg font-bold text-[var(--color-text-primary)] mb-2">Pay via UPI</h3>
       <p className="text-sm text-[var(--color-text-secondary)] mb-6">
         Enter your UPI ID (VPA). Your payment method will be verified during secure payment processing.

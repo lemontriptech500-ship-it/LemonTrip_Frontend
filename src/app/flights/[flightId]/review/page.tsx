@@ -135,7 +135,7 @@ export default function BookingReviewPage({ params }: { params: Promise<{ flight
   };
 
   return (
-    <div className="pt-6 pb-20 bg-[var(--color-background)] min-h-screen sm:pt-8">
+    <div className="pt-6 pb-10 bg-[var(--color-background)] min-h-[65vh] sm:pt-8">
       <Container>
         
         {/* Progress Indicator */}

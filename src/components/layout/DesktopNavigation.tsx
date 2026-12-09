@@ -30,7 +30,7 @@ export function DesktopNavigation() {
   }, [pathname])
   const itemClass = 'service-navigation-item group relative flex shrink-0 flex-col items-center justify-center gap-1 whitespace-nowrap px-3 text-xs font-semibold transition-colors hover:bg-[var(--color-background-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[var(--green-2)] md:flex-1 lg:text-sm'
 
-  return <nav ref={strip} aria-label="Travel services" className="service-navigation relative flex items-stretch border border-[var(--color-border)] bg-white text-[var(--green-dark)] shadow-[0_10px_30px_-15px_rgba(0,0,0,0.35)] md:rounded-2xl">
+  return <nav ref={strip} aria-label="Travel services" className="service-navigation relative flex items-stretch border border-[var(--color-border)] bg-white text-[var(--green-dark)] shadow-[0_4px_10px_-6px_rgba(0,0,0,0.24)] md:rounded-2xl">
     {services.map(({ href, label, shortLabel, icon: Icon }) => <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={cn(itemClass, isActive(href) ? 'bg-[var(--color-background-soft)] text-[var(--green-2)]' : 'text-[var(--green-dark)]/75', href === '/trip-planner' && !isActive(href) && 'text-[var(--green-2)]')}>
       <span className={cn('flex h-9 w-9 items-center justify-center rounded-xl', isActive(href) ? 'bg-[#e5f0eb]' : 'bg-[#f1f3f2]')} aria-hidden="true">
         <Icon className={cn('service-navigation-icon', isActive(href) ? 'text-[var(--green-dark)]' : 'text-[#343a37]')} strokeWidth={1.8} />

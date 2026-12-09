@@ -2,9 +2,8 @@
 
 import { FormEvent, useRef, useState } from 'react'
 import Link from 'next/link'
-import Image from 'next/image'
 import ui from './TripPlanner.module.css'
-import { PAGE_HERO_IMAGES } from '@/constants/pageHeroImages'
+import { PageIntro } from '@/components/common/PageIntro'
 import { ArrowRight, Compass, Copy, Download, MapPin, RefreshCw, Share2, Sparkles, CalendarDays, Users, Wallet, Mountain, Waves, Landmark, Heart, Sun, Moon, Sunrise, Route, Check, ArrowUpRight, Leaf } from 'lucide-react'
 import { Alert, Button, Card, Container, Input, Textarea } from '@/components/ui'
 import { ContactForm } from '@/components/contact/ContactForm'
@@ -29,9 +28,9 @@ function RecommendedPackage({ pkg }: { pkg: PlannerPackage }) {
     <div className="space-y-2 p-4">
       <p className="text-xs font-semibold text-[var(--green-2)]">{pkg.duration}{pkg.location ? ` · ${pkg.location}` : ''}</p>
       <h3 className="text-lg font-bold">{pkg.destination}</h3>
-      <p className="line-clamp-2 text-sm text-[var(--color-text-secondary)]">{pkg.description}</p>
+      <p className="line-clamp-2 text-sm text-neutral-600">{pkg.description}</p>
       <p className="font-bold">{pkg.priceAmount ? `${pkg.currency} ${pkg.priceAmount.toLocaleString('en-IN')}` : pkg.startingPrice || 'Price on enquiry'}</p>
-      <p className="text-xs text-[var(--color-text-muted)]">Catalogue starting price. Confirm travellers, inclusions and availability.</p>
+      <p className="text-xs text-neutral-600">Catalogue starting price. Confirm travellers, inclusions and availability.</p>
       <Link href={`/packages/${encodeURIComponent(pkg.id)}`} className="inline-flex items-center gap-2 text-sm font-bold underline underline-offset-4">View package <ArrowRight size={14} aria-hidden="true" /></Link>
     </div>
   </Card>
@@ -93,17 +92,8 @@ export function TripPlanner() {
   }
 
   return <div className={ui.page}>
-    <section className={ui.hero}>
-      <Image src={PAGE_HERO_IMAGES.travel} alt="" fill priority sizes="100vw" className={ui.heroImage} />
-      <div className={ui.heroShade} />
-      <Container className="relative z-10">
-        <nav aria-label="Breadcrumb" className={ui.backLink}><Link href="/">Home</Link><span aria-hidden="true">/</span><Link href="/packages">Holidays</Link><span aria-hidden="true">/</span><span aria-current="page">AI Trip Planner</span></nav>
-        <p className={ui.heroBadge}><Sparkles size={14} aria-hidden="true" /> A LITTLE AI. A WORLD OF POSSIBILITIES.</p>
-        <h1>Plan your perfect trip.<br /><em>Make it entirely yours.</em></h1>
-        <p className={ui.heroDescription}>The places you dream of. The things you love. A thoughtful day-by-day plan, made around you and your budget.</p>
-      </Container>
-    </section>
-    <Container className={ui.workspace}>
+    <PageIntro title="AI Trip Planner" description="Build a day-by-day itinerary around your destination, interests and budget." />
+    <Container>
       <ol className={ui.steps} aria-label="How the trip planner works">
         {[{ title: 'Dream it', detail: 'Tell us your travel wishes', icon: Compass }, { title: 'Plan it', detail: 'Get your personal itinerary', icon: Route }, { title: 'Make it happen', detail: 'Explore LemonTrip holidays', icon: MapPin }].map((step, index) => <li key={step.title} className={index === (plan ? 1 : 0) ? ui.activeStep : ''}>
           <span className={ui.stepNumber}>{index === 0 && plan ? <Check size={17} aria-hidden="true" /> : `0${index + 1}`}</span><span><strong>{step.title}</strong><small>{step.detail}</small></span><step.icon size={20} className={ui.stepIcon} aria-hidden="true" />
@@ -111,7 +101,7 @@ export function TripPlanner() {
       </ol>
       <div className={ui.columns}>
         <Card padding="none" className={ui.preferences} id="planner-preferences">
-          <div className={ui.formHeading}><span className={ui.iconTile}><Compass size={23} aria-hidden="true" /></span><div><p className={ui.eyebrow}>LET’S START WITH YOU</p><h2>Your trip. Your way.</h2><p>A few details are all we need to get inspired.</p></div></div>
+          <div className={ui.formHeading}><span className={ui.iconTile}><Compass size={23} aria-hidden="true" /></span><div><h2>Trip preferences</h2><p>Tell us where you want to go and how you like to travel.</p></div></div>
           <form ref={formRef} onSubmit={submit} tabIndex={-1} className={ui.form}>
             <fieldset disabled={pending !== null} className={ui.formFields}>
               <legend className="sr-only">Trip preferences</legend>
@@ -160,43 +150,36 @@ export function TripPlanner() {
           {plan && <p className={ui.scrollHint}><span>Your personal travel plan</span><span>Scroll to explore <ArrowRight size={13} aria-hidden="true" /></span></p>}
           {error && <div role="alert"><Alert variant="error">{error} Your preferences are kept; use Generate or Regenerate to retry.</Alert></div>}
           <div role="status" aria-live="polite">{notice && <Alert variant="info">{notice}</Alert>}</div>
-          {pending === 'full' ? <Card className="space-y-5 p-6"><p role="status" className="flex items-center gap-2 font-semibold"><Sparkles className="motion-safe:animate-pulse" size={20} /> Planning your days and finding LemonTrip packages…</p><p className="text-sm text-[var(--color-text-secondary)]">This may take up to a minute.</p>{[1, 2, 3].map((n) => <div key={n} className="h-32 rounded-xl bg-[var(--color-background-soft)] motion-safe:animate-pulse" aria-hidden="true" />)}</Card> : !plan ? <div className={ui.inspiration}>
-            <div className={ui.destinationPhoto}>
-              <Image src="/manali4.jpg" alt="Snow-covered Himalayan peaks and pine forests near Manali" fill sizes="(max-width: 1023px) 100vw, 600px" className="object-cover" />
-              <div className={ui.photoShade} />
-              <span className={ui.photoBadge}><MapPin size={13} aria-hidden="true" /> A little Himalayan inspiration</span>
-              <div className={ui.photoCaption}><span>LESS PLANNING. MORE POSSIBILITY.</span><h2>Somewhere wonderful<br />is waiting for you.</h2><p>You bring the dream. We’ll help with the details.</p></div>
-              <span className={ui.photoStamp}><Sparkles size={17} aria-hidden="true" /><span>Thoughtfully planned<strong>Uniquely yours</strong></span></span>
-            </div>
+          {pending === 'full' ? <Card className="space-y-5 p-6"><p role="status" className="flex items-center gap-2 font-semibold"><Sparkles className="motion-safe:animate-pulse" size={20} /> Planning your days and finding LemonTrip packages…</p><p className="text-sm text-neutral-600">This may take up to a minute.</p>{[1, 2, 3].map((n) => <div key={n} className="h-32 rounded-xl bg-[var(--color-background-soft)] motion-safe:animate-pulse" aria-hidden="true" />)}</Card> : !plan ? <div className={ui.inspiration}>
             <div className={ui.ideaSection}><p className={ui.eyebrow}>A LITTLE INSPIRATION</p><h3>Not sure where to begin?</h3><p>Pick a travel mood. Make it your own.</p>
               <div className={ui.ideas}>{travelIdeas.map((idea) => <button key={idea.destination} type="button" onClick={() => { setPreferences((current) => ({ ...current, destination: idea.destination, request: idea.detail, style: idea.style })); formRef.current?.querySelector('textarea')?.focus() }}><span className={ui.ideaIcon}><idea.icon size={20} aria-hidden="true" /></span><span><strong>{idea.label}</strong><small>{idea.destination} · {idea.detail}</small></span><ArrowUpRight size={17} aria-hidden="true" /></button>)}</div>
             </div>
             <div className={ui.promise}><span className={ui.iconTile}><Route size={23} aria-hidden="true" /></span><div><h3>A plan you can actually use.</h3><p>Day-by-day ideas, transparent estimates and real LemonTrip holidays. All in one place, ready to make your own.</p></div></div>
           </div> : <div ref={resultRef} tabIndex={-1} className={ui.itinerary}>
             <Card className={ui.tripSummary}>
-              <p className="text-xs font-bold uppercase tracking-widest text-[var(--green-2)]">Your personalised itinerary</p><h2 className="mt-2 font-heading text-3xl font-semibold">{plan.itinerary.destination}</h2>
+              <p className="text-xs font-bold uppercase tracking-widest text-neutral-600">Your personalised itinerary</p><h2 className="mt-2 font-heading text-3xl font-semibold">{plan.itinerary.destination}</h2>
               <p className="mt-2 text-sm font-semibold">{plan.preferences.duration} days · {plan.preferences.travellers} travellers · {plan.preferences.style} travel</p>
               {plan.preferences.departureDate && <p className="mt-1 text-sm">{plan.preferences.departureDate} — {plan.preferences.returnDate}</p>}
-              <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-[var(--color-text-secondary)]">{plan.itinerary.overview}</p>
+              <p className="mt-4 whitespace-pre-line text-sm leading-relaxed text-neutral-600">{plan.itinerary.overview}</p>
               <div className="mt-5 flex flex-wrap gap-2"><Button size="sm" variant="secondary" onClick={() => void run(undefined, true)} disabled={pending !== null} icon={<RefreshCw size={14} />}>Regenerate all</Button><Button size="sm" variant="outline" onClick={() => { formRef.current?.querySelector('textarea')?.focus(); formRef.current?.scrollIntoView({ block: 'center' }) }}>Modify preferences</Button><Button size="sm" variant="outline" onClick={() => void copyOrShare()} icon={<Copy size={14} />}>Copy</Button><Button size="sm" variant="outline" onClick={() => void copyOrShare(true)} icon={<Share2 size={14} />}>Share</Button><Button size="sm" variant="outline" onClick={download} icon={<Download size={14} />}>Download itinerary</Button></div>
-              <p className="mt-3 text-xs text-[var(--color-text-muted)]">Keep a copy of your itinerary with you. Download saves it on your device.</p>
+              <p className="mt-3 text-xs text-neutral-600">Keep a copy of your itinerary with you. Download saves it on your device.</p>
               {changed && <p className="mt-3 text-sm font-semibold">You have edited your preferences. Generate again to apply them to this plan.</p>}
               <a href="#planner-packages" className="mt-4 inline-block text-sm font-bold underline underline-offset-4">View recommended packages ↓</a>
             </Card>
             {plan.itinerary.days.map((day) => <Card key={day.day} className={ui.dayCard}>
-              <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0 flex-1"><p className="text-xs font-bold uppercase tracking-widest text-[var(--green-2)]">Day {day.day}</p><h3 className="mt-1 text-xl font-bold">{day.title}</h3></div><Button size="sm" variant="ghost" disabled={pending !== null} loading={pending === day.day} onClick={() => void run(day.day)} aria-label={`Regenerate day ${day.day}`} icon={<RefreshCw size={14} />}>Regenerate</Button></div>
+              <div className="flex flex-wrap items-start justify-between gap-3"><div className="min-w-0 flex-1"><p className="text-xs font-bold uppercase tracking-widest text-neutral-600">Day {day.day}</p><h3 className="mt-1 text-xl font-bold">{day.title}</h3></div><Button size="sm" variant="ghost" disabled={pending !== null} loading={pending === day.day} onClick={() => void run(day.day)} aria-label={`Regenerate day ${day.day}`} icon={<RefreshCw size={14} />}>Regenerate</Button></div>
               <dl className={ui.timeline}>{periods.map(({ key, label, icon: Icon }) => <div key={key}><dt><span><Icon size={15} aria-hidden="true" /></span>{label}</dt><dd>{day[key]}</dd></div>)}</dl>
               <p className="mt-5 text-sm"><span className="font-semibold">Explore: </span>{day.attractions.join(' · ')}</p>
-              <details className="mt-4 rounded-xl bg-[#f7faf8] p-3 text-xs"><summary className="cursor-pointer font-semibold">Daily cost estimates & assumptions</summary><dl className="mt-3 space-y-3">{costCategories.map((key) => <div key={key}><dt className="font-semibold capitalize">{key}: {money(day.costs[key].amount)}</dt><dd className="mt-1 text-[var(--color-text-secondary)]">{day.costs[key].basis}</dd></div>)}</dl></details>
+              <details className="mt-4 rounded-xl bg-[#f7faf8] p-3 text-xs"><summary className="cursor-pointer font-semibold">Daily cost estimates & assumptions</summary><dl className="mt-3 space-y-3">{costCategories.map((key) => <div key={key}><dt className="font-semibold capitalize">{key}: {money(day.costs[key].amount)}</dt><dd className="mt-1 text-neutral-600">{day.costs[key].basis}</dd></div>)}</dl></details>
             </Card>)}
             <Card className={ui.budgetCard}>
               <h3 className="text-xl font-bold">Your estimated budget</h3><p className="mt-1 text-sm">For all {plan.preferences.travellers} travellers · INR</p>
               <dl className="mt-5 space-y-3">{costCategories.map((key) => <div key={key} className="flex justify-between gap-4 text-sm"><dt className="capitalize">{key}</dt><dd className="font-semibold">{money(plan.budget.categories[key])}</dd></div>)}<div className="flex justify-between gap-4 border-t border-[#0F382C]/20 pt-4 font-bold"><dt>Estimated trip total</dt><dd>{money(plan.budget.total)}</dd></div><div className="flex justify-between gap-4 text-sm"><dt>Estimated per traveller</dt><dd>{money(plan.budget.perPerson)}</dd></div>{plan.budget.total === null && <div className="flex justify-between gap-4 text-sm"><dt>Known subtotal (incomplete)</dt><dd>{money(plan.budget.knownSubtotal)}</dd></div>}<div className="flex justify-between gap-4 font-semibold"><dt>{plan.budget.remaining !== null && plan.budget.remaining < 0 ? 'Over your budget' : 'Remaining budget'}</dt><dd>{plan.budget.remaining === null ? 'Unavailable' : money(Math.abs(plan.budget.remaining))}</dd></div></dl>
               <p className="mt-5 text-xs leading-relaxed">{plan.budget.disclaimer}</p>
             </Card>
-            <Card className={ui.tipsCard}><h3 className="text-xl font-bold">Good to know before you go</h3><ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-[var(--color-text-secondary)]">{plan.itinerary.tips.map((tip, index) => <li key={index}>{tip}</li>)}</ul></Card>
-            <section id="planner-packages" className="scroll-mt-6"><h3 className="text-2xl font-bold">Explore with LemonTrip</h3><p className="mt-2 text-sm text-[var(--color-text-secondary)]">Related holidays from our catalogue, ranked by duration, indicative price and travel style. Confirm suitability and the price basis with our team.</p>{plan.packages.length ? <div className="mt-5 grid gap-4 sm:grid-cols-2">{plan.packages.map((pkg) => <RecommendedPackage key={pkg.id} pkg={pkg} />)}</div> : <Card className="mt-4 p-5"><p className="text-sm">{plan.packageStatus === 'unavailable' ? 'We could not load the package catalogue right now. Try generating again later, or contact our team.' : 'No matching LemonTrip package was found. Our team can help you explore a custom trip.'}</p></Card>}<div className="mt-5 flex flex-wrap gap-3"><Button asChild variant="outline"><Link href="/packages">Explore all packages</Link></Button><Button onClick={() => setEnquiryOpen(!enquiryOpen)} aria-expanded={enquiryOpen} aria-controls="planner-enquiry">{enquiryOpen ? 'Close enquiry' : 'Enquire about this trip'}</Button></div></section>
-            {enquiryOpen && <Card id="planner-enquiry" className="p-5 sm:p-7"><h3 className="mb-2 text-xl font-bold">Let’s talk about your trip</h3><p className="mb-5 text-sm text-[var(--color-text-secondary)]">Send an enquiry to the LemonTrip team. This does not make a booking.</p><ContactForm key={JSON.stringify(plan.itinerary)} initialSubject={`Trip enquiry: ${plan.itinerary.destination}`} initialMessage={itineraryText(plan).slice(0, 4900)} /></Card>}
+            <Card className={ui.tipsCard}><h3 className="text-xl font-bold">Good to know before you go</h3><ul className="mt-4 list-disc space-y-3 pl-5 text-sm leading-relaxed text-neutral-600">{plan.itinerary.tips.map((tip, index) => <li key={index}>{tip}</li>)}</ul></Card>
+            <section id="planner-packages" className="scroll-mt-6"><h3 className="text-2xl font-bold">Explore with LemonTrip</h3><p className="mt-2 text-sm text-neutral-600">Related holidays from our catalogue, ranked by duration, indicative price and travel style. Confirm suitability and the price basis with our team.</p>{plan.packages.length ? <div className="mt-5 grid gap-4 sm:grid-cols-2">{plan.packages.map((pkg) => <RecommendedPackage key={pkg.id} pkg={pkg} />)}</div> : <Card className="mt-4 p-5"><p className="text-sm">{plan.packageStatus === 'unavailable' ? 'We could not load the package catalogue right now. Try generating again later, or contact our team.' : 'No matching LemonTrip package was found. Our team can help you explore a custom trip.'}</p></Card>}<div className="mt-5 flex flex-wrap gap-3"><Button asChild variant="outline"><Link href="/packages">Explore all packages</Link></Button><Button onClick={() => setEnquiryOpen(!enquiryOpen)} aria-expanded={enquiryOpen} aria-controls="planner-enquiry">{enquiryOpen ? 'Close enquiry' : 'Enquire about this trip'}</Button></div></section>
+            {enquiryOpen && <Card id="planner-enquiry" className="p-5 sm:p-7"><h3 className="mb-2 text-xl font-bold">Let’s talk about your trip</h3><p className="mb-5 text-sm text-neutral-600">Send an enquiry to the LemonTrip team. This does not make a booking.</p><ContactForm key={JSON.stringify(plan.itinerary)} initialSubject={`Trip enquiry: ${plan.itinerary.destination}`} initialMessage={itineraryText(plan).slice(0, 4900)} /></Card>}
           </div>}
         </div>
         </div>

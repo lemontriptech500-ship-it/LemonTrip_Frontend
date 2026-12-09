@@ -47,7 +47,7 @@ function HotelDetails({ hotel, search, nights }: { hotel: Hotel; search: HotelSe
     sessionStorage.setItem(hotelBookingStorageKey(hotel.id), JSON.stringify({ hotelId: hotel.id, checkIn: search.checkIn, checkOut: search.checkOut, nightCount: nights, roomsRequested: search.rooms, adults: search.adults, children: search.children, selections: selection.selections }))
     router.push(`/hotels/${hotel.id}/guests?${query}`)
   }
-  return <div className="section-gap pb-20"><Container>
+  return <div className="section-gap pb-10"><Container>
     <Link href={`/hotels?${query}`} className="inline-flex items-center gap-2 text-sm font-medium text-[var(--color-primary)] hover:underline"><ArrowLeft size={16} />Back to hotel results</Link>
     <BookingProgress currentStep="hotel" steps={HOTEL_BOOKING_STEPS} className="mx-auto mb-5 max-w-3xl" />
     <header className="relative mb-6 overflow-hidden rounded-2xl bg-gradient-to-br from-[#063b24] via-[#0b512e] to-[#173e14] p-6 text-white shadow-[var(--shadow-lg)] sm:p-8">

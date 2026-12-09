@@ -36,9 +36,9 @@ export function WalletPaymentForm({ amount, currency = 'INR', isLoading = false,
   const balanceAfter = walletBalance !== null ? walletBalance - amount : 0
 
   return (
-    <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-lg)] p-6">
+    <div className="offer-surface p-4 sm:p-5">
       <div className="flex items-center gap-3 mb-4">
-        <Wallet className="text-[var(--color-primary)]" size={24} />
+        <Wallet className="text-[var(--green-dark)]" size={24} />
         <div>
           <h3 className="text-lg font-bold text-[var(--color-text-primary)]">Pay with Wallet</h3>
           <p className="text-sm text-[var(--color-text-secondary)]">Use your LemonTrip wallet balance</p>
@@ -67,7 +67,7 @@ export function WalletPaymentForm({ amount, currency = 'INR', isLoading = false,
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div className="bg-[var(--color-background)] rounded-[var(--radius-md)] p-4 border border-[var(--color-border)]">
               <p className="text-xs font-medium text-[var(--color-text-secondary)] mb-1">Current Balance</p>
-              <p className="text-2xl font-bold text-[var(--color-primary)]">
+              <p className="text-2xl font-bold text-[var(--green-dark)]">
                 {currency} {walletBalance?.toFixed(2) ?? '–'}
               </p>
             </div>

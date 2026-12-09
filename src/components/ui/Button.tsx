@@ -15,7 +15,7 @@ interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
 
 const variantStyles: Record<ButtonVariant, string> = {
   primary:
-    'bg-[var(--color-primary)] text-[var(--green-dark)] shadow-[var(--shadow-sm)] hover:bg-[var(--color-primary-hover)] active:bg-[var(--color-primary-active)] focus-visible:ring-[var(--color-primary)]',
+    'bg-[var(--action-bg,var(--color-primary))] text-[var(--action-fg,var(--green-dark))] shadow-[var(--shadow-sm)] hover:bg-[var(--action-hover,var(--color-primary-hover))] active:bg-[var(--action-active,var(--color-primary-active))] focus-visible:ring-[var(--action-focus,var(--color-primary))]',
   secondary:
     'bg-[var(--green-dark)] text-white shadow-[var(--shadow-sm)] hover:bg-[var(--color-secondary-hover)] active:bg-[var(--green)] focus-visible:ring-[var(--green-2)]',
   outline:

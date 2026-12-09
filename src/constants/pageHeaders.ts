@@ -1,16 +1,13 @@
 /** Shared route rules keep the navigation and page banners in sync. */
-const discoveryPages = new Set(['/packages', '/offers', '/blog', '/visa', '/services', '/trip-planner'])
-const searchPages = new Set(['/flights', '/hotels', '/trains', '/buses', '/cabs'])
-const imagePages = new Set([...discoveryPages, ...searchPages, '/contact'])
+const searchPages = new Set(['/flights', '/hotels', '/trains', '/buses', '/cabs', '/packages', '/visa'])
 
 export function getPageHeaderVariant(pathname: string) {
-  if (discoveryPages.has(pathname)) return 'discovery'
   if (searchPages.has(pathname)) return 'search'
   return 'compact'
 }
 
 export function hasOverlayHeader(pathname: string) {
-  return pathname === '/' || imagePages.has(pathname)
+  return pathname === '/' || searchPages.has(pathname)
 }
 
 const sectionLabels: Record<string, string> = {

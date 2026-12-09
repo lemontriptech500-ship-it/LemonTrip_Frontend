@@ -17,7 +17,7 @@ export default function PrivacyPage() {
       />
       <main className="section-gap bg-[var(--color-background)]">
         <Container className="max-w-3xl">
-          <section className="space-y-6 text-body text-[var(--color-text-secondary)]">
+          <section className="offer-surface space-y-5 p-4 text-body sm:p-6 text-[var(--color-text-secondary)]">
             <div>
               <h2 className="text-h2 text-[var(--color-text-primary)]">Information we collect</h2>
               <p className="mt-2">We may collect contact details, account information, booking details, and messages you submit through our services.</p>

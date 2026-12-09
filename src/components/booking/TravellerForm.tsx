@@ -41,9 +41,9 @@ export function TravellerForm({ index, traveller, onChange, errors = {} }: Trave
   const today = new Date().toISOString().split('T')[0];
 
   return (
-    <div className="bg-[var(--color-surface)] border border-[var(--color-border)] rounded-[var(--radius-lg)] p-6 shadow-sm mb-6">
+    <div className="offer-surface p-4 sm:p-5 mb-6">
       <div className="flex items-center gap-3 mb-6 pb-4 border-b border-[var(--color-border)]">
-        <div className="w-10 h-10 rounded-full bg-[var(--color-surface-secondary)] flex items-center justify-center text-[var(--color-primary)]">
+        <div className="w-10 h-10 rounded-full bg-[var(--color-surface-secondary)] flex items-center justify-center text-[var(--green-dark)]">
           {isInfant ? <Baby size={20} /> : <User size={20} />}
         </div>
         <div>

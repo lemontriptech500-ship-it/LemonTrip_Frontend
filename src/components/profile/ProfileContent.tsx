@@ -105,7 +105,7 @@ export default function ProfileContent() {
   const handleSave = async () => {
     if (!name.trim()) return setError('Enter your full name.')
     if (phone.trim() && !PHONE_PATTERN.test(phone.trim()))
-      return setError('Enter a valid phone number, for example +91 98765 43210.')
+      return setError('Enter a valid phone number, including the country code.')
 
     setError('')
     setIsSaving(true)
@@ -122,7 +122,7 @@ export default function ProfileContent() {
   }
 
   return (
-    <div className="bg-[var(--color-background)] pb-16">
+    <div className="bg-[var(--color-background)] pb-10">
       <Container>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
           {/* Sidebar */}
@@ -162,7 +162,7 @@ export default function ProfileContent() {
           <main className="min-w-0 space-y-6">
             <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
            
-              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-primary-soft)] px-3 py-1 text-xs font-medium text-[var(--color-primary-dark)]">
+              <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-[var(--color-accent-soft)] px-3 py-1 text-xs font-medium text-[var(--green-dark)]">
                 <ShieldCheck size={14} /> Active account
               </span>
             </div>
@@ -229,7 +229,7 @@ export default function ProfileContent() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       autoComplete="tel"
-                      placeholder="+91 98765 43210"
+                      placeholder="Enter your phone number"
                       className={inputClass}
                     />
                   </Field>
@@ -284,7 +284,7 @@ export default function ProfileContent() {
                   {bookings.slice(0, 5).map((booking) => (
                     <li key={booking.id} className="flex items-center justify-between gap-4 px-5 py-4 sm:px-6">
                       <div className="flex min-w-0 items-center gap-3">
-                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-primary)] text-[var(--green-dark)]">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-[var(--radius-md)] bg-[var(--color-accent-soft)] text-[var(--green-dark)]">
                           <ShoppingBag size={18} />
                         </div>
                         <div className="min-w-0">
@@ -441,7 +441,7 @@ function NavItem({ icon, label, active = false, href }: { icon: ReactNode; label
 
 function ProfileSkeleton() {
   return (
-    <div className="bg-[var(--color-background)] pb-16" aria-busy="true">
+    <div className="bg-[var(--color-background)] pb-10" aria-busy="true">
       <Container>
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[280px_minmax(0,1fr)]">
           <div className="h-72 animate-pulse rounded-[var(--radius-lg)] bg-[var(--color-surface-secondary)]" />

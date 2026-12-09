@@ -108,14 +108,14 @@ export default function WalletContent() {
   if (!hasHydrated || !user || loading) return <div className="min-h-[40vh]" aria-busy="true" />
 
   return (
-    <div className="min-h-[20vh] bg-[var(--color-background)] pb-16">
+    <div className="min-h-[20vh] bg-[var(--color-background)] pb-10">
       <Container className="max-w-5xl">
-        <div className="grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
+        <div className="grid gap-4 lg:grid-cols-[0.9fr_1.1fr]">
           <Card className="p-6">
             <p className="text-sm text-[var(--color-text-secondary)]">Available balance</p>
-            <p className="mt-2 text-4xl font-bold text-[var(--color-text-primary)]">{formatMoney(wallet?.balance || 0, wallet?.currency || 'INR')}</p>
+            <p className="mt-2 text-4xl font-bold text-[var(--green-dark)]">{formatMoney(wallet?.balance || 0, wallet?.currency || 'INR')}</p>
             <p className="mt-2 text-xs uppercase tracking-wide text-[var(--color-text-muted)]">{wallet?.status || 'active'} wallet</p>
-            <div className="mt-8 border-t border-[var(--color-border-light)] pt-6">
+            <div className="mt-5 border-t border-[var(--color-border-light)] pt-4">
               <label className="text-sm font-medium text-[var(--color-text-secondary)]">Add money
                 <input value={amount} onChange={(event) => setAmount(event.target.value)} type="number" min="100" max="100000" className="mt-2 h-11 w-full rounded-[var(--radius-md)] border border-[var(--color-border)] bg-[var(--color-surface)] px-3 text-[var(--color-text-primary)]" />
               </label>

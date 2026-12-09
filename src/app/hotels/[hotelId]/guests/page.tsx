@@ -141,7 +141,7 @@ function Guests({ hotelId }: { hotelId: string }) {
     r.push(`/hotels/${hotelId}/review?${q}`);
   };
   return (
-    <div className="section-gap pb-20">
+    <div className="section-gap pb-10">
       <Container>
         <Button
           variant="ghost"
