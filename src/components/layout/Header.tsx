@@ -38,7 +38,7 @@ export function Header() {
     <header data-compact={scrolled} className="site-header fixed inset-x-0 top-0 z-50 w-full text-white print:hidden" role="banner">
       <div aria-hidden="true" className={cn(
         'pointer-events-none absolute inset-0 transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none',
-        scrolled || !overlay ? 'bg-[var(--green-dark)] shadow-[0_3px_8px_-4px_rgba(6,59,36,0.25)]' : 'bg-gradient-to-b from-[#031f18]/85 to-[#063b24]/35'
+        scrolled || !overlay ? 'bg-[#042b1d] shadow-[0_3px_8px_-4px_rgba(4,43,29,0.25)]' : 'bg-gradient-to-b from-[#021810]/90 to-[#042b1d]/45'
       )} />
       <Container className="site-header-utility relative flex items-center justify-between gap-3">
         <Link href="/" className="inline-flex h-11 w-28 shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--yellow)] sm:w-[132px]" aria-label={`${SITE_NAME} â€” Go to homepage`}>

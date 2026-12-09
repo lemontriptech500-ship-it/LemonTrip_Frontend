@@ -3,7 +3,7 @@
 import { SUPPORT_WHATSAPP_URL } from '@/constants'
 import { FormEvent, useEffect, useRef, useState } from 'react'
 import { usePathname, useSearchParams } from 'next/navigation'
-import { Loader2, Send, X } from 'lucide-react'
+import { Headphones, Loader2, Send, X } from 'lucide-react'
 import { apiRequest } from '@/lib/apiClient'
 
 interface ChatMessage {
@@ -24,23 +24,15 @@ function WhatsAppIcon() {
   )
 }
 
-function RobotIcon({ size = 22 }: { size?: number }) {
-  return (
-    <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="4.5" y="8" width="15" height="11.5" rx="4" />
-      <path d="M12 8V5.2" />
-      <circle cx="12" cy="4" r="1.2" fill="currentColor" />
-      <path d="M2.5 12.5v3M21.5 12.5v3" />
-      <circle cx="9.3" cy="13" r="1" fill="currentColor" stroke="none" />
-      <circle cx="14.7" cy="13" r="1" fill="currentColor" stroke="none" />
-      <path d="M10 16.2h4" />
-    </svg>
-  )
-}
+const suggestedQuestions = [
+  { label: 'Bookings', question: 'How can I view my bookings?' },
+  { label: 'Trip planning', question: 'How can I plan a trip with LemonTrip?' },
+  { label: 'Visa support', question: 'How do I check visa requirements?' },
+]
 
 const welcomeMessage: ChatMessage = {
   role: 'assistant',
-  content: 'Hi, I am LemonTrip support. Ask me about trips, bookings, visas, destinations, or how to use LemonTrip.',
+  content: 'Hi! I can help with trip planning, bookings, and visa questions. What would you like to know?',
 }
 
 function formatAssistantMessage(content: string): string {
@@ -68,6 +60,17 @@ export function GlobalChatbot() {
   const searchParams = useSearchParams()
   const [showTeaser, setShowTeaser] = useState(false)
   const endRef = useRef<HTMLDivElement>(null)
+  const inputRef = useRef<HTMLInputElement>(null)
+  const launcherRef = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (open && window.matchMedia('(min-width: 640px)').matches) inputRef.current?.focus()
+  }, [open])
+
+  function closeChat() {
+    setOpen(false)
+    launcherRef.current?.focus()
+  }
 
   useEffect(() => {
     if (open) endRef.current?.scrollIntoView({ behavior: 'smooth' })
@@ -118,38 +121,85 @@ export function GlobalChatbot() {
   return (
     <div className="fixed bottom-3 right-3 z-50 sm:bottom-6 sm:right-6">
       {open && (
-        <section className="mb-3 flex h-[min(460px,calc(100dvh-11rem))] w-[min(340px,calc(100vw-2rem))] flex-col overflow-hidden rounded-[var(--radius-xl)] border border-[var(--color-border)] bg-[var(--color-surface)] shadow-2xl" aria-label="LemonTrip travel assistant">
-          <header className="flex items-center justify-between bg-[var(--color-secondary)] px-4 py-3 text-white">
-            <div className="flex items-center gap-3">
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--color-primary)] text-[var(--green-dark)]"><RobotIcon size={20} /></span>
-              <div><p className="font-bold">LemonTrip Assistant</p><p className="text-xs text-white/75">Travel support and planning</p></div>
+        <section
+          id="lemontrip-assistant"
+          aria-labelledby="lemontrip-assistant-title"
+          onKeyDown={(event) => {
+            if (event.key === 'Escape') closeChat()
+          }}
+          className="offer-surface mb-3 flex h-[min(480px,calc(100dvh-8.5rem))] w-[min(360px,calc(100vw-1.5rem))] flex-col overflow-hidden sm:h-[min(480px,calc(100dvh-10.5rem))]"
+        >
+          <header className="flex shrink-0 items-center gap-3 border-b border-neutral-200 bg-white px-4 py-3">
+            <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-[var(--color-accent-soft)] text-[var(--green-dark)]">
+              <Headphones size={20} aria-hidden="true" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 id="lemontrip-assistant-title" className="text-sm font-bold text-black">LemonTrip Assistant</h2>
+              <p className="mt-0.5 text-xs text-neutral-600">Travel planning and booking help</p>
             </div>
-            <button type="button" onClick={() => setOpen(false)} className="rounded-full p-2 hover:bg-white/10" aria-label="Close chat"><X size={18} /></button>
+            <button type="button" onClick={closeChat} className="grid size-10 shrink-0 place-items-center rounded-lg text-neutral-600 hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--green-2)]" aria-label="Close chat">
+              <X size={19} aria-hidden="true" />
+            </button>
           </header>
-          <div className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[var(--color-background)] p-4" aria-live="polite">
-            {messages.map((message, index) => <div key={`${message.role}-${index}`} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}><p className={`max-w-[85%] whitespace-pre-wrap rounded-2xl px-3 py-2 text-[13px] leading-relaxed ${message.role === 'user' ? 'rounded-br-sm bg-[var(--color-secondary)] text-white' : 'rounded-bl-sm border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-primary)]'}`}>{message.role === 'assistant' ? formatAssistantMessage(message.content) : message.content}</p></div>)}
-            {loading && <div className="flex items-center gap-2 text-sm text-[var(--color-text-secondary)]"><Loader2 size={15} className="animate-spin" />Thinking...</div>}
-            {error && <p className="text-xs text-[var(--color-error)]">{error}</p>}
+
+          <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-neutral-50 p-4">
+            <div role="log" aria-label="Conversation" className="space-y-3">
+              {messages.map((message, index) => (
+                <div key={`${message.role}-${index}`} className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+                  <p className={`max-w-[88%] break-words whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-sm leading-relaxed ${message.role === 'user' ? 'rounded-br-sm bg-[var(--green-dark)] text-white' : 'rounded-bl-sm border border-neutral-200 bg-white text-neutral-800'}`}>
+                    <span className="sr-only">{message.role === 'user' ? 'You: ' : 'LemonTrip Assistant: '}</span>
+                    {message.role === 'assistant' ? formatAssistantMessage(message.content) : message.content}
+                  </p>
+                </div>
+              ))}
+            </div>
+            {messages.length === 1 && (
+              <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Suggested questions">
+                {suggestedQuestions.map(({ label, question }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => { setInput(question); inputRef.current?.focus() }}
+                    className="min-h-9 rounded-full border border-neutral-200 bg-white px-3 text-xs font-semibold text-[var(--green-dark)] hover:bg-neutral-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--green-2)]"
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+            )}
+            {loading && <p role="status" className="mt-3 flex items-center gap-2 text-xs text-neutral-600"><Loader2 size={15} className="motion-safe:animate-spin" aria-hidden="true" /> Preparing a reply…</p>}
+            {error && <p role="alert" className="mt-3 break-words rounded-lg bg-[var(--color-error-bg)] px-3 py-2 text-xs text-[var(--color-error)]">{error}</p>}
             <div ref={endRef} />
           </div>
-          <form onSubmit={submit} className="flex gap-2 border-t border-[var(--color-border)] bg-[var(--color-surface)] p-3">
-            <input value={input} onChange={(event) => setInput(event.target.value)} disabled={loading} maxLength={1200} placeholder="Ask about your trip..." aria-label="Message LemonTrip Assistant" className="min-w-0 flex-1 rounded-full border border-[var(--color-border)] bg-[var(--color-background)] px-4 py-2 text-sm text-[var(--color-text-primary)] outline-none focus:border-[var(--color-primary)]" />
-            <button type="submit" disabled={loading || !input.trim()} aria-label="Send message" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[var(--color-primary)] text-[var(--green-dark)] disabled:cursor-not-allowed disabled:opacity-50"><Send size={17} /></button>
+
+          <form onSubmit={submit} className="flex shrink-0 gap-2 border-t border-neutral-200 bg-white p-3">
+            <input ref={inputRef} value={input} onChange={(event) => setInput(event.target.value)} disabled={loading} maxLength={1200} placeholder="Type your question" aria-label="Message LemonTrip Assistant" className="min-w-0 flex-1 rounded-xl border border-neutral-200 bg-neutral-50 px-3 py-2 text-base text-black outline-none placeholder:text-neutral-500 focus:border-[var(--green-2)] focus:ring-2 focus:ring-[var(--color-accent-soft)] sm:text-sm" />
+            <button type="submit" disabled={loading || !input.trim()} aria-label="Send message" className="grid size-11 shrink-0 place-items-center rounded-xl bg-[var(--green-dark)] text-white transition-colors enabled:hover:bg-[var(--color-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-2)] disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500">
+              <Send size={17} aria-hidden="true" />
+            </button>
           </form>
         </section>
       )}
       {!open && showTeaser && (
-        <div className="relative mb-3 w-[min(240px,calc(100vw-2rem))] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] px-4 py-3 pr-9 text-[13px] leading-snug text-[var(--color-text-primary)] shadow-xl">
-          <button type="button" onClick={() => setShowTeaser(false)} aria-label="Dismiss message" className="absolute right-2 top-2 flex h-6 w-6 items-center justify-center rounded-full bg-black/5 text-[var(--color-text-secondary)] hover:bg-black/10"><X size={13} /></button>
+        <div className="offer-surface relative mb-3 w-[min(235px,calc(100vw-1.5rem))] px-4 py-3 pr-10 shadow-lg">
+          <button type="button" onClick={() => setShowTeaser(false)} aria-label="Dismiss message" className="absolute right-2 top-2 grid size-7 place-items-center rounded-full text-neutral-600 hover:bg-neutral-100"><X size={14} aria-hidden="true" /></button>
           <button type="button" onClick={() => { setShowTeaser(false); setOpen(true) }} className="text-left">
-            Planning a trip? Chat with LemonTrip Assistant for quick help with flights, hotels and visas 👋
+            <span className="block text-sm font-bold text-black">Need help with a trip?</span>
+            <span className="mt-0.5 block text-xs text-neutral-600">Ask LemonTrip Assistant.</span>
           </button>
-          <span className="absolute -bottom-1.5 right-4 h-3 w-3 rotate-45 border-b border-r border-[var(--color-border)] bg-[var(--color-surface)]" aria-hidden="true" />
         </div>
       )}
       <div className="flex flex-col items-end gap-2 sm:gap-3">
-        <button type="button" onClick={() => { setShowTeaser(false); setOpen((value) => !value) }} aria-label={open ? 'Close LemonTrip Assistant' : 'Open LemonTrip Assistant'} className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-primary)] text-[var(--green-dark)] shadow-lg transition hover:scale-105 hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] sm:h-14 sm:w-14">
-          {open ? <X size={23} /> : <RobotIcon size={26} />}
+        <button
+          ref={launcherRef}
+          type="button"
+          onClick={() => { setShowTeaser(false); setOpen((value) => !value) }}
+          aria-expanded={open}
+          aria-controls={open ? 'lemontrip-assistant' : undefined}
+          aria-label={open ? 'Close LemonTrip Assistant' : 'Open LemonTrip Assistant'}
+          className="grid size-11 place-items-center rounded-full border border-white/20 bg-[var(--green-dark)] text-white shadow-lg transition-colors hover:bg-[var(--color-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-2)] sm:size-14"
+        >
+          {open ? <X size={22} aria-hidden="true" /> : <Headphones size={24} aria-hidden="true" />}
         </button>
         <a href={SUPPORT_WHATSAPP_URL} target="_blank" rel="noreferrer" aria-label="Chat with LemonTrip on WhatsApp" title="Chat with LemonTrip on WhatsApp" className="flex h-10 w-10 items-center justify-center rounded-full bg-[#25D366] text-white shadow-lg transition hover:scale-105 hover:bg-[#1ebe5d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-secondary)] sm:h-12 sm:w-12">
           <WhatsAppIcon />

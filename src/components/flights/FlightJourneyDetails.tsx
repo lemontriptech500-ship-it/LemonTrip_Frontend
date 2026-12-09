@@ -1,3 +1,4 @@
+import { AirlineLogo } from './AirlineLogo'
 import React from 'react';
 import { Flight } from '@/types/flights';
 import { MapPin, Clock } from 'lucide-react';
@@ -53,9 +54,7 @@ export function FlightJourneyDetails({ flight }: FlightJourneyDetailsProps) {
                   
                   <div className="my-4 p-4 rounded-lg bg-[var(--color-surface-secondary)] border border-[var(--color-border-light)] flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div className="flex items-center gap-3">
-                       <div className="w-8 h-8 rounded-full bg-[var(--color-surface)] flex items-center justify-center font-bold text-xs text-[var(--color-primary)]">
-                         {segment.airlineCode}
-                       </div>
+                       <AirlineLogo code={segment.airlineCode} className="size-8" />
                        <div>
                          <p className="text-sm font-semibold">{segment.airline}</p>
                          <p className="text-xs text-[var(--color-text-secondary)]">Flight {segment.flightNumber}</p>

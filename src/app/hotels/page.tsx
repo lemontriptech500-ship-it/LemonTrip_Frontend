@@ -1,5 +1,6 @@
 'use client'
 
+import { ListingSearchHeader } from '@/components/common/ListingSearchHeader'
 import React, { Suspense, useEffect, useMemo, useState } from 'react'
 import { useSearchParams } from 'next/navigation'
 import { Info, SlidersHorizontal } from 'lucide-react'
@@ -14,15 +15,6 @@ import { HotelResultsHeader } from '@/components/hotels/HotelResultsHeader'
 import { HotelResultCard } from '@/components/hotels/HotelResultCard'
 import { HotelResultSkeleton } from '@/components/hotels/HotelResultSkeleton'
 import { HotelEmptyState } from '@/components/hotels/HotelEmptyState'
-
-/** Compact green band with the search form. Results start right below it. */
-function SearchBand({ children }: { children?: React.ReactNode }) {
-  return (
-    <section className="relative bg-[var(--color-background)]">
-      <Container>{children}</Container>
-    </section>
-  )
-}
 
 function HotelResultsContent() {
   const searchParams = useSearchParams()
@@ -103,11 +95,9 @@ function HotelResultsContent() {
 
   return (
     <div className="bg-[var(--color-background)] pb-24 lg:pb-16">
-      <SearchBand>
-        <div id="hotel-search-form" className="rounded-b-xl border border-t-0 border-[var(--color-border)] bg-white p-2.5 sm:px-4 sm:py-3">
-          <HotelSearchForm key={searchQuery} variant="bar" defaults={search} />
-        </div>
-      </SearchBand>
+      <ListingSearchHeader id="hotel-search-form">
+        <HotelSearchForm key={searchQuery} variant="bar" defaults={search} />
+      </ListingSearchHeader>
 
       <Container className="pt-4">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-7">
@@ -200,7 +190,7 @@ export default function HotelsPage() {
       fallback={
         <div className="bg-[var(--color-background)] pb-20">
           {/* Keep the band in the fallback so the transparent header is never over a white page */}
-          <SearchBand />
+          <ListingSearchHeader />
           <Container className="pt-4">
             <div className="flex flex-col gap-5" aria-busy="true" aria-label="Loading hotel search results">
               <HotelResultSkeleton />

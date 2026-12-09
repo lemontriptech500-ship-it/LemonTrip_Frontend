@@ -1,8 +1,9 @@
 'use client'
 
+import Image from 'next/image'
 import React from 'react'
 import Link from 'next/link'
-import { ArrowRight, Heart, TrainFront } from 'lucide-react'
+import { ArrowRight, Heart } from 'lucide-react'
 import { useWishlistStore } from '@/store/wishlistStore'
 import { cn, formatCurrency } from '@/lib/utils'
 import { TrainView, arrivalDayOffset, classLabel, isACClass } from './trainDisplay'
@@ -51,8 +52,8 @@ export function TrainResultCard({ train, tags = [], journeyDate }: TrainResultCa
       <div className="grid gap-4 p-4 sm:p-5 md:grid-cols-[200px_minmax(0,1fr)_170px] md:items-center md:gap-6">
         {/* Train */}
         <div className="flex items-center gap-3">
-          <div aria-hidden="true" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-[var(--green-dark)]">
-            <TrainFront size={20} />
+          <div className="relative h-11 w-14 shrink-0 overflow-hidden rounded-lg bg-neutral-100">
+            <Image src="/Daylight High-Speed Train and Mosque Skyline.png" alt="" fill sizes="56px" className="object-cover" />
           </div>
           <div className="min-w-0">
             <h2 className="truncate text-sm font-extrabold text-[var(--color-text-primary)]">{train.name}</h2>

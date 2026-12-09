@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import { CabPhoto } from './CabPhoto'
 import { ArrowRight, BriefcaseBusiness, CarFront, Fuel, UsersRound } from 'lucide-react'
 import { Button, Card } from '@/components/ui'
 import type { CabOption } from '@/services/cabService'
@@ -6,13 +7,11 @@ import type { CabOption } from '@/services/cabService'
 const inr = new Intl.NumberFormat('en-IN', { maximumFractionDigits: 0 })
 
 export function CabCard({ cab }: { cab: CabOption }) {
-  const imageStyle = cab.imageUrl ? { backgroundImage: `linear-gradient(0deg, rgba(4, 36, 25, .48), transparent 72%), url("${cab.imageUrl.replaceAll('"', '')}")` } : undefined
-
   return (
     <Card className="flex h-full flex-col overflow-hidden p-0 md:flex-row rounded-[20px] border border-black/5 bg-white shadow-[0_12px_32px_-18px_rgba(4,45,27,0.45)] transition-shadow duration-300 hover:shadow-[0_24px_60px_-24px_rgba(4,45,27,0.6)]">
-      <div className="relative h-44 shrink-0 md:h-auto md:min-h-52 md:w-52 bg-gradient-to-br from-[#dce9e2] to-[#a8c7b5] bg-cover bg-center" style={imageStyle}>
+      <div className="relative h-44 shrink-0 md:h-auto md:min-h-52 md:w-52 bg-neutral-100">
+        <CabPhoto imageUrl={cab.imageUrl} />
         <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-bold text-[var(--green-dark)]">{cab.category}</span>
-        <CarFront size={54} className="absolute bottom-5 right-5 text-white/90 drop-shadow" aria-hidden="true" />
       </div>
       <div className="flex flex-1 flex-col p-5">
         <div className="flex items-start justify-between gap-3">
