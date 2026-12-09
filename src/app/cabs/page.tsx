@@ -3,7 +3,6 @@ import { CarFront } from 'lucide-react'
 import { CabResults } from '@/components/cabs/CabResults'
 import { ListingSearchHeader } from '@/components/common/ListingSearchHeader'
 import { CabSearchForm } from '@/components/cabs/CabSearchForm'
-import { PAGE_HERO_IMAGES } from '@/components/flights/FlightPageHero'
 import { Container } from '@/components/ui'
 import { searchCabs } from '@/services/cabService'
 import type { CabOption } from '@/services/cabService'
@@ -31,7 +30,7 @@ export default async function CabsPage({ searchParams }: CabsPageProps) {
 
   return (
     <div className="min-h-screen bg-[var(--color-background)] pb-16">
-      <ListingSearchHeader image={PAGE_HERO_IMAGES.travel}>
+      <ListingSearchHeader>
         <CabSearchForm key={JSON.stringify(params)} city={params.city} category={params.category} />
       </ListingSearchHeader>
 

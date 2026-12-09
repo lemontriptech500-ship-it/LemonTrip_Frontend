@@ -1,7 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import Link from 'next/link'
-import { ArrowRight, BusFront, Clock, Heart } from 'lucide-react'
+import { ArrowRight, Clock, Heart } from 'lucide-react'
 import { Button, Card } from '@/components/ui'
 import { useWishlistStore } from '@/store/wishlistStore'
 import type { BusOption } from '@/data/buses'
@@ -53,8 +54,8 @@ export function BusResultCard({ bus, travelDate }: BusResultCardProps) {
 
       <div className="flex items-start justify-between gap-3 pr-10 lg:flex-col lg:pr-0">
         <div className="flex items-center gap-3">
-          <div className="rounded-[var(--radius-md)] bg-[#e5f1eb] p-3 text-[var(--green-dark)]">
-            <BusFront size={22} />
+          <div className="relative h-11 w-14 shrink-0 overflow-hidden rounded-lg bg-neutral-100">
+            <Image src="/Modern Coach Bus by a Grand Mosque.png" alt="" fill sizes="56px" className="object-cover" />
           </div>
           <div>
             <h2 className="text-sm font-bold text-[var(--color-text-primary)]">{bus.operator}</h2>

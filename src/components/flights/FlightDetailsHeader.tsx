@@ -1,3 +1,4 @@
+import { AirlineLogo } from './AirlineLogo'
 import React from 'react'
 import { Plane } from 'lucide-react'
 import type { Flight } from '@/types/flights'
@@ -13,7 +14,7 @@ export function FlightDetailsHeader({ flight }: FlightDetailsHeaderProps) {
       <div className="pointer-events-none absolute -right-12 -top-20 h-64 w-64 rounded-full bg-[var(--yellow)]/10 blur-3xl" aria-hidden />
       <div className="relative flex flex-wrap items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-[var(--yellow)] font-bold text-[var(--green-dark)]">{flight.airlineCode}</span>
+          <AirlineLogo code={flight.airlineCode} className="size-12" />
           <div><p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--yellow)]">Flight itinerary</p><h2 className="mt-1 text-lg font-bold sm:text-xl">{flight.airline}</h2><p className="text-sm text-white/75">Flight {flight.flightNumber}</p></div>
         </div>
         <span className="rounded-full border border-white/20 bg-white/10 px-3 py-1 text-xs font-medium text-white/90">{flight.stops === 0 ? 'Non-stop' : `${flight.stops} stop${flight.stops > 1 ? 's' : ''}`}</span>

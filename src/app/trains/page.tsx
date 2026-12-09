@@ -1,5 +1,6 @@
 'use client'
 
+import { ListingSearchHeader } from '@/components/common/ListingSearchHeader'
 import React, { Suspense, useEffect, useMemo, useState } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { Info, SlidersHorizontal } from 'lucide-react'
@@ -17,15 +18,6 @@ import { TrainEmptyState } from '@/components/trains/TrainEmptyState'
 import { TrainView, toTrainView } from '@/components/trains/trainDisplay'
 
 const DAY = 86_400_000
-
-/** Compact green band with the search form. Results start right below it. */
-function SearchBand({ children }: { children?: React.ReactNode }) {
-  return (
-    <section className="relative bg-[var(--color-background)]">
-      <Container>{children}</Container>
-    </section>
-  )
-}
 
 function TrainResultsContent() {
   const router = useRouter()
@@ -114,11 +106,9 @@ function TrainResultsContent() {
 
   return (
     <div className="bg-[var(--color-background)] pb-24 lg:pb-16">
-      <SearchBand>
-        <div className="rounded-b-xl border border-t-0 border-[var(--color-border)] bg-white p-2.5 sm:px-4 sm:py-3">
-          <TrainSearchForm key={searchKey} variant="bar" defaults={{ from, to, journeyDate, travelClass: travelClass || 'all' }} />
-        </div>
-      </SearchBand>
+      <ListingSearchHeader>
+        <TrainSearchForm key={searchKey} variant="bar" defaults={{ from, to, journeyDate, travelClass: travelClass || 'all' }} />
+      </ListingSearchHeader>
 
       <Container className="pt-5">
         {journeyDate && (
@@ -225,7 +215,7 @@ export default function TrainsPage() {
       fallback={
         <div className="bg-[var(--color-background)] pb-20" aria-busy="true">
           {/* Keep the band while loading so the transparent header stays readable */}
-          <SearchBand />
+          <ListingSearchHeader />
           <Container className="pt-4">
             <div className="flex flex-col gap-5">
               <TrainResultSkeleton />

@@ -1,5 +1,6 @@
 'use client'
 
+import { ListingSearchHeader } from '@/components/common/ListingSearchHeader'
 import React, { useState, useEffect, useMemo, Suspense } from 'react'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { SlidersHorizontal, X } from 'lucide-react'
@@ -10,7 +11,6 @@ import { MOCK_FLIGHTS } from '@/data/flights'
 import { searchFlights } from '@/services/flightService'
 import { isApiConfigured } from '@/lib/apiClient'
 import { useFlightFilters } from '@/hooks/useFlightFilters'
-import { PAGE_HERO_IMAGES } from '@/constants/pageHeroImages'
 import { cn } from '@/lib/utils'
 
 import { FlightSearchForm } from '@/components/search/FlightSearchForm'
@@ -118,22 +118,18 @@ function FlightResultsContent() {
   return (
     <div className="bg-[var(--color-background)] pb-24 lg:pb-16">
       {/* Compact search band: the form is pre-filled, results start right below it */}
-      <section className="relative bg-[var(--color-background)]">
-        <Container>
-          <div className="rounded-b-xl border border-t-0 border-[var(--color-border)] bg-white p-2.5 sm:px-4 sm:py-3">
-            <FlightSearchForm
-              key={searchKey}
-              variant="bar"
-              initialValues={{
-                from: parsedParams.from,
-                to: parsedParams.to,
-                departureDate: parsedParams.departureDate,
-                returnDate: parsedParams.returnDate,
-              }}
-            />
-          </div>
-        </Container>
-      </section>
+      <ListingSearchHeader>
+        <FlightSearchForm
+          key={searchKey}
+          variant="bar"
+          initialValues={{
+            from: parsedParams.from,
+            to: parsedParams.to,
+            departureDate: parsedParams.departureDate,
+            returnDate: parsedParams.returnDate,
+          }}
+        />
+      </ListingSearchHeader>
 
       <Container className="pt-4">
         {parsedParams.departureDate && (

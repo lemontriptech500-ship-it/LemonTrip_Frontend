@@ -35,9 +35,9 @@ export function Footer() {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className="relative overflow-hidden bg-[#01251d] text-white" role="contentinfo">
+    <footer className="relative overflow-hidden bg-[#011912] text-white" role="contentinfo">
             <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,rgba(255,255,255,0.07),transparent_40%),linear-gradient(135deg,rgba(0,0,0,0.12),transparent_55%,rgba(0,0,0,0.2))]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_10%_0%,rgba(255,255,255,0.045),transparent_40%),linear-gradient(135deg,rgba(0,0,0,0.12),transparent_55%,rgba(0,0,0,0.2))]"
         aria-hidden="true"
       />
       <Container className="relative py-12 sm:py-14">

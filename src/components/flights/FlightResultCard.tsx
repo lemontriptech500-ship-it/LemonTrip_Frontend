@@ -1,5 +1,6 @@
 'use client'
 
+import { AirlineLogo } from './AirlineLogo'
 import { useState } from 'react'
 import Link from 'next/link'
 import { ArrowRight, Briefcase, ChevronDown, Heart, RotateCcw, Ban } from 'lucide-react'
@@ -58,12 +59,7 @@ export function FlightResultCard({ flight, tags = [] }: FlightResultCardProps) {
       <div className="grid gap-4 p-4 sm:p-5 md:grid-cols-[168px_minmax(0,1fr)_190px] md:items-center md:gap-6">
         {/* Airline */}
         <div className="flex items-center gap-3">
-          <div
-            aria-hidden="true"
-            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[var(--color-accent-soft)] text-sm font-extrabold text-[var(--green-dark)]"
-          >
-            {flight.airlineCode}
-          </div>
+          <AirlineLogo code={flight.airlineCode} />
           <div className="min-w-0">
             <p className="truncate text-sm font-bold text-[var(--color-text-primary)]">{flight.airline}</p>
             <p className="text-xs text-[var(--color-text-muted)]">{flight.flightNumber}</p>

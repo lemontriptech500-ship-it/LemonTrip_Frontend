@@ -34,7 +34,7 @@ function OfferCard({ offer }: { offer: Offer }) {
         )}
         <span className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
         <span className="absolute bottom-4 left-4 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-[var(--green-dark)]">{offer.category}</span>
-        {offer.discount && <span className="absolute right-4 top-4 rounded-xl bg-[var(--yellow)] px-4 py-2 text-sm font-extrabold text-[var(--green-dark)] shadow-sm">{offer.discount}</span>}
+        {offer.discount && <span className="absolute right-4 top-4 rounded-xl bg-[var(--green-dark)] px-3 py-1.5 text-xs font-bold tracking-wide text-white shadow-sm">{offer.discount}</span>}
       </Link>
       <div className="flex flex-1 flex-col p-4">
         <h3 className="font-heading text-lg font-bold leading-tight text-black"><Link href={`/offers/${offer.id}`} className={`hover:text-[var(--green-2)] ${focusStyle}`}>{offer.title}</Link></h3>
@@ -81,10 +81,10 @@ export function OffersGallery({ offers }: { offers: Offer[] }) {
                 type="button"
                 aria-pressed={category === value}
                 onClick={() => setCategory(value)}
-                className={`flex min-h-10 items-center justify-between gap-2 rounded-xl px-3 text-left text-sm font-semibold ${focusStyle} ${category === value ? 'bg-[var(--green-dark)] text-white' : 'bg-[var(--color-background-soft)] text-[var(--green-dark)] hover:bg-[var(--color-accent-soft)]'}`}
+                className={`flex min-h-10 items-center justify-between gap-2 rounded-xl border px-3 text-left text-sm text-black transition-colors ${focusStyle} ${category === value ? 'border-neutral-300 bg-neutral-100 font-bold' : 'border-neutral-200 bg-neutral-50 font-medium hover:bg-neutral-100'}`}
               >
                 {label}
-                <span className="text-xs tabular-nums opacity-80">{count}</span>
+                <span className="grid size-6 shrink-0 place-items-center rounded-full bg-neutral-200 text-xs tabular-nums text-neutral-700">{count}</span>
               </button>
             ))}
           </div>

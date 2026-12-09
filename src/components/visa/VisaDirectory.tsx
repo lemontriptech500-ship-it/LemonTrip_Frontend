@@ -3,7 +3,6 @@
 import { useState } from 'react'
 import { ListingSearchHeader } from '@/components/common/ListingSearchHeader'
 import { Container } from '@/components/ui'
-import { PAGE_HERO_IMAGES } from '@/constants/pageHeroImages'
 import Link from 'next/link'
 import { ArrowRight, Clock3, FileCheck2, FileText, Globe2, Search, X } from 'lucide-react'
 import type { VisaService } from '@/data/visaServices'
@@ -46,7 +45,7 @@ export function VisaDirectory({ services }: { services: VisaService[] }) {
 
   return (
     <>
-      <ListingSearchHeader image={PAGE_HERO_IMAGES.visa}><div className="flex flex-col justify-between gap-2 md:flex-row md:items-center">
+      <ListingSearchHeader><div className="flex flex-col justify-between gap-2 md:flex-row md:items-center">
         <div><p className="text-xs font-semibold uppercase tracking-[0.2em] text-neutral-600">The destination directory</p><h2 className="mt-2 font-heading text-2xl font-semibold leading-tight text-black">Find your visa</h2></div>
         <div role="search" className="relative w-full md:w-80 md:shrink-0"><label htmlFor="visa-search" className="sr-only">Search countries or visa types</label><Search size={18} aria-hidden="true" className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-neutral-600" /><input id="visa-search" type="search" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search country or visa type" className="w-full rounded-lg border border-[var(--color-border)] bg-white py-2 pl-11 pr-11 text-sm outline-none placeholder:text-neutral-600 focus:border-[var(--green-2)] focus:ring-2 focus:ring-[var(--color-accent-soft)] [&::-webkit-search-cancel-button]:appearance-none" />{search && <button type="button" aria-label="Clear visa search" onClick={() => setSearch('')} className={`absolute right-2 top-1/2 -translate-y-1/2 rounded p-2 text-neutral-600 ${focusStyle}`}><X size={16} /></button>}</div>
       </div>
