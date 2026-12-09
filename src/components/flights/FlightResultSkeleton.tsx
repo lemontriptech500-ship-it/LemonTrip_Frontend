@@ -1,46 +1,28 @@
-import React from 'react';
+import React from 'react'
 
 export function FlightResultSkeleton() {
+  const bar = 'rounded bg-[var(--color-border)]'
   return (
-    <div className="bg-[var(--color-surface)] rounded-[var(--radius-lg)] p-5 flex flex-col md:flex-row items-center gap-6 shadow-sm border border-[var(--color-border)] animate-pulse">
-      
-      {/* Airline Info */}
-      <div className="flex flex-row md:flex-col items-center gap-3 w-full md:w-32 shrink-0">
-        <div className="w-12 h-12 rounded-full bg-[var(--color-border-light)]"></div>
-        <div className="flex flex-col items-center gap-2 w-full">
-          <div className="h-4 bg-[var(--color-border-light)] rounded w-16"></div>
-          <div className="h-3 bg-[var(--color-border-light)] rounded w-10"></div>
+    <div className="animate-pulse overflow-hidden rounded-[var(--radius-lg)] border border-[var(--color-border)] bg-[var(--color-surface)]" aria-hidden="true">
+      <div className="grid gap-4 p-4 sm:p-5 md:grid-cols-[168px_minmax(0,1fr)_190px] md:items-center md:gap-6">
+        <div className="flex items-center gap-3">
+          <div className="h-11 w-11 rounded-full bg-[var(--color-border)]" />
+          <div className="flex flex-col gap-2">
+            <div className={`h-3.5 w-20 ${bar}`} />
+            <div className={`h-3 w-14 ${bar}`} />
+          </div>
+        </div>
+        <div className="grid grid-cols-[auto_1fr_auto] items-center gap-5">
+          <div className="flex flex-col gap-2"><div className={`h-6 w-16 ${bar}`} /><div className={`h-3.5 w-10 ${bar}`} /></div>
+          <div className="flex flex-col items-center gap-2"><div className={`h-3 w-12 ${bar}`} /><div className="h-px w-full bg-[var(--color-border)]" /><div className={`h-3 w-16 ${bar}`} /></div>
+          <div className="flex flex-col items-end gap-2"><div className={`h-6 w-16 ${bar}`} /><div className={`h-3.5 w-10 ${bar}`} /></div>
+        </div>
+        <div className="flex items-center justify-between md:flex-col md:items-end md:gap-3">
+          <div className={`h-7 w-24 ${bar}`} />
+          <div className="h-10 w-28 rounded-[var(--radius-md)] bg-[var(--color-border)]" />
         </div>
       </div>
-
-      {/* Flight Timeline */}
-      <div className="flex-1 w-full flex items-center justify-between gap-4">
-        <div className="flex flex-col items-center md:items-end gap-2 flex-1">
-            <div className="h-6 bg-[var(--color-border-light)] rounded w-16"></div>
-            <div className="h-4 bg-[var(--color-border-light)] rounded w-10"></div>
-        </div>
-        
-        <div className="flex flex-col items-center px-4 flex-1 gap-2">
-            <div className="h-3 bg-[var(--color-border-light)] rounded w-12"></div>
-            <div className="w-full h-px bg-[var(--color-border-light)] my-1"></div>
-            <div className="h-3 bg-[var(--color-border-light)] rounded w-16"></div>
-        </div>
-        
-        <div className="flex flex-col items-center md:items-start gap-2 flex-1">
-            <div className="h-6 bg-[var(--color-border-light)] rounded w-16"></div>
-            <div className="h-4 bg-[var(--color-border-light)] rounded w-10"></div>
-        </div>
-      </div>
-
-      {/* Price & Action */}
-      <div className="flex flex-col md:items-end justify-between w-full md:w-48 shrink-0 gap-4">
-        <div className="flex flex-col gap-2 w-full md:items-end">
-            <div className="h-8 bg-[var(--color-border-light)] rounded w-24"></div>
-            <div className="h-5 bg-[var(--color-border-light)] rounded w-20"></div>
-            <div className="h-3 bg-[var(--color-border-light)] rounded w-24"></div>
-        </div>
-        <div className="h-10 bg-[var(--color-border-light)] rounded w-full md:w-28"></div>
-      </div>
+      <div className="h-10 border-t border-[var(--color-border)] bg-[var(--color-background-soft)]" />
     </div>
-  );
+  )
 }

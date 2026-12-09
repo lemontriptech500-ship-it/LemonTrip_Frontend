@@ -29,6 +29,7 @@ export function AuthModal() {
   const router = useRouter()
   const [mounted, setMounted] = useState(false)
   const dialogRef = useRef<HTMLDivElement>(null)
+  const formScrollRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => setMounted(true), [])
 
@@ -42,14 +43,18 @@ export function AuthModal() {
       if (event.key === 'Escape') close()
     }
     window.addEventListener('keydown', onKeyDown)
-    dialogRef.current?.focus()
+    dialogRef.current?.focus({ preventScroll: true })
 
     return () => {
       window.removeEventListener('keydown', onKeyDown)
       document.body.style.overflow = previousOverflow
-      previouslyFocused?.focus?.()
+      previouslyFocused?.focus?.({ preventScroll: true })
     }
   }, [isOpen, close])
+
+  useEffect(() => {
+    if (formScrollRef.current) formScrollRef.current.scrollTop = 0
+  }, [mode, isOpen])
 
   if (!mounted || !isOpen) return null
 
@@ -75,15 +80,15 @@ export function AuthModal() {
         aria-modal="true"
         aria-labelledby="auth-modal-title"
         tabIndex={-1}
-        className="relative z-10 flex h-[min(620px,calc(100dvh-1.5rem))] sm:h-[min(620px,calc(100dvh-3rem))] w-full max-w-[920px] overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-2xl outline-none animate-in fade-in zoom-in-95"
+        className="relative z-10 flex h-[min(500px,calc(100dvh-1.5rem))] sm:h-[min(500px,calc(100dvh-3rem))] w-full max-w-[800px] overflow-hidden rounded-2xl bg-[var(--color-surface)] shadow-2xl outline-none animate-in fade-in zoom-in-95"
       >
         {/* Brand panel (hidden on small screens) */}
         <AuthImageSlider heading="Go further with every journey." />
 
         {/* Form panel */}
-        <div className="min-w-0 flex-1 overflow-y-auto p-5 [scrollbar-gutter:stable] sm:p-6">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col p-4 sm:p-6">
           {/* Tabs + close button share one row so they never overlap */}
-          <div className="mb-4 flex items-center justify-between gap-2 sm:gap-3">
+          <div className="mb-3 flex shrink-0 items-center justify-between gap-2 sm:gap-3">
             <div
               role="tablist"
               aria-label="Sign in or create account"
@@ -98,7 +103,7 @@ export function AuthModal() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setMode(tab)}
-                    className={`min-h-8 rounded-full px-1.5 py-1 text-xs font-semibold transition sm:px-3 ${
+                    className={`min-h-8 rounded-full px-1.5 py-1 text-xs font-semibold transition-colors sm:px-3 ${
                       active
                         ? 'bg-[var(--green-dark)] text-white shadow-sm'
                         : 'text-[var(--color-text-secondary)] hover:text-[var(--color-text-primary)]'
@@ -119,10 +124,11 @@ export function AuthModal() {
             </button>
           </div>
 
+          <div ref={formScrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain [scrollbar-gutter:stable] pr-1">
           <h2 id="auth-modal-title" className="text-xl font-bold text-[var(--color-text-primary)]">
             {isSignin ? 'Sign in to LemonTrip' : 'Create your account'}
           </h2>
-          <p className="mb-4 mt-0.5 text-[13px] text-[var(--color-text-secondary)]">
+          <p className="mb-3 mt-0.5 text-[13px] text-[var(--color-text-secondary)]">
             {isSignin
               ? 'Pick up where your next journey left off.'
               : 'Book faster and keep every trip in one place.'}
@@ -134,12 +140,13 @@ export function AuthModal() {
             <SignupForm compact onSuccess={handleSuccess} />
           )}
 
-          <p className="mt-4 text-center text-[11px] text-[var(--color-text-muted)]">
+          <p className="mt-3 text-center text-[11px] text-[var(--color-text-muted)]">
             By continuing, you agree to our{' '}
             <a href="/terms" onClick={close} className="font-medium text-[var(--green-2)] hover:underline">Terms</a>{' '}
             and{' '}
             <a href="/privacy" onClick={close} className="font-medium text-[var(--green-2)] hover:underline">Privacy Policy</a>.
           </p>
+          </div>
         </div>
       </div>
     </div>,

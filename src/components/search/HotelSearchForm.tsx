@@ -47,12 +47,27 @@ const CHILD_OPTIONS = Array.from(
 interface HotelSearchFormProps {
   defaults?: Partial<HotelSearchParams>
   onSuccess?: () => void
-  /** "hero" = MakeMyTrip-style home card; default = compact form (modals / pages) */
-  variant?: 'hero' | 'default'
+  /** "hero" = home card; "bar" = single-row bar for the results page; default = compact form (modals / pages) */
+  variant?: 'hero' | 'default' | 'bar'
 }
 
 const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+
+function renderBarDate(placeholder: string) {
+  return function BarDate(d: Date | null) {
+    if (!d) return <span className="block text-[17px] font-medium text-neutral-400">{placeholder}</span>
+    return (
+      <span className="block text-neutral-900">
+        <span className="flex items-baseline gap-1.5">
+          <span className="text-[26px] font-extrabold leading-none">{d.getDate()}</span>
+          <span className="text-[15px] font-bold">{MONTHS[d.getMonth()]}&apos;{String(d.getFullYear()).slice(2)}</span>
+        </span>
+        <span className="mt-1 block text-[13px] font-normal text-neutral-600">{WEEKDAYS[d.getDay()]}</span>
+      </span>
+    )
+  }
+}
 
 function renderHotelDate(d: Date | null) {
   if (!d) {
@@ -78,6 +93,7 @@ function renderHotelDate(d: Date | null) {
 
 export function HotelSearchForm({ defaults, onSuccess, variant = 'default' }: HotelSearchFormProps) {
   const hero = variant === 'hero'
+  const bar = variant === 'bar'
   const router = useRouter()
   const [rooms, setRooms] = useState(String(defaults?.rooms ?? 1))
   const [adults, setAdults] = useState(String(defaults?.adults ?? 2))
@@ -119,6 +135,93 @@ export function HotelSearchForm({ defaults, onSuccess, variant = 'default' }: Ho
   }
 
   const today = new Date().toLocaleDateString('en-CA')
+
+  if (bar) {
+    const label = 'mb-0.5 block text-[12.5px] font-medium text-neutral-500'
+    const cell =
+      'min-w-0 rounded-xl border border-neutral-200 px-4 py-2.5 transition-colors hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200'
+    const dateSkin =
+      '[&_button]:!h-auto [&_button]:!min-h-[3.25rem] [&_button]:!items-start [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!bg-transparent [&_button]:!px-0 [&_button]:!py-0 [&_button]:!shadow-none [&_button]:!ring-0 [&_button>svg]:!hidden [&_button>span]:!whitespace-normal'
+    const selectClass =
+      'h-10 w-24 rounded-lg border border-neutral-200 bg-white px-2 text-sm font-semibold text-neutral-900 focus:border-[var(--green-2)] focus:outline-none'
+
+    return (
+      <form onSubmit={handleSearch} className="w-full">
+        <div className="grid grid-cols-2 items-stretch gap-2.5 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr_auto] lg:gap-0 lg:rounded-xl lg:border lg:border-neutral-200 lg:bg-white">
+          <div className={`${cell} col-span-2 lg:col-span-1`}>
+            <label htmlFor="hotel-destination" className={label}>City, property or location</label>
+            <div className="flex items-center gap-3">
+              <MapPin size={20} className="shrink-0 text-neutral-500" aria-hidden="true" />
+              <input
+                id="hotel-destination"
+                name="destination"
+                type="text"
+                defaultValue={defaults?.destination ?? ''}
+                placeholder="Where do you want to stay?"
+                required
+                className="h-9 w-full bg-transparent text-[18px] font-bold text-neutral-900 placeholder:text-[15px] placeholder:font-medium placeholder:text-neutral-400 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <div className={`${cell} ${dateSkin}`}>
+            <span className={label}>Check-in</span>
+            <DatePicker value={checkIn} onChange={setCheckIn} placeholder="Select date" minDate={today} required renderValue={renderBarDate('Select date')} />
+          </div>
+
+          <div className={`${cell} ${dateSkin}`}>
+            <span className={label}>Check-out</span>
+            <DatePicker value={checkOut} onChange={setCheckOut} placeholder="Select date" minDate={checkIn || today} required renderValue={renderBarDate('Select date')} />
+          </div>
+
+          <div ref={guestsRef} className={`${cell} relative col-span-2 lg:col-span-1`}>
+            <input type="hidden" name="rooms" value={rooms} />
+            <input type="hidden" name="adults" value={adults} />
+            <input type="hidden" name="children" value={children} />
+            <button type="button" onClick={() => setGuestsOpen((o) => !o)} aria-expanded={guestsOpen} className="block w-full text-left focus-visible:outline-none">
+              <span className={label}>Rooms &amp; guests</span>
+              <span className="flex items-center gap-2 text-[18px] font-extrabold text-neutral-900">
+                <Users size={18} className="text-neutral-500" aria-hidden="true" />
+                {rooms} {Number(rooms) === 1 ? 'room' : 'rooms'}, {Number(adults) + Number(children)} {Number(adults) + Number(children) === 1 ? 'guest' : 'guests'}
+              </span>
+              <span className="block text-[13px] text-neutral-600">
+                {adults} {Number(adults) === 1 ? 'adult' : 'adults'}{Number(children) > 0 ? `, ${children} ${Number(children) === 1 ? 'child' : 'children'}` : ''}
+              </span>
+            </button>
+            {guestsOpen && (
+              <div className="absolute right-0 top-full z-30 mt-2 w-[280px] rounded-xl border border-neutral-200 bg-white p-4 shadow-xl">
+                {[
+                  { label: 'Rooms', value: rooms, set: setRooms, opts: ROOM_OPTIONS },
+                  { label: 'Adults', value: adults, set: setAdults, opts: ADULT_OPTIONS },
+                  { label: 'Children', value: children, set: setChildren, opts: CHILD_OPTIONS },
+                ].map((row) => (
+                  <label key={row.label} className="mb-3 flex items-center justify-between text-sm font-semibold text-neutral-800">
+                    {row.label}
+                    <select value={row.value} onChange={(e) => row.set(e.target.value)} className={selectClass}>
+                      {row.opts.map((count) => (
+                        <option key={count} value={String(count)}>{count}</option>
+                      ))}
+                    </select>
+                  </label>
+                ))}
+                <button type="button" onClick={() => setGuestsOpen(false)} className="mt-1 w-full rounded-full bg-[var(--green-dark)] py-2 text-sm font-bold text-white transition-colors hover:bg-[var(--green-2)]">
+                  Apply
+                </button>
+              </div>
+            )}
+          </div>
+
+          <button
+            type="submit"
+            className="col-span-2 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-xl bg-[var(--yellow)] px-8 text-[15px] font-extrabold text-[var(--green-dark)] transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1.5 lg:rounded-lg"
+          >
+            <Search size={18} aria-hidden="true" />
+            Update search
+          </button>
+        </div>
+      </form>
+    )
+  }
 
   if (hero) {
     const fieldLabel = 'mb-1 flex items-center gap-1 text-[13px] font-medium text-neutral-500'

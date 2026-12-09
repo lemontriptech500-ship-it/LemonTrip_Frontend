@@ -1,167 +1,246 @@
 'use client'
 
-import React, { useEffect, useState } from 'react'
-import Link from 'next/link'
-import { useSearchParams } from 'next/navigation'
-import { ArrowRight, Clock, Heart, TrainFront } from 'lucide-react'
-import { Button, Card, Container } from '@/components/ui'
-import { FlightPageHero, PAGE_HERO_IMAGES } from '@/components/flights/FlightPageHero'
+import React, { Suspense, useEffect, useMemo, useState } from 'react'
+import { useRouter, useSearchParams } from 'next/navigation'
+import { Info, SlidersHorizontal } from 'lucide-react'
+import { Container } from '@/components/ui'
 import { TrainSearchForm } from '@/components/search/TrainSearchForm'
-import { mockTrains } from '@/data/trains'
 import { searchTrains } from '@/services/trainService'
-import { useWishlistStore } from '@/store/wishlistStore'
+import { useTrainFilters } from '@/hooks/useTrainFilters'
+import { PAGE_HERO_IMAGES } from '@/constants/pageHeroImages'
+import { FlightDateStrip } from '@/components/flights/FlightDateStrip'
+import { parseISODate, toISODate } from '@/components/flights/flightFormat'
+import { TrainFilters, TrainMobileFilters } from '@/components/trains/TrainFilters'
+import { TrainResultsHeader } from '@/components/trains/TrainResultsHeader'
+import { TrainResultCard } from '@/components/trains/TrainResultCard'
+import { TrainResultSkeleton } from '@/components/trains/TrainResultSkeleton'
+import { TrainEmptyState } from '@/components/trains/TrainEmptyState'
+import { TrainView, toTrainView } from '@/components/trains/trainDisplay'
 
-/**
- * Stopgap: extracts a numeric amount from strings like "From INR 899"
- * so the wishlist/cart have a real number to work with.
- * TODO: replace with a numeric price field from the backend once
- * train_services exposes one, same as hotels.starting_price.
- */
-function parseTrainPrice(price: string): number {
-  const match = price.match(/[\d,]+/)
-  if (!match) return 0
-  return Number(match[0].replace(/,/g, '')) || 0
+const DAY = 86_400_000
+
+/** Compact green band with the search form. Results start right below it. */
+function SearchBand({ children }: { children?: React.ReactNode }) {
+  return (
+    <section className="relative isolate overflow-hidden bg-[var(--green-dark)] pb-6 pt-[calc(var(--site-header-height)+20px)] sm:pt-[calc(var(--site-header-height)+28px)]">
+      <div className="pointer-events-none absolute inset-0 -z-10" aria-hidden="true">
+        <div className="absolute inset-0 bg-cover bg-center opacity-30" style={{ backgroundImage: `url('${PAGE_HERO_IMAGES.train}')` }} />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#031f18] via-[#063b24]/90 to-[#063b24]/70" />
+      </div>
+      <Container>{children}</Container>
+    </section>
+  )
 }
 
 function TrainResultsContent() {
+  const router = useRouter()
   const searchParams = useSearchParams()
-  const [trains, setTrains] = useState<typeof mockTrains>(process.env.NODE_ENV === 'development' ? mockTrains : [])
+  const searchQuery = searchParams.toString()
+  const from = searchParams.get('from') || ''
+  const to = searchParams.get('to') || ''
+  const journeyDate = searchParams.get('journeyDate') || ''
+  const travelClass = searchParams.get('travelClass') || ''
+
+  const [trains, setTrains] = useState<TrainView[]>([])
   const [isLoading, setIsLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const { toggleItem, isWishlisted, hasHydrated } = useWishlistStore()
+  const [retryCount, setRetryCount] = useState(0)
+  const [isMobileFiltersOpen, setIsMobileFiltersOpen] = useState(false)
 
   useEffect(() => {
     let active = true
     setIsLoading(true)
     setError(null)
     searchTrains({
-      from: searchParams.get('from') || undefined,
-      to: searchParams.get('to') || undefined,
-      date: searchParams.get('journeyDate') || undefined,
-      trainClass: searchParams.get('travelClass') || undefined,
-    }).then((result) => {
-      if (active) setTrains(result.trains)
-    }).catch((requestError) => {
-      if (active) setError(requestError instanceof Error ? requestError.message : 'Train catalog is unavailable.')
-    }).finally(() => {
-      if (active) setIsLoading(false)
+      from: from || undefined,
+      to: to || undefined,
+      date: journeyDate || undefined,
+      trainClass: travelClass || undefined,
     })
-    return () => { active = false }
-  }, [searchParams])
+      .then((result) => {
+        if (active) setTrains(result.trains.map(toTrainView))
+      })
+      .catch((requestError) => {
+        if (!active) return
+        setTrains([])
+        setError(requestError instanceof Error ? requestError.message : 'Train catalog is unavailable.')
+      })
+      .finally(() => {
+        if (active) setIsLoading(false)
+      })
+    return () => {
+      active = false
+    }
+  }, [from, to, journeyDate, travelClass, retryCount])
+
+  const {
+    filters,
+    updateFilter,
+    resetFilters,
+    sortOption,
+    setSortOption,
+    results,
+    totalResults,
+    filteredCount,
+    priceBounds,
+    activeFilterCount,
+    highlights,
+    acClassCodes,
+  } = useTrainFilters(trains)
+
+  const goToDate = (iso: string) => {
+    const params = new URLSearchParams(searchQuery)
+    params.set('journeyDate', iso)
+    router.push(`/trains?${params.toString()}`)
+  }
+  const shiftDate = (days: number) => {
+    if (!journeyDate) return undefined
+    const next = toISODate(new Date(parseISODate(journeyDate).getTime() + days * DAY))
+    return () => goToDate(next)
+  }
+
+  const hasRoute = Boolean(from && to)
+  const title = hasRoute ? `Trains from ${from} to ${to}` : 'Book train tickets'
+  const subtitle = journeyDate
+    ? parseISODate(journeyDate).toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
+    : 'Browse catalog routes and schedules.'
+
+  const tagsFor = (t: TrainView) => {
+    if (filteredCount < 2 || !highlights) return []
+    const tags: string[] = []
+    if (highlights.cheapest && t.id === highlights.cheapest.id) tags.push('Cheapest')
+    if (highlights.fastest && t.id === highlights.fastest.id && t.id !== highlights.cheapest?.id) tags.push('Fastest')
+    return tags
+  }
+
+  const searchKey = useMemo(() => [from, to, journeyDate, travelClass].join('|'), [from, to, journeyDate, travelClass])
+  const filterProps = { trains, filters, updateFilter, resetFilters, activeFilterCount, priceBounds }
+  const showResults = !isLoading && !error && totalResults > 0
 
   return (
-    <div className="bg-[var(--color-background)] pb-20">
-      <FlightPageHero
-        compact
-        backgroundImage={PAGE_HERO_IMAGES.train}
-        title="Book train tickets"
-        subtitle="Browse catalog routes. Live availability requires an authorized rail provider."
-      >
-        <div className="rounded-[var(--radius-xl)] border border-[var(--color-border-light)] bg-white p-4 shadow-[var(--shadow-lg)] sm:p-6">
-          <TrainSearchForm />
+    <div className="bg-[var(--color-background)] pb-24 lg:pb-16">
+      <SearchBand>
+        <div className="rounded-[var(--radius-xl)] border border-white/10 bg-white p-4 shadow-lg sm:p-5">
+          <TrainSearchForm key={searchKey} variant="bar" defaults={{ from, to, journeyDate, travelClass: travelClass || 'all' }} />
         </div>
-      </FlightPageHero>
-      <Container className="pt-10">
-        {isLoading ? <p className="text-center text-[var(--color-text-secondary)]">Loading trains...</p> : error ? <p className="text-center text-[var(--color-error)]">{error}</p> : <div className="grid gap-5 lg:grid-cols-3">
-          {trains.map((train) => {
-            const wishlistId = `train-${train.id}`
-            const wishlisted = hasHydrated && isWishlisted(wishlistId)
+      </SearchBand>
 
-            const handleToggleWishlist = () => {
-              toggleItem({
-                id: wishlistId,
-                type: 'train',
-                name: train.name,
-                description: `${train.from} → ${train.to} · ${train.departure}–${train.arrival} · Train ${train.number}`,
-                price: parseTrainPrice(train.price),
-                details: {
-                  trainId: train.id,
-                  number: train.number,
-                  from: train.from,
-                  to: train.to,
-                },
-              })
-            }
+      <Container className="pt-5">
+        {journeyDate && (
+          <div className="mb-5">
+            <FlightDateStrip
+              selectedDate={journeyDate}
+              selectedFare={showResults && highlights?.cheapest ? { amount: highlights.cheapest.fare, currency: 'INR' } : null}
+              onSelect={goToDate}
+            />
+          </div>
+        )}
 
-            return (
-              <Card key={train.id} className="relative flex h-full flex-col" hover>
-                <button
-                  type="button"
-                  onClick={handleToggleWishlist}
-                  aria-label={wishlisted ? 'Remove from wishlist' : 'Add to wishlist'}
-                  aria-pressed={wishlisted}
-                  className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center rounded-full border border-[var(--color-border)] bg-[var(--color-surface)] text-[var(--color-text-muted)] transition hover:border-[var(--color-error)] hover:text-[var(--color-error)]"
-                >
-                  <Heart size={16} fill={wishlisted ? 'currentColor' : 'none'} className={wishlisted ? 'text-[var(--color-error)]' : ''} />
-                </button>
+        <p className="mb-5 flex items-start gap-2 rounded-[var(--radius-md)] border border-[var(--color-border)] bg-white p-3 text-sm text-[var(--color-text-secondary)]">
+          <Info size={16} className="mt-0.5 shrink-0 text-[var(--green-2)]" aria-hidden="true" />
+          Catalog schedules are for discovery only. No railway ticket or PNR is created until an authorized rail provider confirms the booking.
+        </p>
 
-                <div className="flex items-center gap-3 border-b border-[var(--color-border-light)] pb-5 pr-10">
-                  <div className="rounded-[var(--radius-md)] bg-[var(--color-primary)] p-3 text-[var(--green-dark)]">
-                    <TrainFront size={22} />
-                  </div>
-                  <div>
-                    <h2 className="font-bold text-[var(--color-text-primary)]">{train.name}</h2>
-                    <p className="text-sm text-[var(--color-text-secondary)]">Train {train.number}</p>
-                  </div>
-                </div>
+        <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-7">
+          {showResults && (
+            <aside className="hidden w-[300px] shrink-0 lg:sticky lg:top-[calc(var(--site-header-height)+12px)] lg:block lg:max-h-[calc(100vh-var(--site-header-height)-24px)] lg:overflow-y-auto">
+              <TrainFilters {...filterProps} />
+            </aside>
+          )}
 
-                <div className="flex items-center justify-between gap-3 py-6">
-                  <div>
-                    <p className="text-xl font-bold text-[var(--color-text-primary)]">{train.departure}</p>
-                    <p className="text-sm text-[var(--color-text-secondary)]">{train.from}</p>
-                  </div>
-                  <div className="flex flex-1 flex-col items-center gap-1 text-xs text-[var(--color-text-secondary)]">
-                    <Clock size={14} />
-                    <span>{train.duration}</span>
-                    <div className="h-px w-full bg-[var(--color-border)]" />
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xl font-bold text-[var(--color-text-primary)]">{train.arrival}</p>
-                    <p className="text-sm text-[var(--color-text-secondary)]">{train.to}</p>
-                  </div>
-                </div>
-
-                <div className="mt-auto space-y-4 border-t border-[var(--color-border-light)] pt-5">
-                  <div className="flex flex-wrap gap-2">
-                    {train.classes.map((item) => (
-                      <span key={item} className="rounded-full bg-[var(--color-primary-soft)] px-2.5 py-1 text-xs font-semibold text-[var(--green-dark)]">
-                        {item}
-                      </span>
+          <div className="min-w-0 flex-1">
+            {showResults ? (
+              <>
+                <TrainResultsHeader
+                  title={title}
+                  subtitle={subtitle}
+                  totalResults={totalResults}
+                  filteredCount={filteredCount}
+                  sortOption={sortOption}
+                  onSortChange={setSortOption}
+                  highlights={highlights}
+                  filters={filters}
+                  updateFilter={updateFilter}
+                  resetFilters={resetFilters}
+                  activeFilterCount={activeFilterCount}
+                  acClassCodes={acClassCodes}
+                />
+                {filteredCount > 0 ? (
+                  <div className="flex flex-col gap-5">
+                    {results.map((train) => (
+                      <TrainResultCard key={train.id} train={train} tags={tagsFor(train)} journeyDate={journeyDate || undefined} />
                     ))}
                   </div>
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-semibold text-[var(--color-text-primary)]">{train.price}</span>
-                    <Button variant="outline" size="sm" icon={<ArrowRight size={15} />} asChild>
-                      <Link href={`/trains/${train.id}`}>View route</Link>
-                    </Button>
-                  </div>
+                ) : (
+                  <TrainEmptyState kind="filtered" onResetFilters={resetFilters} />
+                )}
+              </>
+            ) : (
+              <>
+                <div className="mb-5">
+                  <h1 className="text-xl font-extrabold tracking-tight text-[var(--color-text-primary)] sm:text-2xl">{title}</h1>
+                  <p className="mt-0.5 text-sm text-[var(--color-text-secondary)]" aria-live="polite">
+                    {isLoading ? 'Searching trains…' : subtitle}
+                  </p>
                 </div>
-              </Card>
-            )
-          })}
-        </div>}
-        <p className="mt-8 text-sm text-[var(--color-text-secondary)]">Catalog schedules are for discovery only. No railway ticket or PNR is created until an authorized rail provider confirms the booking.</p>
+                {isLoading ? (
+                  <div className="flex flex-col gap-5" aria-busy="true" aria-label="Loading trains">
+                    <TrainResultSkeleton />
+                    <TrainResultSkeleton />
+                    <TrainResultSkeleton />
+                  </div>
+                ) : error ? (
+                  <TrainEmptyState kind="error" message={error} onRetry={() => setRetryCount((c) => c + 1)} />
+                ) : (
+                  <TrainEmptyState
+                    kind="none"
+                    route={hasRoute ? `${from} to ${to}` : undefined}
+                    onPrevDay={shiftDate(-1)}
+                    onNextDay={shiftDate(1)}
+                  />
+                )}
+              </>
+            )}
+          </div>
+        </div>
       </Container>
+
+      {showResults && (
+        <div className="fixed inset-x-0 bottom-0 z-40 border-t border-[var(--color-border)] bg-white/95 p-3 backdrop-blur lg:hidden">
+          <button
+            type="button"
+            onClick={() => setIsMobileFiltersOpen(true)}
+            className="flex h-11 w-full items-center justify-center gap-2 rounded-[var(--radius-md)] bg-[var(--green-dark)] text-sm font-bold text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--yellow)] focus-visible:ring-offset-2"
+          >
+            <SlidersHorizontal size={16} aria-hidden="true" />
+            Filters
+            {activeFilterCount > 0 && <span className="rounded-full bg-[var(--yellow)] px-2 py-0.5 text-[11px] text-[var(--green-dark)]">{activeFilterCount}</span>}
+          </button>
+        </div>
+      )}
+
+      <TrainMobileFilters isOpen={isMobileFiltersOpen} onClose={() => setIsMobileFiltersOpen(false)} resultCount={filteredCount} {...filterProps} />
     </div>
   )
 }
 
 export default function TrainsPage() {
   return (
-    <React.Suspense
+    <Suspense
       fallback={
         <div className="bg-[var(--color-background)] pb-20" aria-busy="true">
-          {/* Keep the banner while loading so the transparent header stays readable */}
-          <FlightPageHero compact backgroundImage={PAGE_HERO_IMAGES.train} title="Book train tickets">
-            <div className="rounded-[var(--radius-xl)] border border-[var(--color-border-light)] bg-white p-4 shadow-[var(--shadow-lg)] sm:p-6">
-              <TrainSearchForm />
+          {/* Keep the band while loading so the transparent header stays readable */}
+          <SearchBand />
+          <Container className="pt-6">
+            <div className="flex flex-col gap-5">
+              <TrainResultSkeleton />
+              <TrainResultSkeleton />
             </div>
-          </FlightPageHero>
-          <div className="min-h-[30vh]" />
+          </Container>
         </div>
       }
     >
       <TrainResultsContent />
-    </React.Suspense>
+    </Suspense>
   )
 }

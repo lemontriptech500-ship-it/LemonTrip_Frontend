@@ -2,7 +2,7 @@
 
 import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { MapPin, Calendar, ArrowRightLeft, ArrowRight, Check } from 'lucide-react'
+import { MapPin, Calendar, ArrowRightLeft, ArrowRight, Check, Search } from 'lucide-react'
 import { DatePicker } from '@/components/ui/DatePicker'
 import {
   heroLabel, heroCell, heroDateSkin, heroInput, heroGrid,
@@ -185,6 +185,129 @@ function TrainHeroForm() {
   )
 }
 
-export function TrainSearchForm({ variant = 'default' }: { variant?: 'hero' | 'default' }) {
-  return variant === 'hero' ? <TrainHeroForm /> : <TrainDefaultForm />
+export interface TrainSearchDefaults {
+  from?: string
+  to?: string
+  journeyDate?: string
+  travelClass?: string
+}
+
+/** Single-row bar for the results page. Pre-filled from `defaults`; remount with a `key` when they change. */
+function TrainBarForm({ defaults }: { defaults?: TrainSearchDefaults }) {
+  const router = useRouter()
+  const [from, setFrom] = useState(defaults?.from ?? '')
+  const [to, setTo] = useState(defaults?.to ?? '')
+  const [journeyDate, setJourneyDate] = useState(defaults?.journeyDate ?? '')
+  const [travelClass, setTravelClass] = useState(defaults?.travelClass && TRAIN_CLASSES[defaults.travelClass] ? defaults.travelClass : 'all')
+  const today = new Date().toLocaleDateString('en-CA')
+
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (from && to && from.trim().toLowerCase() === to.trim().toLowerCase()) {
+      alert('Origin and destination cannot be the same.')
+      return
+    }
+    if (!journeyDate) {
+      alert('Please select a journey date.')
+      return
+    }
+    router.push(buildSearchUrl('/trains', new FormData(e.currentTarget)))
+  }
+
+  const label = 'mb-0.5 block text-[12.5px] font-medium text-neutral-500'
+  const cell =
+    'min-w-0 rounded-xl border border-neutral-200 px-4 py-2.5 transition-colors hover:bg-[#f2f8f4] focus-within:bg-[#f2f8f4] lg:rounded-none lg:border-0 lg:border-r lg:border-neutral-200'
+  const input =
+    'h-9 w-full bg-transparent text-[18px] font-bold text-neutral-900 placeholder:text-[15px] placeholder:font-medium placeholder:text-neutral-400 focus:outline-none'
+  const dateSkin =
+    '[&_button]:!h-auto [&_button]:!min-h-[3.25rem] [&_button]:!items-start [&_button]:!rounded-none [&_button]:!border-0 [&_button]:!bg-transparent [&_button]:!px-0 [&_button]:!py-0 [&_button]:!shadow-none [&_button]:!ring-0 [&_button>svg]:!hidden [&_button>span]:!whitespace-normal'
+
+  return (
+    <form onSubmit={handleSearch} className="w-full">
+      <input type="hidden" name="journeyDate" value={journeyDate} />
+      <div className="grid grid-cols-2 items-stretch gap-2.5 lg:grid-cols-[1.3fr_1.3fr_1fr_1fr_auto] lg:gap-0 lg:rounded-xl lg:border lg:border-neutral-200 lg:bg-white">
+        <div className={`${cell} col-span-2 lg:col-span-1`}>
+          <label htmlFor="train-from" className={label}>From</label>
+          <div className="flex items-center gap-3">
+            <MapPin size={20} className="shrink-0 text-neutral-500" aria-hidden="true" />
+            <input id="train-from" name="from" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="Leaving from" required className={input} />
+          </div>
+        </div>
+
+        <div className={`${cell} relative col-span-2 lg:col-span-1`}>
+          <button
+            type="button"
+            onClick={() => { setFrom(to); setTo(from) }}
+            aria-label="Swap stations"
+            className="absolute right-2 top-2 z-10 flex h-9 w-9 items-center justify-center rounded-full border border-neutral-200 bg-white text-[var(--green-2)] shadow-sm transition-colors hover:bg-neutral-50 lg:-left-[18px] lg:right-auto lg:top-1/2 lg:-translate-y-1/2"
+          >
+            <ArrowRightLeft size={15} />
+          </button>
+          <label htmlFor="train-to" className={`${label} lg:pl-5`}>To</label>
+          <div className="flex items-center gap-3 lg:pl-5">
+            <MapPin size={20} className="shrink-0 text-neutral-500" aria-hidden="true" />
+            <input id="train-to" name="to" value={to} onChange={(e) => setTo(e.target.value)} placeholder="Going to" required className={input} />
+          </div>
+        </div>
+
+        <div className={`${cell} ${dateSkin}`}>
+          <span className={label}>Journey date</span>
+          <DatePicker
+            value={journeyDate}
+            onChange={setJourneyDate}
+            minDate={today}
+            placeholder="Select date"
+            renderValue={(d: Date | null) =>
+              d ? (
+                <span className="block text-neutral-900">
+                  <span className="block text-[18px] font-extrabold leading-tight">{d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: '2-digit' })}</span>
+                  <span className="mt-0.5 block text-[13px] font-normal text-neutral-600">{d.toLocaleDateString('en-GB', { weekday: 'long' })}</span>
+                </span>
+              ) : (
+                <span className="block text-[17px] font-medium text-neutral-400">Select date</span>
+              )
+            }
+          />
+        </div>
+
+        <div className={`${cell} relative`}>
+          <span className={label}>Class</span>
+          <div className="text-[18px] font-extrabold leading-tight text-neutral-900">{TRAIN_CLASSES[travelClass].sub}</div>
+          <div className="text-[13px] text-neutral-600">Tap to change</div>
+          <select
+            name="travelClass"
+            value={travelClass}
+            onChange={(e) => setTravelClass(e.target.value)}
+            aria-label="Travel class"
+            className="absolute inset-0 h-full w-full cursor-pointer opacity-0"
+          >
+            <option value="all">All Classes</option>
+            <option value="first">First Class</option>
+            <option value="second">Second Class</option>
+            <option value="sleeper">Sleeper</option>
+          </select>
+        </div>
+
+        <button
+          type="submit"
+          className="col-span-2 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-xl bg-[var(--yellow)] px-8 text-[15px] font-extrabold text-[var(--green-dark)] transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1.5 lg:rounded-lg"
+        >
+          <Search size={18} aria-hidden="true" />
+          Update search
+        </button>
+      </div>
+    </form>
+  )
+}
+
+export function TrainSearchForm({
+  variant = 'default',
+  defaults,
+}: {
+  variant?: 'hero' | 'default' | 'bar'
+  defaults?: TrainSearchDefaults
+}) {
+  if (variant === 'hero') return <TrainHeroForm />
+  if (variant === 'bar') return <TrainBarForm defaults={defaults} />
+  return <TrainDefaultForm />
 }
