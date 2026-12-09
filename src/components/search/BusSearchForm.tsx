@@ -1,8 +1,13 @@
 'use client'
 
-import React from 'react'
+import React, { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { MapPin, Calendar, ArrowRightLeft, ArrowRight } from 'lucide-react'
+import { MapPin, Calendar, ArrowRightLeft, ArrowRight, Check } from 'lucide-react'
+import { DatePicker } from '@/components/ui/DatePicker'
+import {
+  heroLabel, heroCell, heroDateSkin, heroInput, heroGrid,
+  renderHeroDate, HeroTopRow, HeroSwapButton, HeroSearchButton,
+} from './heroSearch'
 import { Input, Button } from '@/components/ui'
 import { buildSearchUrl } from '@/lib/searchParams'
 
@@ -20,7 +25,7 @@ import { buildSearchUrl } from '@/lib/searchParams'
  * the restyled FlightSearchForm for consistency across forms.
  */
 
-export function BusSearchForm() {
+function BusDefaultForm() {
   const router = useRouter()
 
   const handleSearch = (e: React.FormEvent) => {
@@ -84,4 +89,73 @@ export function BusSearchForm() {
       </div>
     </form>
   )
+}
+
+/** MakeMyTrip-style home card version. */
+function BusHeroForm() {
+  const router = useRouter()
+  const [from, setFrom] = useState('')
+  const [to, setTo] = useState('')
+  const [travelDate, setTravelDate] = useState('')
+  const today = new Date().toLocaleDateString('en-CA')
+
+  const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault()
+    if (from && to && from.trim().toLowerCase() === to.trim().toLowerCase()) {
+      alert('Origin and destination cannot be the same.')
+      return
+    }
+    if (!travelDate) {
+      alert('Please select a travel date.')
+      return
+    }
+    router.push(buildSearchUrl('/buses', new FormData(e.currentTarget)))
+  }
+
+  return (
+    <form onSubmit={handleSearch} className="w-full">
+      <input type="hidden" name="travelDate" value={travelDate} />
+      <HeroTopRow
+        left={
+          <span className="inline-flex items-center gap-2 rounded-full bg-[#e6f6ec] px-3.5 py-1.5 text-[14px] font-bold text-neutral-900">
+            <span className="flex h-[18px] w-[18px] items-center justify-center rounded-full bg-[var(--green-2)] text-white">
+              <Check size={12} strokeWidth={3} aria-hidden="true" />
+            </span>
+            Book Bus Tickets
+          </span>
+        }
+        right="Bus Ticket Booking"
+      />
+
+      <div className={`${heroGrid} lg:grid-cols-[1.4fr_1.4fr_1fr]`}>
+        <div className={heroCell}>
+          <label htmlFor="bus-from" className={heroLabel}>From</label>
+          <div className="flex items-center gap-3">
+            <MapPin size={22} className="shrink-0 text-neutral-500" aria-hidden="true" />
+            <input id="bus-from" name="from" value={from} onChange={(e) => setFrom(e.target.value)} placeholder="Leaving from" required className={heroInput} />
+          </div>
+        </div>
+
+        <div className={`${heroCell} relative`}>
+          <HeroSwapButton label="Swap cities" onClick={() => { setFrom(to); setTo(from) }} />
+          <label htmlFor="bus-to" className={`${heroLabel} lg:pl-5`}>To</label>
+          <div className="flex items-center gap-3 lg:pl-5">
+            <MapPin size={22} className="shrink-0 text-neutral-500" aria-hidden="true" />
+            <input id="bus-to" name="to" value={to} onChange={(e) => setTo(e.target.value)} placeholder="Going to" required className={heroInput} />
+          </div>
+        </div>
+
+        <div className={`${heroCell} col-span-2 lg:col-span-1 ${heroDateSkin}`}>
+          <label className={heroLabel}>Travel Date</label>
+          <DatePicker value={travelDate} onChange={setTravelDate} minDate={today} placeholder="Select date" renderValue={renderHeroDate()} />
+        </div>
+      </div>
+
+      <HeroSearchButton />
+    </form>
+  )
+}
+
+export function BusSearchForm({ variant = 'default' }: { variant?: 'hero' | 'default' }) {
+  return variant === 'hero' ? <BusHeroForm /> : <BusDefaultForm />
 }
