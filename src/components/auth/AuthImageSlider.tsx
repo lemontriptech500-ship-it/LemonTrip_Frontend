@@ -31,7 +31,7 @@ export function AuthImageSlider({ heading }: { heading: string }) {
 
   return (
     <aside
-      className="relative hidden w-[360px] shrink-0 overflow-hidden bg-neutral-900 lg:block"
+      className="relative hidden w-[320px] shrink-0 overflow-hidden bg-neutral-900 lg:block"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       aria-roledescription="carousel"
@@ -61,10 +61,10 @@ export function AuthImageSlider({ heading }: { heading: string }) {
       <div className="absolute inset-x-0 bottom-0 h-[58%] bg-gradient-to-t from-black/75 via-black/35 to-transparent" aria-hidden="true" />
 
       {/* Fixed copy */}
-      <div className="relative flex h-full flex-col justify-end p-6 pb-16 text-white">
+      <div className="absolute inset-0 flex flex-col justify-end p-5 pb-12 text-white">
         <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-[#fdebd0]">{SLIDES[index].place}</p>
-        <h2 className="mt-2 text-2xl font-semibold leading-tight [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">{heading}</h2>
-        <ul className="mt-4 space-y-2.5 text-[13px] text-white/90">
+        <h2 className="mt-1 text-xl font-semibold leading-tight [text-shadow:0_1px_6px_rgba(0,0,0,0.5)]">{heading}</h2>
+        <ul className="mt-3 space-y-1.5 text-xs text-white/90">
           {PERKS.map((perk) => (
             <li key={perk} className="flex items-center gap-2">
               <span className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-[var(--green-2)] text-white">

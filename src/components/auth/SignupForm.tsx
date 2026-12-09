@@ -154,7 +154,7 @@ export function SignupForm({ onSuccess, compact = false }: SignupFormProps) {
 
   if (method === 'otp') {
     return (
-      <div className="space-y-3">
+      <div className={compact ? 'space-y-2.5' : 'space-y-3'}>
         <AuthMethodToggle value={method} onChange={(next) => { setMethod(next); setError('') }} />
         {error && <Alert variant="error" title="Registration error">{error}</Alert>}
         <PhoneOtpForm purpose="signup" compact={compact} onSuccess={finish} />
@@ -167,7 +167,7 @@ export function SignupForm({ onSuccess, compact = false }: SignupFormProps) {
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="space-y-3">
+    <form onSubmit={handleSubmit} noValidate className={compact ? 'space-y-2.5' : 'space-y-3'}>
       <AuthMethodToggle value={method} onChange={(next) => { setMethod(next); setError('') }} />
       {error && <div className="space-y-2">
         <Alert variant="error" title="Registration error">{error}</Alert>
@@ -206,7 +206,7 @@ export function SignupForm({ onSuccess, compact = false }: SignupFormProps) {
           By creating an account, you agree to keep your travel information accurate.
         </p>
       )}
-      <Button type="submit" fullWidth size={compact ? undefined : 'lg'} loading={loading} className="mx-auto !flex !h-10 !w-auto min-w-[170px] !rounded-full !bg-[var(--green-dark)] !px-8 text-[13px] font-extrabold uppercase tracking-wide !text-white !shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:!bg-[var(--green-2)] focus-visible:!ring-[var(--green-2)]">
+      <Button type="submit" fullWidth size={compact ? undefined : 'lg'} loading={loading} className={`mx-auto !flex !h-10 ${compact ? '!w-full' : '!w-auto'} min-w-[170px] !rounded-full !bg-[var(--green-dark)] !px-8 text-[13px] font-extrabold uppercase tracking-wide !text-white !shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:!bg-[var(--green-2)] focus-visible:!ring-[var(--green-2)]`}>
         Create account
       </Button>
     </form>

@@ -2,7 +2,8 @@ import { useMemo, useState } from 'react'
 import type { Hotel, HotelFiltersState, HotelSortOption } from '@/types/hotels'
 import { getHotelStartingPrice } from '@/lib/hotelUtils'
 
-export const DEFAULT_HOTEL_PRICE_MAX = 25000
+/** priceRange[1] at this value means "no price filter"; the real slider range comes from `priceBounds`. */
+export const DEFAULT_HOTEL_PRICE_MAX = Number.MAX_SAFE_INTEGER
 
 export const DEFAULT_HOTEL_FILTERS: HotelFiltersState = {
   priceRange: [0, DEFAULT_HOTEL_PRICE_MAX],
@@ -90,21 +91,43 @@ export function useHotelFilters(matchedHotels: Hotel[]) {
     setFilters(DEFAULT_HOTEL_FILTERS)
   }
 
-  const hasActiveFilters =
-    filters.starRating.length > 0 ||
-    filters.guestRatingMin !== null ||
-    filters.propertyType.length > 0 ||
-    filters.amenities.length > 0 ||
-    filters.mealPlan.length > 0 ||
-    filters.refundable !== null ||
-    filters.priceRange[0] > 0 ||
-    filters.priceRange[1] < DEFAULT_HOTEL_PRICE_MAX
+  const priceBounds = useMemo(() => {
+    if (matchedHotels.length === 0) return { min: 0, max: 0 }
+    const prices = matchedHotels.map(getHotelStartingPrice)
+    return {
+      min: Math.floor(Math.min(...prices) / 500) * 500,
+      max: Math.ceil(Math.max(...prices) / 500) * 500,
+    }
+  }, [matchedHotels])
+
+  const activeFilterCount =
+    filters.starRating.length +
+    filters.propertyType.length +
+    filters.amenities.length +
+    filters.mealPlan.length +
+    (filters.guestRatingMin !== null ? 1 : 0) +
+    (filters.refundable !== null ? 1 : 0) +
+    (filters.priceRange[1] < priceBounds.max ? 1 : 0)
+  const hasActiveFilters = activeFilterCount > 0
+
+  // Highlights for the sort tabs, from the currently filtered hotels.
+  const highlights = useMemo(() => {
+    if (filteredHotels.length === 0) return null
+    const by = (fn: (a: Hotel, b: Hotel) => number) => [...filteredHotels].sort(fn)[0]
+    return {
+      cheapest: by((a, b) => getHotelStartingPrice(a) - getHotelStartingPrice(b)),
+      topRated: by((a, b) => b.guestRating - a.guestRating),
+    }
+  }, [filteredHotels])
 
   return {
     filters,
     updateFilter,
     resetFilters,
     hasActiveFilters,
+    activeFilterCount,
+    priceBounds,
+    highlights,
     sortOption,
     setSortOption,
     results,

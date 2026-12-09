@@ -80,7 +80,7 @@ export function LoginForm({ onSuccess, onNavigate, compact = false }: LoginFormP
 
   if (method === 'otp') {
     return (
-      <div className={compact ? 'space-y-3' : 'space-y-4'}>
+      <div className={compact ? 'space-y-2.5' : 'space-y-4'}>
         <AuthMethodToggle value={method} onChange={(next) => { setMethod(next); setError('') }} />
         {error && <Alert variant="error" title="Login error">{error}</Alert>}
         <PhoneOtpForm purpose="login" compact={compact} onSuccess={finish} />
@@ -93,7 +93,7 @@ export function LoginForm({ onSuccess, onNavigate, compact = false }: LoginFormP
   }
 
   return (
-    <form onSubmit={handleSubmit} noValidate className={compact ? 'space-y-3' : 'space-y-4'}>
+    <form onSubmit={handleSubmit} noValidate className={compact ? 'space-y-2.5' : 'space-y-4'}>
       <AuthMethodToggle value={method} onChange={(next) => { setMethod(next); setError('') }} />
       {error && <Alert variant="error" title="Login error">{error}</Alert>}
       <Input
@@ -131,7 +131,7 @@ export function LoginForm({ onSuccess, onNavigate, compact = false }: LoginFormP
           <a href="/forgot-password" onClick={onNavigate}>Forgot password?</a>
         </Button>
       </div>
-      <Button type="submit" fullWidth size={compact ? undefined : 'lg'} loading={loading} className="mx-auto !flex !h-10 !w-auto min-w-[170px] !rounded-full !bg-[var(--green-dark)] !px-8 text-[13px] font-extrabold uppercase tracking-wide !text-white !shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:!bg-[var(--green-2)] focus-visible:!ring-[var(--green-2)]">
+      <Button type="submit" fullWidth size={compact ? undefined : 'lg'} loading={loading} className={`mx-auto !flex !h-10 ${compact ? '!w-full' : '!w-auto'} min-w-[170px] !rounded-full !bg-[var(--green-dark)] !px-8 text-[13px] font-extrabold uppercase tracking-wide !text-white !shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:!bg-[var(--green-2)] focus-visible:!ring-[var(--green-2)]`}>
         Sign in
       </Button>
       <div className="relative py-1 text-center text-xs text-[var(--color-text-secondary)] before:absolute before:left-0 before:right-0 before:top-1/2 before:border-t before:border-[var(--color-border)]">

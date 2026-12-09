@@ -121,12 +121,12 @@ export function PhoneOtpForm({ purpose, onSuccess, compact = false }: PhoneOtpFo
       country={country}
       onCountryChange={(next) => { setCountry(next); setError('') }}
       disabled={step === 'code'}
-      autoFocus={step === 'details'}
+      autoFocus={!compact && step === 'details'}
     />
   )
 
   return (
-    <form onSubmit={onSubmit} noValidate className={compact ? 'space-y-3' : 'space-y-4'}>
+    <form onSubmit={onSubmit} noValidate className={compact ? 'space-y-2.5' : 'space-y-4'}>
       <div id={RECAPTCHA_ID} />
       {error && <Alert variant="error" title={isSignup ? 'Sign-up error' : 'Login error'}>{error}</Alert>}
       {notice && !error && <Alert variant="info">{notice}</Alert>}
@@ -137,7 +137,7 @@ export function PhoneOtpForm({ purpose, onSuccess, compact = false }: PhoneOtpFo
           <button
             type="submit"
             disabled={!phoneReady || loading}
-            className={`mx-auto flex h-10 min-w-[170px] items-center justify-center gap-2 rounded-full px-8 text-[13px] font-extrabold uppercase tracking-wide transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 ${
+            className={`mx-auto flex h-10 min-w-[170px] items-center justify-center gap-2 rounded-full px-8 text-[13px] font-extrabold uppercase tracking-wide transition-colors ${compact ? 'w-full' : 'w-auto'} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 ${
               phoneReady
                 ? 'bg-[var(--green-dark)] text-white shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:bg-[var(--green-2)]'
                 : 'cursor-not-allowed bg-neutral-200 text-white'
@@ -161,7 +161,7 @@ export function PhoneOtpForm({ purpose, onSuccess, compact = false }: PhoneOtpFo
             autoFocus
             required
           />
-          <Button type="submit" fullWidth size={compact ? undefined : 'lg'} loading={loading} className="mx-auto !flex !h-10 !w-auto min-w-[170px] !rounded-full !bg-[var(--green-dark)] !px-8 text-[13px] font-extrabold uppercase tracking-wide !text-white !shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:!bg-[var(--green-2)] focus-visible:!ring-[var(--green-2)]">
+          <Button type="submit" fullWidth size={compact ? undefined : 'lg'} loading={loading} className={`mx-auto !flex !h-10 ${compact ? '!w-full' : '!w-auto'} min-w-[170px] !rounded-full !bg-[var(--green-dark)] !px-8 text-[13px] font-extrabold uppercase tracking-wide !text-white !shadow-[0_8px_20px_-12px_rgba(6,59,36,0.8)] hover:!bg-[var(--green-2)] focus-visible:!ring-[var(--green-2)]`}>
             {isSignup ? 'Verify & create account' : 'Verify & sign in'}
           </Button>
           <div className="flex items-center justify-between text-xs">

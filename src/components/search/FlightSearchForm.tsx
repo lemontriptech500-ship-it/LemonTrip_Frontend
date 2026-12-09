@@ -71,14 +71,34 @@ const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', '
  * fares, quick tools, search button straddling the card's bottom edge).
  * default        → compact form used on /flights and in Modify Search.
  */
-export function FlightSearchForm({ variant = 'default' }: { variant?: 'hero' | 'default' }) {
+export interface FlightSearchInitialValues {
+  from?: string
+  to?: string
+  departureDate?: string
+  returnDate?: string
+}
+
+/**
+ * variant="bar" → single-row search bar for the results page (search button inline).
+ * initialValues pre-fill the form from the current URL; remount with a `key` when they change.
+ */
+export function FlightSearchForm({
+  variant = 'default',
+  initialValues,
+}: {
+  variant?: 'hero' | 'default' | 'bar'
+  initialValues?: FlightSearchInitialValues
+}) {
   const hero = variant === 'hero'
+  const bar = variant === 'bar'
   const router = useRouter()
-  const [tripType, setTripType] = useState<'oneway' | 'roundtrip'>('roundtrip')
-  const [fromCity, setFromCity] = useState('')
-  const [toCity, setToCity] = useState('')
-  const [departureDate, setDepartureDate] = useState('')
-  const [returnDate, setReturnDate] = useState('')
+  const [tripType, setTripType] = useState<'oneway' | 'roundtrip'>(
+    initialValues?.departureDate && !initialValues.returnDate ? 'oneway' : 'roundtrip'
+  )
+  const [fromCity, setFromCity] = useState(initialValues?.from ?? '')
+  const [toCity, setToCity] = useState(initialValues?.to ?? '')
+  const [departureDate, setDepartureDate] = useState(initialValues?.departureDate ?? '')
+  const [returnDate, setReturnDate] = useState(initialValues?.returnDate ?? '')
   const [travel, setTravel] = useState('1-economy')
   const [fare, setFare] = useState<string>('regular')
 
@@ -208,7 +228,7 @@ export function FlightSearchForm({ variant = 'default' }: { variant?: 'hero' | '
             )
           })}
         </div>
-        <div className="hidden items-center gap-4 md:flex">
+        <div className={`hidden items-center gap-4 ${bar ? '' : 'md:flex'}`}>
           <span className="text-[14px] font-medium text-neutral-700">Book Domestic &amp; International Flights</span>
           {hero && (
             <Link
@@ -224,7 +244,7 @@ export function FlightSearchForm({ variant = 'default' }: { variant?: 'hero' | '
       </div>
 
       {/* Fields: one bordered group on desktop, separate boxes on mobile */}
-      <div className="grid grid-cols-2 items-stretch gap-2.5 lg:grid-cols-[1.25fr_1.25fr_1fr_1fr_1fr] lg:gap-0 lg:rounded-xl lg:border lg:border-neutral-200 lg:bg-white">
+      <div className={`grid grid-cols-2 items-stretch gap-2.5 ${bar ? 'lg:grid-cols-[1.25fr_1.25fr_1fr_1fr_1fr_auto]' : 'lg:grid-cols-[1.25fr_1.25fr_1fr_1fr_1fr]'} lg:gap-0 lg:rounded-xl lg:border lg:border-neutral-200 lg:bg-white`}>
         {/* FROM */}
         <div className={`${fieldBoxClass} max-sm:col-span-1`}>
           <label className={fieldLabelClass}>From</label>
@@ -322,6 +342,16 @@ export function FlightSearchForm({ variant = 'default' }: { variant?: 'hero' | '
             ))}
           </select>
         </div>
+
+        {bar && (
+          <button
+            type="submit"
+            className="col-span-2 flex min-h-[3.5rem] items-center justify-center gap-2 rounded-xl bg-[var(--yellow)] px-8 text-[15px] font-extrabold text-[var(--green-dark)] transition-colors hover:bg-[var(--color-primary-hover)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2 lg:col-span-1 lg:m-1.5 lg:rounded-lg"
+          >
+            <Search size={18} aria-hidden="true" />
+            Update search
+          </button>
+        )}
       </div>
 
       {hero && (
@@ -395,7 +425,7 @@ export function FlightSearchForm({ variant = 'default' }: { variant?: 'hero' | '
       )}
 
       {/* Search — centered pill. In the hero card it straddles the bottom edge. */}
-      <div className={hero ? 'relative mt-4 h-6' : 'mt-5 flex justify-center'}>
+      {!bar && <div className={hero ? 'relative mt-4 h-6' : 'mt-5 flex justify-center'}>
         <button
           type="submit"
           className={`flex h-12 items-center justify-center gap-2 rounded-full bg-[var(--green-dark)] px-12 text-[16px] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-10px_rgba(6,59,36,0.8)] ring-4 ring-white transition-all hover:bg-[var(--green-2)] focus-visible:outline-none focus-visible:ring-[var(--yellow)] ${
@@ -407,7 +437,7 @@ export function FlightSearchForm({ variant = 'default' }: { variant?: 'hero' | '
           <Search size={19} aria-hidden="true" />
           Search
         </button>
-      </div>
+      </div>}
     </form>
   )
 }
