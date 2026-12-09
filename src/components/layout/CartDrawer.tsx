@@ -91,7 +91,7 @@ export function CartDrawer() {
         </div>
 
         {items.length > 0 && (
-          <div className="p-5 border-t border-[var(--color-border)] bg-[var(--color-surface-secondary)]">
+          <div className="border-t border-[var(--color-border)] bg-[var(--color-surface-secondary)] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:p-5">
             <div className="flex justify-between items-center mb-4">
               <span className="text-body text-[var(--color-text-secondary)]">Total</span>
               <span className="text-lg font-bold text-[var(--color-text-primary)]">{formatCurrency(totalPrice())}</span>

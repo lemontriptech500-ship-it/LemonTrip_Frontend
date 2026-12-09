@@ -20,7 +20,7 @@ export default function CartPage() {
           <p className="text-body text-[var(--color-text-secondary)] max-w-md">
             Browse our travel options and add items to your cart to get started.
           </p>
-          <div className="flex gap-3 mt-2">
+          <div className="mt-2 flex flex-wrap justify-center gap-3">
             <Button asChild>
               <Link href="/flights">Browse Flights</Link>
             </Button>
@@ -118,7 +118,7 @@ export default function CartPage() {
         </div>
 
         <div className="lg:col-span-1">
-          <div className="offer-surface p-4 sm:p-5 sticky top-24">
+          <div className="offer-surface p-4 sm:p-5 lg:sticky lg:top-[calc(var(--site-header-height)+1rem)]">
             <h3 className="text-h3 mb-5">Order Summary</h3>
 
             <div className="space-y-3 mb-5">

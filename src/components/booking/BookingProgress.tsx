@@ -46,13 +46,13 @@ export function BookingProgress({
 
   return (
     <div className={cn("w-full py-4", className)}>
-      <div className="flex items-center justify-between relative">
+      <div className="relative flex items-start justify-between gap-1">
         {/* Background Track */}
-        <div className="absolute left-0 top-1/2 -translate-y-1/2 w-full h-1 bg-[var(--color-surface-secondary)] z-0 rounded-full" />
+        <div className="absolute left-0 top-4 -translate-y-1/2 w-full h-1 bg-[var(--color-surface-secondary)] z-0 rounded-full" />
         
         {/* Active Track */}
         <div 
-          className="absolute left-0 top-1/2 -translate-y-1/2 h-1 bg-[var(--green-2)] z-0 transition-all duration-300 rounded-full"
+          className="absolute left-0 top-4 -translate-y-1/2 h-1 bg-[var(--green-2)] z-0 transition-all duration-300 rounded-full"
           style={{ width: `${steps.length > 1 ? (currentIndex / (steps.length - 1)) * 100 : 0}%` }}
         />
 
@@ -61,7 +61,7 @@ export function BookingProgress({
           const isActive = index === currentIndex;
 
           return (
-            <div key={step.id} className="relative z-10 flex flex-col items-center gap-2">
+            <div key={step.id} className="relative z-10 flex min-w-0 flex-1 flex-col items-center gap-2">
               <div 
                 className={cn(
                   "w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors duration-300 border-2",
@@ -73,7 +73,7 @@ export function BookingProgress({
                 {isCompleted ? <Check size={16} /> : (index + 1)}
               </div>
               <span className={cn(
-                "max-w-[4.5rem] text-center text-[10px] font-medium leading-tight sm:max-w-none sm:whitespace-nowrap sm:text-xs",
+                "max-w-full break-words text-center text-[10px] font-medium leading-tight sm:max-w-none sm:whitespace-nowrap sm:text-xs",
                 isCompleted ? "text-[var(--color-text-primary)]" :
                 isActive ? "font-bold text-[var(--color-secondary)]" :
                 "text-[var(--color-text-muted)]"

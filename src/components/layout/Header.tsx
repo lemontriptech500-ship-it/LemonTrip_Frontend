@@ -40,7 +40,7 @@ export function Header() {
         'pointer-events-none absolute inset-0 transition-[background-color,box-shadow] duration-300 motion-reduce:transition-none',
         scrolled || !overlay ? 'bg-[#042b1d] shadow-[0_3px_8px_-4px_rgba(4,43,29,0.25)]' : 'bg-gradient-to-b from-[#021810]/90 to-[#042b1d]/45'
       )} />
-      <Container className="site-header-utility relative flex items-center justify-between gap-3">
+      <Container className="site-header-utility relative flex items-center justify-between gap-2 sm:gap-3">
         <Link href="/" className="inline-flex h-11 w-28 shrink-0 items-center rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--yellow)] sm:w-[132px]" aria-label={`${SITE_NAME} â€” Go to homepage`}>
           <Image src="/lemontrip_logo_new.png" alt="LemonTrip" width={999} height={378} sizes="(max-width: 639px) 112px, 132px" className="h-full w-full object-contain" priority />
         </Link>

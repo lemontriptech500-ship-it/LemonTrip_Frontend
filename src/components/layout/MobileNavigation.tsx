@@ -55,11 +55,11 @@ export function MobileNavigation() {
       <div className="absolute inset-0 bg-[#031f18]/60 backdrop-blur-sm" onClick={close} aria-hidden="true" />
       <div ref={drawer} id="mobile-navigation" role="dialog" aria-modal="true" aria-label="Navigation menu" className="absolute right-0 top-0 flex h-dvh w-[min(90vw,380px)] flex-col bg-white text-[var(--green-dark)] shadow-2xl">
         <div className="flex items-center justify-between border-b border-[var(--color-border)] px-5 py-4">
-          <span className="font-heading text-3xl font-semibold">Your next adventure</span>
+          <span className="font-heading text-xl font-bold text-black">Explore LemonTrip</span>
           <button type="button" onClick={close} aria-label="Close mobile menu" className="grid h-11 w-11 shrink-0 place-items-center rounded-full hover:bg-[var(--color-background-soft)]"><X size={22} aria-hidden="true" /></button>
         </div>
         <nav aria-label="Mobile navigation" className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain p-4">
-          <Link href="/trip-planner" onClick={close} aria-current={active('/trip-planner') ? 'page' : undefined} className="mb-3 flex min-h-14 items-center gap-3 rounded-2xl bg-[var(--yellow)] px-4 text-sm font-bold"><Sparkles size={19} aria-hidden="true" /> Plan with AI <ArrowUpRight size={18} className="ml-auto" aria-hidden="true" /></Link>
+          <Link href="/trip-planner" onClick={close} aria-current={active('/trip-planner') ? 'page' : undefined} className="mb-3 flex min-h-14 items-center gap-3 rounded-2xl bg-[var(--color-accent-soft)] px-4 text-sm font-bold text-[var(--green-dark)]"><Sparkles size={19} aria-hidden="true" /> Plan with AI <ArrowUpRight size={18} className="ml-auto" aria-hidden="true" /></Link>
           {NAV_ITEMS.filter((item) => item.href !== '/trip-planner').map((item) => <Link key={item.href} href={item.href} onClick={close} aria-current={active(item.href) ? 'page' : undefined} className={cn('flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold transition hover:bg-[var(--color-background-soft)]', active(item.href) && 'bg-[var(--color-background-soft)] text-[var(--green-2)] ring-1 ring-[var(--color-border)]')}>{item.label}</Link>)}
           {[{ href: '/wishlist', label: 'Wishlist' }, { href: '/contact', label: 'Contact & Help' }].map((item) => <Link key={item.href} href={item.href} onClick={close} aria-current={active(item.href) ? 'page' : undefined} className={cn('flex min-h-11 items-center rounded-xl px-4 text-sm font-semibold hover:bg-[var(--color-background-soft)]', active(item.href) && 'bg-[var(--color-background-soft)] text-[var(--green-2)]')}>{item.label}</Link>)}
         </nav>

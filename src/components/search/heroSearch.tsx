@@ -77,7 +77,7 @@ export function HeroSearchButton() {
     <div className="relative mt-4 h-6">
       <button
         type="submit"
-        className="absolute left-1/2 top-0 flex h-12 w-[calc(100%-2rem)] -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-[var(--green-dark)] px-12 text-[16px] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-10px_rgba(6,59,36,0.8)] ring-4 ring-white transition-all hover:bg-[var(--green-2)] focus-visible:outline-none focus-visible:ring-[var(--yellow)] sm:w-auto sm:min-w-[260px]"
+        className="absolute left-1/2 top-0 flex h-12 w-[min(12rem,calc(100%-2rem))] -translate-x-1/2 items-center justify-center gap-2 rounded-full bg-[var(--green-dark)] px-12 text-[16px] font-extrabold uppercase tracking-[0.06em] text-white shadow-[0_10px_24px_-10px_rgba(6,59,36,0.8)] ring-4 ring-white transition-all hover:bg-[var(--green-2)] focus-visible:outline-none focus-visible:ring-[var(--yellow)] sm:w-auto sm:min-w-[260px]"
       >
         <Search size={19} aria-hidden="true" />
         Search

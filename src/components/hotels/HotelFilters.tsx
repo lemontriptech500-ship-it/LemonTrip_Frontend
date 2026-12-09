@@ -246,17 +246,17 @@ export function HotelMobileFilters({ isOpen, onClose, resultCount, ...filterProp
   return (
     <div className="fixed inset-0 z-[100] lg:hidden">
       <button type="button" className="absolute inset-0 bg-[rgba(16,35,26,0.5)] backdrop-blur-sm" aria-label="Close filters" onClick={onClose} />
-      <div role="dialog" aria-modal="true" aria-labelledby="hotel-mobile-filters-title" className="absolute inset-x-0 bottom-0 flex max-h-[88vh] flex-col rounded-t-[var(--radius-2xl)] bg-[var(--color-background)] shadow-2xl">
+      <div role="dialog" aria-modal="true" aria-labelledby="hotel-mobile-filters-title" className="absolute inset-x-0 bottom-0 flex max-h-[88dvh] flex-col rounded-t-[var(--radius-2xl)] bg-[var(--color-background)] shadow-2xl">
         <div className="flex items-center justify-between px-5 pb-2 pt-4">
           <h2 id="hotel-mobile-filters-title" className="text-base font-extrabold text-[var(--color-text-primary)]">Filters</h2>
           <button ref={closeButtonRef} type="button" onClick={onClose} aria-label="Close" className="flex h-9 w-9 items-center justify-center rounded-full hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)]">
             <X size={18} />
           </button>
         </div>
-        <div className="min-h-0 flex-1 overflow-y-auto px-3 pb-3">
+        <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-3 pb-3">
           <HotelFilters {...filterProps} />
         </div>
-        <div className="flex gap-3 border-t border-[var(--color-border)] bg-white p-3">
+        <div className="flex gap-3 border-t border-[var(--color-border)] bg-white p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <button type="button" onClick={filterProps.resetFilters} disabled={!filterProps.hasActiveFilters} className={cn('h-11 rounded-[var(--radius-md)] border border-[var(--color-border-strong)] px-5 text-sm font-bold', !filterProps.hasActiveFilters && 'opacity-40')}>
             Clear
           </button>

@@ -58,7 +58,7 @@ export function CabBookingPanel({ cab }: { cab: CabOption }) {
   }
 
   return (
-    <Card className="sticky top-24 p-5 shadow-[var(--shadow-md)] sm:p-6">
+    <Card className="lg:sticky lg:top-[calc(var(--site-header-height)+1rem)] p-5 shadow-[var(--shadow-md)] sm:p-6">
       <p className="text-xs font-bold uppercase tracking-[0.16em] text-[var(--green-2)]">Book your ride</p>
       <h2 className="mt-1 text-xl font-bold text-[var(--green-dark)]">{cab.name}</h2>
       <BookingProgress currentStep={step} steps={STEPS} className="py-5" />
