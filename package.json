@@ -23,6 +23,14 @@
     "tailwind-merge": "^2.3.0",
     "zustand": "^5.0.15"
   },
+  "overrides": {
+    "@firebase/firestore": {
+      "@grpc/grpc-js": "1.13.7"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "9.0.9"
+    }
+  },
   "devDependencies": {
     "@types/node": "^20",
     "@types/react": "^19",
