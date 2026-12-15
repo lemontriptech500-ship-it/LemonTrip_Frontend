@@ -19,17 +19,45 @@ export const MAX_CONTENT_WIDTH = '1280px'
 // framework-agnostic. Header component maps these with icon imports.
 export const NAV_ITEMS = [
   { label: 'Home', href: '/' },
-  { label: 'Flights', href: '/flights' },
-  { label: 'Hotels', href: '/hotels' },
-  { label: 'Buses', href: '/buses' },
-  { label: 'Cabs', href: '/cabs' },
-  { label: 'Trains', href: '/trains' },
-  { label: 'Tours & Packages', href: '/packages' },
-  { label: 'AI Trip Planner', href: '/trip-planner' },
-  { label: 'Services', href: '/services' },
-  { label: 'Visa Services', href: '/visa' },
-  { label: 'Offers', href: '/offers' },
-  { label: 'Blog', href: '/blog' },
+  { label: 'Explore', href: '/services' },
+  { label: 'My Trip', href: '/bookings' },
+  { label: 'Wallet', href: '/wallet' },
+  { label: 'FAQ', href: '/faq' },
+] as const
+
+export const EXPLORE_NAV_GROUPS = [
+  {
+    label: 'Travel & stays',
+    links: [
+      { label: 'Flights', href: '/flights' },
+      { label: 'Hotels', href: '/hotels' },
+      { label: 'Trains', href: '/trains' },
+      { label: 'Buses', href: '/buses' },
+      { label: 'Cabs', href: '/cabs' },
+    ],
+  },
+  {
+    label: 'Plan a trip',
+    links: [
+      { label: 'Holiday packages', href: '/packages' },
+      { label: 'AI trip planner', href: '/trip-planner' },
+    ],
+  },
+  {
+    label: 'Travel essentials',
+    links: [
+      { label: 'Visa services', href: '/visa' },
+      { label: 'Offers', href: '/offers' },
+      { label: 'Travel stories', href: '/blog' },
+    ],
+  },
+  {
+    label: 'Help & support',
+    links: [
+      { label: 'Contact & help', href: '/contact' },
+      { label: 'Travel insurance', href: '/contact' },
+    ],
+  },
 ] as const
 
 // --- Footer navigation groups ---

@@ -1,43 +1,70 @@
 'use client'
 
-import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { Plane, Building2, TrainFront, BusFront, CarFront, Palmtree, BookOpenCheck, MapPin, BadgePercent, BookOpenText, ConciergeBell, Headset } from 'lucide-react'
+import { ChevronDown } from 'lucide-react'
+import { EXPLORE_NAV_GROUPS, NAV_ITEMS } from '@/constants'
 import { cn } from '@/lib/utils'
 
-const services = [
-  { label: 'Flights', href: '/flights', icon: Plane },
-  { label: 'Hotels', href: '/hotels', icon: Building2 },
-  { label: 'Trains', href: '/trains', icon: TrainFront },
-  { label: 'Buses', href: '/buses', icon: BusFront },
-  { label: 'Cabs', href: '/cabs', icon: CarFront },
-  { label: 'Holidays', href: '/packages', icon: Palmtree },
-  { label: 'Visa', href: '/visa', icon: BookOpenCheck },
-  { label: 'AI Trip Planner', shortLabel: 'AI Planner', href: '/trip-planner', icon: MapPin },
-  { label: 'Offers', href: '/offers', icon: BadgePercent }, { label: 'Travel Stories', href: '/blog', icon: BookOpenText },
-  { label: 'Services', href: '/services', icon: ConciergeBell }, { label: 'Contact & Help', href: '/contact', icon: Headset },
-]
-
-/** Service navigation stays visible on phones and scrolls to the current category. */
 export function DesktopNavigation() {
   const pathname = usePathname()
-  const strip = useRef<HTMLElement>(null)
   const isActive = (href: string) => pathname === href || pathname.startsWith(`${href}/`)
-  useEffect(() => {
-    const active = strip.current?.querySelector<HTMLElement>('[aria-current="page"]')
-    if (active && strip.current) strip.current.scrollTo({ left: active.offsetLeft - strip.current.clientWidth / 2 + active.offsetWidth / 2 })
-  }, [pathname])
-  const itemClass = 'service-navigation-item group relative flex shrink-0 flex-col items-center justify-center gap-1 whitespace-nowrap px-2.5 text-xs font-semibold transition-colors hover:bg-[var(--color-background-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[var(--green-2)] xl:flex-1 xl:text-sm'
+  const isExploreActive = pathname === '/services' || EXPLORE_NAV_GROUPS.some((group) =>
+    group.links.some((link) => isActive(link.href))
+  )
+  const itemClass = 'shrink-0 whitespace-nowrap rounded-full px-2 py-2 text-[11px] font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-2)] xl:px-2.5 xl:text-xs'
 
-  return <nav ref={strip} aria-label="Travel services" className="service-navigation relative flex items-stretch border border-[var(--color-border)] bg-white text-[var(--green-dark)] shadow-[0_4px_10px_-6px_rgba(0,0,0,0.24)] md:rounded-2xl">
-    {services.map(({ href, label, shortLabel, icon: Icon }) => <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={cn(itemClass, isActive(href) ? 'bg-[var(--color-background-soft)] text-[var(--green-2)]' : 'text-[var(--green-dark)]/75', href === '/trip-planner' && !isActive(href) && 'text-[var(--green-2)]')}>
-      <span className={cn('flex h-7 w-7 items-center md:h-9 md:w-9 justify-center rounded-xl', isActive(href) ? 'bg-[#e5f0eb]' : 'bg-[#f1f3f2]')} aria-hidden="true">
-        <Icon className={cn('service-navigation-icon', isActive(href) ? 'text-[var(--green-dark)]' : 'text-[#343a37]')} strokeWidth={1.8} />
-      </span>
-      <span className={shortLabel ? 'hidden lg:inline' : undefined}>{label}</span>
-      {shortLabel && <span className="lg:hidden">{shortLabel}</span>}
-      {isActive(href) && <span aria-hidden="true" className="absolute inset-x-4 bottom-0 h-1 rounded-t-full bg-[var(--yellow)]" />}
-    </Link>)}
+  return <nav aria-label="Main navigation" className="hidden min-w-0 flex-1 items-center justify-center gap-0.5 text-[var(--green-dark)] lg:flex xl:gap-1">
+    {NAV_ITEMS.map(({ href, label }) => label === 'Explore' ? (
+      <details key={href} className="group relative">
+        <summary className={cn(
+          itemClass,
+          'inline-flex cursor-pointer list-none items-center gap-1 [&::-webkit-details-marker]:hidden',
+          isExploreActive ? 'bg-[var(--green-dark)] text-white' : 'text-[var(--green-dark)] hover:bg-[#eaf4ee]',
+        )}>
+          Explore
+          <ChevronDown size={13} aria-hidden="true" className="transition-transform group-open:rotate-180" />
+        </summary>
+        <div className="absolute left-1/2 top-full z-[70] mt-2 w-[min(38rem,calc(100vw-2rem))] -translate-x-1/2 rounded-2xl border border-[var(--color-border)] bg-white p-5 text-[var(--green-dark)] shadow-[0_20px_50px_-24px_rgba(4,45,27,0.5)]">
+          <Link
+            href="/services"
+            className="mb-4 inline-flex min-h-10 items-center gap-2 rounded-lg bg-[var(--color-background-soft)] px-3 text-xs font-bold text-[var(--green-dark)] transition-colors hover:bg-[var(--color-accent-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--green-2)]"
+          >
+            Explore all services
+            <span aria-hidden="true">→</span>
+          </Link>
+          <div className="grid grid-cols-2 gap-x-6 gap-y-5">
+            {EXPLORE_NAV_GROUPS.map((group) => (
+              <section key={group.label} aria-label={group.label}>
+                <h2 className="mb-2 text-[10px] font-bold uppercase tracking-[0.14em] text-[var(--color-text-muted)]">
+                  {group.label}
+                </h2>
+                <ul className="space-y-0.5">
+                  {group.links.map((link) => (
+                    <li key={`${link.label}-${link.href}`}>
+                      <Link
+                        href={link.href}
+                        aria-current={isActive(link.href) ? 'page' : undefined}
+                        onClick={(event) => event.currentTarget.closest('details')?.removeAttribute('open')}
+                        className={cn(
+                          'flex min-h-9 items-center rounded-lg px-2.5 text-xs font-semibold transition-colors hover:bg-[var(--color-background-soft)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--green-2)]',
+                          isActive(link.href) && 'bg-[var(--color-background-soft)] text-[var(--green-2)]',
+                        )}
+                      >
+                        {link.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))}
+          </div>
+        </div>
+      </details>
+    ) : (
+      <Link key={href} href={href} aria-current={isActive(href) ? 'page' : undefined} className={cn(itemClass, isActive(href) ? 'bg-[var(--green-dark)] text-white' : 'text-[var(--green-dark)] hover:bg-[#eaf4ee]')}>
+        {label}
+      </Link>
+    ))}
   </nav>
 }
