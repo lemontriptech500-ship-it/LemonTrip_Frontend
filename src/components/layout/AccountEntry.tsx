@@ -32,32 +32,32 @@ export function AccountEntry() {
 
   // Avoid a flash of the wrong state before the persisted store rehydrates
   if (!hasHydrated) {
-    return <div className="hidden h-11 w-[72px] md:block" aria-hidden="true" />
+    return <div className="hidden h-10 w-[72px] lg:block" aria-hidden="true" />
   }
 
   if (!isAuthenticated || !user) {
     return (
-      <div className="hidden items-center gap-2 md:flex">
+      <div className="hidden items-center gap-2 lg:flex">
         <button
           type="button"
           onClick={() => openAuthModal('signin')}
-          className="inline-flex h-11 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-white/30 px-4 text-sm font-semibold text-white transition hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--yellow)]"
+          className="inline-flex h-10 shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[var(--green-dark)] px-4 text-sm font-semibold text-white transition hover:bg-[var(--green-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--green-2)]"
         >
-          Login/Create Account
+          Login / Sign Up
         </button>
       </div>
     )
   }
 
   return (
-    <div className="relative hidden md:block" ref={containerRef}>
+    <div className="relative hidden lg:block" ref={containerRef}>
       <button
         type="button"
         onClick={() => setIsOpen((current) => !current)}
         aria-haspopup="true"
         aria-expanded={isOpen}
         aria-label="Account menu"
-        className="inline-flex h-11 w-11 items-center justify-center overflow-hidden rounded-full border border-white/70 bg-white/10 text-white backdrop-blur-sm"
+        className="inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-[var(--color-border)] bg-white text-[var(--green-dark)]"
       >
         {user.avatar ? (
           // eslint-disable-next-line @next/next/no-img-element

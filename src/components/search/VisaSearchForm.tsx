@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Globe, ArrowRight } from 'lucide-react'
 import { Input, Button, Select } from '@/components/ui'
 import { buildSearchUrl } from '@/lib/searchParams'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 /**
  * VisaSearchForm
@@ -21,6 +22,7 @@ export function VisaSearchForm() {
     e.preventDefault()
     const formData = new FormData(e.currentTarget as HTMLFormElement)
     const url = buildSearchUrl('/visa', formData)
+    trackAnalyticsEvent('visa_search')
     router.push(url)
   }
 

@@ -8,6 +8,7 @@ import { createRazorpayTravelOrder, verifyRazorpayTravelPayment, payWithWallet, 
 import { createRazorpayHotelOrder, verifyRazorpayHotelPayment } from '@/services/hotelService'
 import { WalletPaymentForm } from './WalletPaymentForm'
 import { validateCoupon } from '@/services/couponService'
+import { isConfirmedPaymentStatus, trackAnalyticsEvent, trackRazorpayPurchase } from '@/lib/analytics'
 
 declare global {
   interface Window {
@@ -99,6 +100,7 @@ export function TravelRazorpayCheckout({
       return
     }
 
+    trackAnalyticsEvent('booking_attempt', { item_type: itemType })
     setProcessing(true)
     try {
       await loadRazorpayScript()
@@ -121,6 +123,15 @@ export function TravelRazorpayCheckout({
             const verified = itemType === 'hotel'
               ? await verifyRazorpayHotelPayment({ bookingId: order.bookingId, razorpayOrderId: payment.razorpay_order_id, razorpayPaymentId: payment.razorpay_payment_id, razorpaySignature: payment.razorpay_signature })
               : await verifyRazorpayTravelPayment({ bookingId: order.bookingId, itemType: itemType === 'bus' ? 'bus' : itemType === 'train' ? 'train' : 'travel', razorpayOrderId: payment.razorpay_order_id, razorpayPaymentId: payment.razorpay_payment_id, razorpaySignature: payment.razorpay_signature })
+            // Hotel payment verification does not confirm a supplier reservation in this flow.
+            if (itemType !== 'hotel' && isConfirmedPaymentStatus(verified.status)) {
+              trackRazorpayPurchase(
+                verified.bookingReference || order.bookingId || payment.razorpay_payment_id,
+                order.amount,
+                order.currency,
+                itemType,
+              )
+            }
             const query = new URLSearchParams({ itemType })
             if (verified.bookingReference) query.set('bookingReference', verified.bookingReference)
             router.push(itemType === 'hotel' ? `/hotels/${itemId}/confirmation?${query.toString()}` : `/payment-success?${query.toString()}`)
@@ -146,6 +157,7 @@ export function TravelRazorpayCheckout({
       return
     }
 
+    trackAnalyticsEvent('booking_attempt', { item_type: itemType })
     setProcessing(true)
     try {
       const result = await payWithWallet({
@@ -157,6 +169,7 @@ export function TravelRazorpayCheckout({
       })
       
       if (result.status === 'SUCCESS') {
+        // Wallet results do not define amount units or currency, so omit purchase value tracking.
         const query = new URLSearchParams({ itemType, paymentMethod: 'wallet' })
         if (result.bookingReference) query.set('bookingReference', result.bookingReference)
         router.push(`/payment-success?${query.toString()}`)

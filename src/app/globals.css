@@ -4,16 +4,26 @@
 
 .lemontrip-page,
 .lemontrip-overlay {
-  --field-radius: 10px;
-  --card-shadow: var(--offer-card-shadow);
-  --card-radius: var(--offer-card-radius);
-  --card-border: var(--offer-card-border);
+  --field-radius: 12px;
+  --card-shadow: 0 14px 38px -22px rgb(4 45 27 / 42%);
+  --card-radius: 22px;
+  --card-border: rgb(6 59 36 / 12%);
   --action-bg: var(--green-dark);
   --action-fg: var(--white);
   --action-hover: var(--color-secondary-hover);
   --action-active: var(--green);
   --action-focus: var(--green-2);
   --section-gap: clamp(1.25rem, 3vw, 2rem);
+}
+
+main.lemontrip-page {
+  background:
+    radial-gradient(ellipse at 50% -24rem, rgb(250 211 17 / 12%), transparent 42rem),
+    var(--color-background);
+}
+
+main.lemontrip-page h1 {
+  letter-spacing: -0.035em;
 }
 
 @layer components {
@@ -464,29 +474,11 @@
   }
 }
 
-/* Two-row travel navigation: reserve the expanded height to avoid scroll jumps. */
-:root { --site-header-height: 120px; }
+/* Reserve space for the single-row fixed main navigation. */
+:root { --site-header-height: 80px; }
 .site-header-spacer { height: var(--site-header-height); }
-.site-header-utility { height: 60px; transition: height .2s ease; }
-.service-navigation { height: 60px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-.service-navigation::-webkit-scrollbar { display: none; }
-.service-navigation-item { min-width: 76px; }
-.service-navigation-icon { width: 21px; height: 21px; }
-.site-header[data-compact="true"] .site-header-utility { height: 56px; }
-.site-header[data-compact="true"] .service-navigation { height: 54px; }
-@media (min-width: 768px) {
-  :root { --site-header-height: 168px; }
-  .site-header-utility { height: 72px; }
-  .service-navigation { height: 96px; transition: height .2s ease; }
-  .service-navigation-icon { width: 30px; height: 30px; transition: width .2s ease, height .2s ease; }
-  .site-header[data-compact="true"] .site-header-utility { height: 56px; }
-  .site-header[data-compact="true"] .service-navigation { height: 64px; }
-  .site-header[data-compact="true"] .service-navigation-icon { width: 22px; height: 22px; }
-}
-@media (min-width: 1280px) {
-  .service-navigation { overflow: clip; }
-  .service-navigation-item { min-width: 0; }
-}
+.site-header-utility { height: 64px; transition: height .2s ease; }
+@media (min-width: 768px) { .site-header-utility { height: 68px; } }
 @media (prefers-reduced-motion: reduce) {
-  .site-header-utility, .service-navigation, .service-navigation-icon { transition: none; }
+  .site-header-utility { transition: none; }
 }

@@ -9,6 +9,7 @@ import { AuthMethodToggle, type AuthMethod } from '@/components/auth/AuthMethodT
 import { PhoneOtpForm } from '@/components/auth/PhoneOtpForm'
 import { useAuthStore } from '@/store/authStore'
 import * as authService from '@/services/authService'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 interface LoginFormProps {
   /** Called after a successful sign in. If omitted (the /login page), the
@@ -31,6 +32,7 @@ export function LoginForm({ onSuccess, onNavigate, compact = false }: LoginFormP
   const [method, setMethod] = useState<AuthMethod>('otp')
 
   const finish = () => {
+    trackAnalyticsEvent('login')
     if (onSuccess) {
       onSuccess()
       return

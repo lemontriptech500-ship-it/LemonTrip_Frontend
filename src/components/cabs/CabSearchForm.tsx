@@ -34,7 +34,7 @@ export function CabSearchForm({ city = '', category = '' }: { city?: string; cat
           </select>
         </span>
       </label>
-      <Button type="submit" variant="ghost" size="md" icon={<Search size={16} />} className="w-full md:w-auto inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2">Update search</Button>
+      <Button type="submit" variant="ghost" size="md" icon={<Search size={16} />} className="w-full md:w-auto inline-flex min-h-10 items-center justify-center gap-1.5 rounded-md px-2 text-sm font-extrabold uppercase tracking-wide text-[var(--green-dark)] transition-colors hover:text-[var(--green-2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--green-2)] focus-visible:ring-offset-2">Search cabs</Button>
     </form>
   )
 }

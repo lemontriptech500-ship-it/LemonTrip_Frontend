@@ -12,6 +12,7 @@ import {
   normalizeHotelSearchParams,
   validateHotelSearch,
 } from '@/lib/hotelUtils'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 /**
  * HotelSearchForm
@@ -130,6 +131,7 @@ export function HotelSearchForm({ defaults, onSuccess, variant = 'default' }: Ho
       return
     }
 
+    trackAnalyticsEvent('hotel_search')
     router.push(buildHotelSearchUrl(params))
     onSuccess?.()
   }

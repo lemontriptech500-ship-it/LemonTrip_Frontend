@@ -74,17 +74,20 @@ export const FOOTER_NAV = [
     ],
   },
   {
-    heading: 'Services',
+    heading: 'Explore & Help',
     links: [
       { label: 'Visa Services', href: '/visa' },
       { label: 'Offers', href: '/offers' },
       { label: 'Blog', href: '/blog' },
-      { label: 'Contact Us', href: '/contact' },
+      { label: 'FAQ', href: '/faq' },
     ],
   },
   {
     heading: 'Account',
     links: [
+      { label: 'My Trip', href: '/bookings' },
+      { label: 'Wallet', href: '/wallet' },
+      { label: 'Wishlist', href: '/wishlist' },
       { label: 'Login', href: '/login' },
       { label: 'Sign Up', href: '/signup' },
       { label: 'My Profile', href: '/profile' },

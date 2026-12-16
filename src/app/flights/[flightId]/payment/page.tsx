@@ -15,6 +15,7 @@ import { ArrowLeft, Loader2 } from 'lucide-react';
 import { createRazorpayFlightOrder, getFlightById, verifyRazorpayFlightPayment } from '@/services/flightService';
 import { payWithWalletFlight } from '@/services/travelPaymentService';
 import { WalletPaymentForm } from '@/components/booking/WalletPaymentForm';
+import { isConfirmedPaymentStatus, trackAnalyticsEvent, trackRazorpayPurchase } from '@/lib/analytics';
 
 declare global {
   interface Window {
@@ -164,6 +165,7 @@ export default function PaymentPage({ params }: { params: Promise<{ flightId: st
     setMethodError(undefined);
 
     if (isProcessing) return;
+    trackAnalyticsEvent('booking_attempt', { item_type: 'flight' });
     setIsProcessing(true);
     try {
       await loadRazorpayScript();
@@ -193,6 +195,14 @@ export default function PaymentPage({ params }: { params: Promise<{ flightId: st
               razorpayPaymentId: payment.razorpay_payment_id,
               razorpaySignature: payment.razorpay_signature,
             });
+            if (isConfirmedPaymentStatus(verified.status)) {
+              trackRazorpayPurchase(
+                verified.bookingReference || order.bookingId || payment.razorpay_payment_id,
+                order.amount,
+                order.currency,
+                'flight',
+              );
+            }
             const query = new URLSearchParams(searchParams.toString());
             if (verified.bookingReference) query.set('bookingReference', verified.bookingReference);
             router.push(`/flights/${flight.id}/confirmation?${query.toString()}`);
@@ -213,9 +223,11 @@ export default function PaymentPage({ params }: { params: Promise<{ flightId: st
   const handleWalletBooking = async () => {
     setMethodError(undefined);
     if (isProcessing) return;
+    trackAnalyticsEvent('booking_attempt', { item_type: 'flight' });
     setIsProcessing(true);
     try {
       const result = await payWithWalletFlight({ flightId: flight.id, fareId, travellers: bookingData.travellers, contact: bookingData.contact, couponCode: couponCode.trim() });
+      // Wallet results do not define amount units or currency, so omit purchase value tracking.
       const query = new URLSearchParams(searchParams.toString());
       if (result.bookingReference) query.set('bookingReference', result.bookingReference);
       router.push(`/flights/${flight.id}/confirmation?${query.toString()}`);

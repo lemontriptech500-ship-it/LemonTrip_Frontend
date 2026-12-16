@@ -6,6 +6,7 @@ import { MapPin, Calendar, ArrowRight } from 'lucide-react'
 import { Input, Button, Select } from '@/components/ui'
 import { buildSearchUrl } from '@/lib/searchParams'
 import { heroLabel, heroCell, heroInput, heroGrid, HeroTopRow, HeroSearchButton } from './heroSearch'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 /**
  * PackageSearchForm
@@ -22,6 +23,7 @@ function PackageDefaultForm() {
     e.preventDefault()
     const formData = new FormData(e.currentTarget as HTMLFormElement)
     const url = buildSearchUrl('/packages', formData)
+    trackAnalyticsEvent('package_search')
     router.push(url)
   }
 
@@ -75,6 +77,7 @@ function PackageHeroForm() {
 
   const handleSearch = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault()
+    trackAnalyticsEvent('package_search')
     router.push(buildSearchUrl('/packages', new FormData(e.currentTarget)))
   }
 

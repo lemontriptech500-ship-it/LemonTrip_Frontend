@@ -10,6 +10,7 @@ import {
 } from './heroSearch'
 import { Input, Button } from '@/components/ui'
 import { buildSearchUrl } from '@/lib/searchParams'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 /**
  * BusSearchForm
@@ -40,6 +41,7 @@ function BusDefaultForm() {
     }
 
     const url = buildSearchUrl('/buses', formData)
+    trackAnalyticsEvent('bus_search')
     router.push(url)
   }
 
@@ -109,6 +111,7 @@ function BusHeroForm() {
       alert('Please select a travel date.')
       return
     }
+    trackAnalyticsEvent('bus_search')
     router.push(buildSearchUrl('/buses', new FormData(e.currentTarget)))
   }
 
@@ -175,6 +178,7 @@ function BusBarForm({ defaults }: { defaults?: BusSearchDefaults }) {
       alert('Please select a travel date.')
       return
     }
+    trackAnalyticsEvent('bus_search')
     router.push(buildSearchUrl('/buses', new FormData(e.currentTarget)))
   }
 

@@ -10,6 +10,7 @@ import { AuthMethodToggle, type AuthMethod } from '@/components/auth/AuthMethodT
 import { PhoneOtpForm } from '@/components/auth/PhoneOtpForm'
 import { useAuthStore } from '@/store/authStore'
 import * as authService from '@/services/authService'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 interface SignupFormProps {
   /** Called after a successful registration. If omitted (the /signup page),
@@ -34,6 +35,7 @@ export function SignupForm({ onSuccess, compact = false }: SignupFormProps) {
   }
 
   const finish = () => {
+    trackAnalyticsEvent('sign_up')
     if (onSuccess) {
       onSuccess()
       return

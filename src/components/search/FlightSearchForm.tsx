@@ -20,6 +20,7 @@ import {
 } from 'lucide-react'
 import { DatePicker } from '@/components/ui/DatePicker'
 import { buildSearchUrl } from '@/lib/searchParams'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 /**
  * FlightSearchForm
@@ -133,6 +134,7 @@ export function FlightSearchForm({
     if (departureDate) params.set('departureDate', departureDate)
     if (tripType === 'roundtrip' && returnDate) params.set('returnDate', returnDate)
 
+    trackAnalyticsEvent('flight_search')
     router.push(`/flights?${params.toString()}`)
   }
 

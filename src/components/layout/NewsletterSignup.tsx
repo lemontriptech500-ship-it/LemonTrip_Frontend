@@ -34,54 +34,59 @@ export function NewsletterSignup() {
   }
 
   return (
-    <div className="grid gap-4 border-b border-[rgba(253,254,255,0.12)] py-6 md:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)] md:items-center">
+    <div className="grid gap-5 py-6 sm:py-7 md:grid-cols-[minmax(0,1fr)_minmax(320px,0.9fr)] md:items-center md:gap-8">
       <div>
-        <div className="mb-1.5 flex items-center gap-2">
-          <Mail size={16} className="text-[#fdebd0]" aria-hidden />
-          <h2 className="text-xs font-semibold uppercase tracking-widest text-[#fdebd0]">Travel Notes</h2>
+        <div className="mb-2 flex items-center gap-3">
+          <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-[#ffe679]/10 text-[#ffe679]">
+            <Mail size={18} aria-hidden="true" />
+          </span>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-[#ffe679]">A note from LemonTrip</p>
+            <h2 className="mt-0.5 font-heading text-lg font-semibold text-white">Travel Notes</h2>
+          </div>
         </div>
-        <p className="max-w-lg text-sm leading-relaxed text-[rgba(253,254,255,0.78)]">
+        <p className="max-w-lg text-sm leading-relaxed text-white/75">
           Get destination ideas, travel deals, and practical planning tips in your inbox.
         </p>
       </div>
       <div>
         <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row" noValidate>
-        <label htmlFor="newsletter-email" className="sr-only">Email address</label>
-        <input
-          id="newsletter-email"
-          type="email"
-          value={email}
-          onChange={(event) => setEmail(event.target.value)}
-          placeholder="you@example.com"
-          autoComplete="email"
-          required
-          disabled={loading}
-          className="h-10 min-w-0 flex-1 rounded-[var(--radius-md)] border border-[rgba(253,254,255,0.25)] bg-[rgba(253,254,255,0.08)] px-3 text-sm text-[#FDFEFE] placeholder:text-[rgba(253,254,255,0.55)] focus:border-white focus:outline-none focus:ring-2 focus:ring-[rgba(255,255,255,0.25)] disabled:opacity-60"
-        />
+          <label htmlFor="newsletter-email" className="sr-only">Email address</label>
+          <input
+            id="newsletter-email"
+            type="email"
+            value={email}
+            onChange={(event) => setEmail(event.target.value)}
+            placeholder="you@example.com"
+            autoComplete="email"
+            required
+            disabled={loading}
+            className="h-12 min-w-0 flex-1 rounded-xl border border-white/20 bg-[#001710]/40 px-4 text-sm text-white placeholder:text-white/50 focus:border-[#ffe679] focus:outline-none focus:ring-2 focus:ring-[#ffe679]/25 disabled:opacity-60"
+          />
+          <button
+            type="submit"
+            disabled={loading}
+            className="inline-flex h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#ffe679] px-5 text-sm font-bold text-[#03271b] transition-colors hover:bg-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white disabled:opacity-60"
+          >
+            {loading ? 'Please wait…' : mode === 'subscribe' ? <>Subscribe <Send size={15} aria-hidden="true" /></> : 'Unsubscribe'}
+          </button>
+        </form>
+        {status && (
+          <p
+            role={status.type === 'error' ? 'alert' : 'status'}
+            className={`mt-3 flex items-start gap-2 text-xs ${status.type === 'success' ? 'text-[#B9F6C5]' : 'text-[#FFB4AB]'}`}
+          >
+            {status.type === 'success' && <CheckCircle2 size={14} className="mt-0.5 shrink-0" aria-hidden="true" />}
+            <span>{status.message}</span>
+          </p>
+        )}
         <button
-          type="submit"
-          disabled={loading}
-          className="inline-flex h-10 shrink-0 items-center justify-center gap-1.5 rounded-[var(--radius-md)] border border-white/70 px-4 text-sm font-extrabold uppercase tracking-wide text-white transition-colors hover:bg-white hover:text-[#01251d] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-[#01251d] disabled:opacity-60"
+          type="button"
+          onClick={() => { setMode((current) => current === 'subscribe' ? 'unsubscribe' : 'subscribe'); setStatus(null) }}
+          className="mt-2 min-h-8 text-left text-xs text-white/60 underline-offset-2 hover:text-white hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
         >
-          {loading ? 'Please wait…' : mode === 'subscribe' ? <>Subscribe <Send size={15} aria-hidden /></> : 'Unsubscribe'}
+          {mode === 'subscribe' ? 'Already subscribed? Unsubscribe' : 'Back to newsletter signup'}
         </button>
-      </form>
-      {status && (
-        <p
-          role={status.type === 'error' ? 'alert' : 'status'}
-          className={`mt-3 flex items-start gap-2 text-xs ${status.type === 'success' ? 'text-[#B9F6C5]' : 'text-[#FFB4AB]'}`}
-        >
-          {status.type === 'success' && <CheckCircle2 size={14} className="mt-0.5 shrink-0" aria-hidden />}
-          <span>{status.message}</span>
-        </p>
-      )}
-      <button
-        type="button"
-        onClick={() => { setMode((current) => current === 'subscribe' ? 'unsubscribe' : 'subscribe'); setStatus(null) }}
-        className="mt-2 text-left text-[11px] text-[rgba(253,254,255,0.55)] underline-offset-2 hover:text-[#FDFEFE] hover:underline"
-      >
-        {mode === 'subscribe' ? 'Already subscribed? Unsubscribe' : 'Back to newsletter signup'}
-      </button>
       </div>
     </div>
   )

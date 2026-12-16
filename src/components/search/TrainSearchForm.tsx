@@ -10,6 +10,7 @@ import {
 } from './heroSearch'
 import { Input, Button, Select } from '@/components/ui'
 import { buildSearchUrl } from '@/lib/searchParams'
+import { trackAnalyticsEvent } from '@/lib/analytics'
 
 /**
  * TrainSearchForm
@@ -34,6 +35,7 @@ function TrainDefaultForm() {
     }
 
     const url = buildSearchUrl('/trains', formData)
+    trackAnalyticsEvent('train_search')
     router.push(url)
   }
 
@@ -120,6 +122,7 @@ function TrainHeroForm() {
       alert('Please select a journey date.')
       return
     }
+    trackAnalyticsEvent('train_search')
     router.push(buildSearchUrl('/trains', new FormData(e.currentTarget)))
   }
 
@@ -211,6 +214,7 @@ function TrainBarForm({ defaults }: { defaults?: TrainSearchDefaults }) {
       alert('Please select a journey date.')
       return
     }
+    trackAnalyticsEvent('train_search')
     router.push(buildSearchUrl('/trains', new FormData(e.currentTarget)))
   }
 

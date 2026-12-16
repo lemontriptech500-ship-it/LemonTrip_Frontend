@@ -4,6 +4,7 @@ import { AppShell } from '@/components/layout'
 import { SITE_NAME } from '@/constants'
 import './globals.css'
 import ClarityInit from '@/components/ClarityInit'
+import { AnalyticsConsent } from '@/components/analytics/AnalyticsConsent'
 
 // ============================================================
 // Fonts loaded via next/font for zero-layout-shift.
@@ -90,6 +91,7 @@ export default function RootLayout({
     >
       <body suppressHydrationWarning>
         <ClarityInit />
+        <AnalyticsConsent />
         <AppShell>{children}</AppShell>
       </body>
     </html>
