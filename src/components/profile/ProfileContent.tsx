@@ -6,7 +6,8 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 import { useAuthStore } from '@/store/authStore'
 import { useAuthModalStore } from '@/store/authModalStore'
-import { updateProfile } from '@/services/authService'
+import { apiRequest } from '@/lib/apiClient'
+import { getCurrentUser, updateProfile } from '@/services/authService'
 import { getUserBookings, type Booking } from '@/services/bookingService'
 import { Container, Card, Button } from '@/components/ui'
 import {
@@ -37,6 +38,58 @@ const getInitials = (name: string) =>
     .map((part) => part[0]?.toUpperCase())
     .join('')
 
+function VerificationBadge({ verified }: { verified?: boolean }) {
+  if (verified === undefined) return null
+  return (
+    <span className={`inline-flex rounded-full px-2 py-1 text-xs font-semibold ${verified ? 'bg-emerald-50 text-emerald-800' : 'bg-amber-50 text-amber-800'}`}>
+      {verified ? 'Verified' : 'Not verified'}
+    </span>
+  )
+}
+
+function EmailVerification({ verified }: { verified?: boolean }) {
+  const [busy, setBusy] = useState(false)
+  const [seconds, setSeconds] = useState(0)
+  const [message, setMessage] = useState('')
+  const [failed, setFailed] = useState(false)
+  useEffect(() => {
+    if (!seconds) return
+    const timer = setTimeout(() => setSeconds(seconds - 1), 1000)
+    return () => clearTimeout(timer)
+  }, [seconds])
+
+  async function resend() {
+    setBusy(true)
+    setFailed(false)
+    setMessage('')
+    try {
+      const { sent } = await apiRequest<{ sent: boolean }>('/auth/email/send', { method: 'POST', suppressErrorLog: true })
+      setMessage(sent ? 'Check your inbox and spam folder. The link expires in 30 minutes.' : 'No verification needed. Refresh your profile.')
+    } catch (error) {
+      setFailed(true)
+      setMessage(error instanceof Error ? error.message : 'Could not send email. Try again later.')
+    } finally {
+      setSeconds(60)
+      setBusy(false)
+    }
+  }
+
+  return (
+    <>
+      <VerificationBadge verified={verified} />
+      {verified === false && (
+        <>
+          <button type="button" disabled={busy || seconds > 0} onClick={resend}
+            className="font-semibold text-emerald-800 underline underline-offset-4 disabled:opacity-60">
+            {busy ? 'Sending…' : seconds ? `Resend in ${seconds}s` : 'Resend verification email'}
+          </button>
+          {message && <span role="status" className={failed ? 'text-red-700' : 'text-emerald-800'}>{message}</span>}
+        </>
+      )}
+    </>
+  )
+}
+
 export default function ProfileContent() {
   const router = useRouter()
   const user = useAuthStore((state) => state.user)
@@ -45,6 +98,26 @@ export default function ProfileContent() {
   const updateUser = useAuthStore((state) => state.updateUser)
   const openAuthModal = useAuthModalStore((state) => state.open)
   const loggingOut = useRef(false)
+
+  const userId = user?.id
+  useEffect(() => {
+    if (!userId || !hasHydrated) return
+    let active = true
+    const refresh = () => {
+      void getCurrentUser().then(fresh => {
+        const current = useAuthStore.getState().user
+        if (active && current?.id === fresh.id && fresh.id === userId) {
+          updateUser({ ...current, emailVerified: fresh.emailVerified, phoneVerified: fresh.phoneVerified })
+        }
+      }).catch(() => {})
+    }
+    refresh()
+    window.addEventListener('focus', refresh)
+    return () => {
+      active = false
+      window.removeEventListener('focus', refresh)
+    }
+  }, [userId, hasHydrated, updateUser])
 
   const [isEditing, setIsEditing] = useState(false)
   const [name, setName] = useState('')
@@ -64,13 +137,12 @@ export default function ProfileContent() {
   }, [hasHydrated, router, user, openAuthModal])
 
   useEffect(() => {
-    if (!hasHydrated || !user) return
-    setBookingsLoading(true)
+    if (!hasHydrated || !userId) return
     getUserBookings()
       .then(setBookings)
       .catch(() => setBookings([]))
       .finally(() => setBookingsLoading(false))
-  }, [hasHydrated, user])
+  }, [hasHydrated, userId])
 
   useEffect(() => {
     if (!saved) return
@@ -248,8 +320,8 @@ export default function ProfileContent() {
               ) : (
                 <dl className="divide-y divide-[var(--color-border-light)]">
                   <InfoRow icon={<User size={16} />} label="Full name" value={user.name} />
-                  <InfoRow icon={<Mail size={16} />} label="Email address" value={user.email} />
-                  <InfoRow icon={<Phone size={16} />} label="Phone number" value={user.phone} />
+                  <InfoRow icon={<Mail size={16} />} label="Email address" value={user.email} detail={user.email && <EmailVerification key={user.id} verified={user.emailVerified} />} />
+                  <InfoRow icon={<Phone size={16} />} label="Phone number" value={user.phone} detail={user.phone && <VerificationBadge verified={user.phoneVerified} />} />
                   <InfoRow icon={<MapPin size={16} />} label="Location" value={undefined} />
                 </dl>
               )}
@@ -364,15 +436,16 @@ function Summary({ label, value, href }: { label: string; value: string; href?: 
   )
 }
 
-function InfoRow({ icon, label, value }: { icon: ReactNode; label: string; value?: string }) {
+function InfoRow({ icon, label, value, detail }: { icon: ReactNode; label: string; value?: string; detail?: ReactNode }) {
   return (
     <div className="flex flex-col gap-1 px-5 py-4 sm:flex-row sm:items-center sm:gap-4 sm:px-6">
       <dt className="flex items-center gap-2 text-sm text-[var(--color-text-muted)] sm:w-48 sm:shrink-0">
         <span className="text-[var(--color-text-muted)]">{icon}</span>
         {label}
       </dt>
-      <dd className={`min-w-0 truncate text-sm ${value ? 'font-medium text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'}`}>
+      <dd className={`min-w-0 break-words text-sm ${value ? 'font-medium text-[var(--color-text-primary)]' : 'text-[var(--color-text-muted)]'}`}>
         {value || 'Not provided'}
+        {detail && <div className="mt-1 flex flex-wrap items-center gap-2">{detail}</div>}
       </dd>
     </div>
   )

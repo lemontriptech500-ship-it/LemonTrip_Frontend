@@ -87,6 +87,7 @@ export default function RootLayout({
       lang="en"
       className={lato.variable}
       data-scroll-behavior="smooth"
+      suppressHydrationWarning
     >
       <body suppressHydrationWarning>
         <ClarityInit />
