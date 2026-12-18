@@ -1,14 +1,8 @@
 import { create } from 'zustand'
 import { persist } from 'zustand/middleware'
 
-export interface User {
-  id: string
-  name: string
-  email: string
-  phone: string
-  avatar?: string
-  provider?: 'local' | 'google'
-}
+import type { User } from '@/services/authService'
+export type { User }
 
 interface AuthState {
   user: User | null

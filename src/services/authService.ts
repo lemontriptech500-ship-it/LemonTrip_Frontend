@@ -5,6 +5,8 @@ export interface User {
   name: string
   email: string
   phone: string
+  emailVerified?: boolean
+  phoneVerified?: boolean
   avatar?: string
   provider?: 'local' | 'google'
 }
